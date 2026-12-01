@@ -21,18 +21,21 @@ const type = {
   jpg,
 };
 
-// Массив, определяющий нужный порядок документов
-const customOrder = [
-  'Устав акционерного общества "Московская областная энергосетевая компания" (новая редакция № 8) от 16.05.2019 № 15ВР-782',
-  "Изменения № 1 к Уставу акционерного общества «Московская областная энергосетевая компания» (новая редакция № 8) от 05.12.2019 № 15ВР-1991",
-  "Изменения № 2 к Уставу акционерного общества «Московская областная энергосетевая компания» (новая редакция № 8) от 09.03.2021 № 15ВР-327",
-  "Изменения № 3 к Уставу акционерного общества «Московская областная энергосетевая компания» (новая редакция № 8) от 20.01.2022 № 15ВР-35",
-  "Изменения № 4 к Уставу акционерного общества «Московская областная энергосетевая компания» (новая редакция № 8) от 24.05.2021 № 15ВР-840",
-  "Изменения № 5 к Уставу акционерного общества «Московская областная энергосетевая компания» (новая редакция № 8) от 04.10.2022 №15ВР-2058",
-  "Изменения № 6 к Уставу акционерного общества «Московская областная энергосетевая компания» (новая редакция № 8) от 02.02.2023 № 15ВР-150",
-  "Изменения № 7 к Уставу акционерного общества «Московская областная энергосетевая компания» (новая редакция № 8) от 15.05.2024 № 15ВР-898",
-  "Изменения № 8 к Уставу акционерного общества «Московская областная энергосетевая компания» (новая редакция № 8) от 30.09.2024 №  15ВР-1985",
-];
+const docNumber = (name) => {
+  const m = (name || "").match(/Изменения\s*№\s*(\d+)/i);
+  if (m) return Number(m[1]);
+  if (/^\s*Устав/i.test(name || "")) return 0;
+  return null;
+};
+
+const compareByNumber = (a, b) => {
+  const na = docNumber(a.name);
+  const nb = docNumber(b.name);
+  if (na === null && nb === null) return 0;
+  if (na === null) return 1;
+  if (nb === null) return -1;
+  return nb - na;
+};
 
 export default function InformationDisclosuresItem() {
   const params = useParams();
@@ -129,73 +132,9 @@ export default function InformationDisclosuresItem() {
                       </h3>
                       <ul>
                         {item.list_files
-
-                          ?.sort((a, b) => {
-                            console.log(
-                              "item.list_files.data",
-                              item.list_files
-                            );
-                            if (
-                              a.name.search(/[\s.]20[0-9]{2}/gm) != -1 &&
-                              b.name.search(/[\s.]20[0-9]{2}/gm) == -1
-                            ) {
-                              return -1;
-                            }
-                            if (
-                              a.name.search(/[\s.]20[0-9]{2}/gm) == -1 &&
-                              b.name.search(/[\s.]20[0-9]{2}/gm) != -1
-                            ) {
-                              return 1;
-                            }
-
-                            return b.id - a.id;
-                          })
-                          ?.sort((a, b) => {
-                            if (
-                              a.name.search(/[\s.]20[0-9]{2}/gm) != -1 &&
-                              b.name.search(/[\s.]20[0-9]{2}/gm) != -1
-                            ) {
-                              return (
-                                b.name.match(/[\s.]20[0-9]{2}/gm)[0].slice(1) -
-                                a.name.match(/[\s.]20[0-9]{2}/gm)[0].slice(1)
-                              );
-                            }
-                          })
-                          ?.map((item) => {
-                            let searchDate = 0;
-                            if (
-                              item.name.search(
-                                /[0-3][0-9].[0-1][0-9].2[0-9][0-9][0-9]/gm
-                              ) != -1
-                            ) {
-                              let arr = item.name.match(
-                                /[0-3][0-9].[0-1][0-9].2[0-9][0-9][0-9]/gm
-                              );
-                              let str = arr[arr.length - 1].split(".");
-                              let reredate = new Date(
-                                str[2],
-                                str[1] - 1,
-                                str[0]
-                              );
-                              searchDate = reredate.getTime();
-                            }
-                            return { ...item, searchDate };
-                          })
-                          ?.sort((a, b) => {
-                            return b.searchDate - a.searchDate;
-                          })
-                          ?.sort((a, b) => {
-                            if (
-                              a.name.includes("Устав акционерного общества")
-                            ) {
-                              return -1;
-                            }
-                            return (
-                              customOrder.indexOf(a.name) -
-                              customOrder.indexOf(b.name)
-                            );
-                          })
-                          ?.map((item, index) => (
+                          ?.slice()
+                          .sort(compareByNumber)
+                          ?.map((item) => (
                             <li key={index} className="page-grid__content__li">
                               <a
                                 className="doc-line"

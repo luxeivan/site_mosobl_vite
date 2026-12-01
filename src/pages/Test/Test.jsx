@@ -63,11 +63,20 @@ const iconByType = (ext) => {
   }
 };
 
-const extractDate = (name) => {
-  const m = (name || "").match(/[0-3][0-9].[0-1][0-9].2[0-9]{3}/);
-  if (!m) return null;
-  const [d, mth, y] = m[0].split(".");
-  return new Date(+y, mth - 1, +d).getTime();
+const docNumber = (name) => {
+  const m = (name || "").match(/Изменения\s*№\s*(\d+)/i);
+  if (m) return Number(m[1]);
+  if (/^\s*Устав/i.test(name || "")) return 0;
+  return null;
+};
+
+const compareByNumber = (a, b) => {
+  const na = docNumber(a.name);
+  const nb = docNumber(b.name);
+  if (na === null && nb === null) return 0;
+  if (na === null) return 1;
+  if (nb === null) return -1;
+  return nb - na;
 };
 
 const normalizeDoc = (raw) => {
@@ -75,17 +84,13 @@ const normalizeDoc = (raw) => {
   const a = raw.attributes ?? raw;
   const f = a.file ?? a;
 
-  const name = a.name;
-  const type = a.type || a.ext || "";
-  const url = f.url || "";
-  const size = f.size || 0;
-
-  let ts = extractDate(name);
-
-  if (!ts && f.updatedAt) ts = new Date(f.updatedAt).getTime();
-  if (!ts && f.createdAt) ts = new Date(f.createdAt).getTime();
-
-  return { id: raw.id, name, type, url, size, ts: ts ?? 0 };
+  return {
+    id: raw.id,
+    name: a.name,
+    type: a.type || a.ext || "",
+    url: f.url || "",
+    size: f.size || 0,
+  };
 };
 
 export default function InformationDisclosureTest() {
@@ -94,7 +99,7 @@ export default function InformationDisclosureTest() {
 
   const [categories, setCategories] = useState([]);
   const [selectedCatId, setSelectedCatId] = useState(null);
-  const [sortMode, setSortMode] = useState("date"); // default date desc
+  const [sortMode, setSortMode] = useState("number");
   const [globalVisible, setGlobalVisible] = useState(false);
   const [globalQuery, setGlobalQuery] = useState("");
 
@@ -143,8 +148,7 @@ export default function InformationDisclosureTest() {
         .filter(Boolean)
         .sort((a, b) => {
           if (sortMode === "name") return a.name.localeCompare(b.name, "ru");
-
-          return (b.ts ?? 0) - (a.ts ?? 0);
+          return compareByNumber(a, b);
         });
 
       return { ...g, docs };
@@ -414,7 +418,7 @@ export default function InformationDisclosureTest() {
                     dropdownStyle={{ zIndex: 1300 }}
                   >
                     <Option value="name">Наименованию</Option>
-                    <Option value="date">Дате</Option>
+                    <Option value="number">Сначала новые</Option>
                   </Select>
                 </Space>
 
