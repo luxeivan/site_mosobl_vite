@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { addressServer } from "../../config";
 import { motion } from "framer-motion";
@@ -22,10 +22,159 @@ const type = {
   jpg,
 };
 
+const EXPERT_GROUP_MARKER = "Эксперт РА";
+const SECTION_YEARS = [2026, 2025];
+
 function addressServerAdd(text) {
   return text.replaceAll(/\]\([a-zA-Z0-9_\/\)\.]{2,}\)/gm, (result) => {
     return result.slice(0, 2) + addressServer + result.slice(2);
   });
+}
+
+function isExpertGroup(group) {
+  return (group.title || "").includes(EXPERT_GROUP_MARKER);
+}
+
+function getFileYear(file) {
+  const fromName = (file.name || "").match(/20\d{2}/);
+  if (fromName) return Number(fromName[0]);
+  if (file.createdAt) return new Date(file.createdAt).getFullYear();
+  return 2025;
+}
+
+function toSectionYear(year) {
+  return year >= 2026 ? 2026 : 2025;
+}
+
+function DocumentLink({ fileData }) {
+  if (!fileData?.url) return <p>Файл недоступен</p>;
+
+  const ext = (fileData.ext || "").slice(1).toLowerCase();
+
+  return (
+    <a
+      className="doc-line"
+      href={`${addressServer}${fileData.url}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <div className="doc-line__wrap-icon">
+        <img src={type[ext] || pdf} alt={`icon ${ext || "file"}`} />
+      </div>
+      <div className="doc-line__wrap-text">
+        <span className="doc-line__name">{fileData.name}</span>
+        <span className="doc-line__file-info">
+          {ext.toUpperCase()} {Math.round(fileData.size)} kb
+        </span>
+      </div>
+    </a>
+  );
+}
+
+function FileList({ filesSort }) {
+  if (!Array.isArray(filesSort) || filesSort.length === 0) {
+    return <p>Нет доступных файлов</p>;
+  }
+
+  return (
+    <ul>
+      {filesSort.map((fileEntry, fileIndex) => {
+        const fileData = fileEntry.files?.[0];
+        return (
+          <li key={fileEntry.id ?? fileIndex} className="page-grid__content__li">
+            <DocumentLink fileData={fileData} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function ExpertYearSections({ filesSort }) {
+  const [openYears, setOpenYears] = useState(() =>
+    Object.fromEntries(SECTION_YEARS.map((year) => [year, false]))
+  );
+  const dropRefs = useRef({});
+
+  const ratingsByYear = useMemo(() => {
+    const groups = Object.fromEntries(SECTION_YEARS.map((year) => [year, []]));
+    (filesSort || []).forEach((fileEntry) => {
+      const fileData = fileEntry.files?.[0];
+      if (!fileData) return;
+      const sectionYear = toSectionYear(getFileYear(fileData));
+      groups[sectionYear].push(fileEntry);
+    });
+    return groups;
+  }, [filesSort]);
+
+  useEffect(() => {
+    SECTION_YEARS.forEach((year) => {
+      const drop = dropRefs.current[year];
+      if (!drop) return;
+      if (openYears[year]) {
+        drop.style.maxHeight = `${drop.scrollHeight}px`;
+      } else {
+        drop.style.maxHeight = "";
+      }
+    });
+  }, [filesSort, openYears]);
+
+  const toggleYear = (year) => {
+    setOpenYears((prev) => ({ ...prev, [year]: !prev[year] }));
+  };
+
+  return (
+    <div>
+      {SECTION_YEARS.map((year) => {
+        const items = ratingsByYear[year] || [];
+        const isOpen = openYears[year];
+
+        return (
+          <div
+            key={year}
+            className={`accordion-row${isOpen ? " open-accordion" : ""}`}
+            onClick={() => toggleYear(year)}
+          >
+            <div className={`accordion-row__up${isOpen ? " active" : ""}`}>
+              <span className="accordion-row__text">Рейтинг {year}</span>
+              <div className="accordion-row__wrap-arrow">
+                <svg className="accordion-row__arrow">
+                  <use href="img/arrow-nav.svg#arrow-nav"></use>
+                </svg>
+              </div>
+            </div>
+            <div
+              className="accordion-row__drop-down"
+              ref={(el) => {
+                dropRefs.current[year] = el;
+              }}
+            >
+              <div className="accordion-row__wrapper">
+                {items.length > 0 ? (
+                  <ul>
+                    {items.map((fileEntry, fileIndex) => {
+                      const fileData = fileEntry.files?.[0];
+                      return (
+                        <li
+                          key={fileEntry.id ?? fileIndex}
+                          className="page-grid__content__li"
+                        >
+                          <DocumentLink fileData={fileData} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <p>Документы не размещены</p>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 export default function InvestorDetail() {
@@ -74,58 +223,16 @@ export default function InvestorDetail() {
                     {group.title}
                   </h3>
 
-                  {/* Проверка на значение isText */}
                   {group.isText ? (
                     <div className="rich-text-content">
-                      {/* Отображение rich text */}
                       <MarkDownText>
                         {addressServerAdd(group.text)}
                       </MarkDownText>
                     </div>
+                  ) : isExpertGroup(group) ? (
+                    <ExpertYearSections filesSort={group.files_sort} />
                   ) : (
-                    // Если isText == false, то отображаем файлы, как раньше
-                    <ul>
-                      {Array.isArray(group.files_sort) &&
-                      group.files_sort.length > 0 ? (
-                        group.files_sort?.map((fileEntry, fileIndex) => {
-                          const fileData = fileEntry.files?.[0];
-
-                          return fileData && fileData.url ? (
-                            <li
-                              key={fileIndex}
-                              className="page-grid__content__li"
-                            >
-                              <a
-                                className="doc-line"
-                                href={`${addressServer}${fileData.url}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <div className="doc-line__wrap-icon">
-                                  <img
-                                    src={type[fileData.ext.slice(1)] || pdf}
-                                    alt={`icon ${fileData.ext.slice(1)}`}
-                                  />
-                                </div>
-                                <div className="doc-line__wrap-text">
-                                  <span className="doc-line__name">
-                                    {fileData.name}
-                                  </span>
-                                  <span className="doc-line__file-info">
-                                    {fileData.ext.slice(1).toUpperCase()}{" "}
-                                    {Math.round(fileData.size)} kb
-                                  </span>
-                                </div>
-                              </a>
-                            </li>
-                          ) : (
-                            <p key={fileIndex}>Файл недоступен</p>
-                          );
-                        })
-                      ) : (
-                        <p>Нет доступных файлов</p>
-                      )}
-                    </ul>
+                    <FileList filesSort={group.files_sort} />
                   )}
                 </div>
               </li>

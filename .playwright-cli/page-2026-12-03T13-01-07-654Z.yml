@@ -1,0 +1,356 @@
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: На сайте осуществляется обработка файлов cookie с использованием Яндекс Метрика. Нажимая на кнопку "Да, согласен", вы даете согласие на их обработку.
+    - button "Да, согласен" [ref=e7] [cursor=pointer]
+  - banner:
+    - generic [ref=e9]:
+      - generic [ref=e13]:
+        - generic [ref=e14]:
+          - link [ref=e15] [cursor=pointer]:
+            - /url: /
+            - img "АО «Мособлэнерго»" [ref=e16]
+          - generic [ref=e17]:
+            - generic [ref=e18]:
+              - generic [ref=e19]: Горячая линия
+              - generic [ref=e20]:
+                - generic [ref=e21] [cursor=pointer]: По вопросам аварийных отключений и качеству электроэнергии
+                - link "+7 (495) 99-500-99" [ref=e24] [cursor=pointer]:
+                  - /url: tel:+74959950099
+            - generic [ref=e25]:
+              - generic [ref=e26]: Технологическое присоединение
+              - generic [ref=e27]:
+                - generic [ref=e28] [cursor=pointer]: Консультации по вопросам присоединения к электросети
+                - link "+7 (495) 785-00-00" [ref=e31] [cursor=pointer]:
+                  - /url: tel:+74957850000
+        - generic [ref=e32]:
+          - link [ref=e33] [cursor=pointer]:
+            - /url: https://moetp.ru/
+          - link [ref=e38] [cursor=pointer]:
+            - /url: /plannedOutages
+          - list [ref=e42]:
+            - listitem [ref=e43]:
+              - link [ref=e44] [cursor=pointer]:
+                - /url: https://vk.com/mosoblenergo
+                - img "Вконтакте" [ref=e45]
+            - listitem [ref=e46]:
+              - link [ref=e47] [cursor=pointer]:
+                - /url: https://ok.ru/mosoblenergo
+                - img "Одноклассники" [ref=e48]
+            - listitem [ref=e49]:
+              - link [ref=e50] [cursor=pointer]:
+                - /url: https://t.me/mosoblenergo
+                - img "Telegram" [ref=e51]
+            - listitem [ref=e52]:
+              - link [ref=e53] [cursor=pointer]:
+                - /url: https://web.max.ru/-70667119585929
+                - img "Max" [ref=e54]
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - generic:
+            - link "АО «Мособлэнерго»":
+              - /url: /
+              - img "АО «Мособлэнерго»" [ref=e58] [cursor=pointer]
+          - navigation [ref=e59]:
+            - list [ref=e60]:
+              - listitem [ref=e61]:
+                - generic [ref=e62]:
+                  - link "О компании" [ref=e63] [cursor=pointer]:
+                    - /url: /
+                  - list:
+                    - listitem:
+                      - link "Информация о компании":
+                        - /url: /about
+                    - listitem:
+                      - link "Миссия":
+                        - /url: /mission
+                    - listitem:
+                      - link "Цели и задачи":
+                        - /url: /goals
+                    - listitem:
+                      - link "Основные направления деятельности":
+                        - /url: /mainDirection
+                    - listitem:
+                      - link "Раскрытие информации":
+                        - /url: /informationDisclosures
+                    - listitem:
+                      - link "Антикоррупционная деятельность":
+                        - /url: /antiCorruption
+                    - listitem:
+                      - link "Сертификаты":
+                        - /url: /certs
+                    - listitem:
+                      - link "Информация по облигациям":
+                        - /url: /informationOnBonds
+              - listitem [ref=e64]:
+                - generic [ref=e65]:
+                  - link "Потребителям" [ref=e66] [cursor=pointer]:
+                    - /url: /consumers
+                  - list:
+                    - listitem:
+                      - link "Территория обслуживания сетевой организации":
+                        - /url: /territory
+                    - listitem:
+                      - link "Передача электрической энергии":
+                        - /url: /servicePassports
+                    - listitem:
+                      - link "Технологическое присоединение":
+                        - /url: /technologicalConnection
+                    - listitem:
+                      - link "Коммерческий учет электрической энергии":
+                        - /url: /electricityAccounting
+                    - listitem:
+                      - link "Обслуживание потребителей":
+                        - /url: /customerService
+                    - listitem:
+                      - link "Нормативные правовые акты":
+                        - /url: /regulatoryLegalActs
+                    - listitem:
+                      - link "Отключения электроэнергии":
+                        - /url: /plannedOutages
+                    - listitem:
+                      - link "Консолидация электросетевого имущества":
+                        - /url: /consolidationOfElectric
+                    - listitem:
+                      - link "Вниманию объединений садоводов":
+                        - /url: /gardeners
+                    - listitem:
+                      - link "Зарядные станции для электромобилей":
+                        - /url: /chargingStations
+                    - listitem:
+                      - link "Реализация товарно-материальных ценностей":
+                        - /url: /saleOfItems
+                    - listitem:
+                      - link "Дополнительные услуги":
+                        - /url: /additionalServices
+                    - listitem:
+                      - link "Внимание мошенничество":
+                        - /url: /attentionFraud
+                    - listitem:
+                      - link "Программа повышения надёжности электроснабжения":
+                        - /url: /productionPrograms
+              - listitem [ref=e67]:
+                - link "ИНВЕСТОРАМ" [ref=e69] [cursor=pointer]:
+                  - /url: /investors
+              - listitem [ref=e70]:
+                - link "Филиалы" [ref=e72] [cursor=pointer]:
+                  - /url: /filials
+              - listitem [ref=e73]:
+                - generic [ref=e74]:
+                  - link "Пресс-центр" [ref=e75] [cursor=pointer]:
+                    - /url: /
+                  - list:
+                    - listitem:
+                      - link "Новости":
+                        - /url: /news
+                    - listitem:
+                      - link "Специальные проекты":
+                        - /url: /specialProjects
+                    - listitem:
+                      - link "20 лет «Мособлэнерго»":
+                        - /url: /20years
+              - listitem [ref=e76]:
+                - link "Вакансии" [ref=e78] [cursor=pointer]:
+                  - /url: /mycareer
+              - listitem [ref=e79]:
+                - generic [ref=e80]:
+                  - link "Контакты" [ref=e81] [cursor=pointer]:
+                    - /url: /
+                  - list:
+                    - listitem:
+                      - link "Контактная информация":
+                        - /url: /contact
+                    - listitem:
+                      - link "Реквизиты компании":
+                        - /url: /requisites
+        - generic:
+          - generic [ref=e82]: поиск по сайту
+          - generic [ref=e84]:
+            - textbox "введите ключевое слово" [ref=e85]
+            - button "текст Найти" [ref=e86] [cursor=pointer]:
+              - img "текст" [ref=e87]
+              - generic [ref=e88]: Найти
+          - generic [ref=e89] [cursor=pointer]:
+            - generic [ref=e90]: x
+            - generic [ref=e91]: закрыть
+  - generic [ref=e92]:
+    - generic [ref=e93]:
+      - img "Информация о компании" [ref=e95]
+      - heading "Рейтинговое агентство АО «Эксперт РА»" [level=1] [ref=e100]
+    - generic [ref=e101]:
+      - generic [ref=e102]:
+        - generic [ref=e103] [cursor=pointer]: Рейтинг 2026
+        - paragraph [ref=e109]: Документы не размещены
+      - generic [ref=e110]:
+        - generic [ref=e111] [cursor=pointer]: Рейтинг 2025
+        - list [ref=e117]:
+          - listitem [ref=e118]:
+            - link "icon pdf Рейтинг Компани PDF 212 kb" [ref=e119] [cursor=pointer]:
+              - /url: https://mosoblenergo.ru/back/uploads/Press_reliz_rejting_Kompanii_a00049bf22.pdf
+              - img "icon pdf" [ref=e121]
+              - generic [ref=e122]:
+                - generic [ref=e123]: Рейтинг Компани
+                - generic [ref=e124]: PDF 212 kb
+          - listitem [ref=e125]:
+            - link "icon pdf Рейтинг облигаций PDF 201 kb" [ref=e126] [cursor=pointer]:
+              - /url: https://mosoblenergo.ru/back/uploads/Press_reliz_obligaczii_6d41bb3352.pdf
+              - img "icon pdf" [ref=e128]
+              - generic [ref=e129]:
+                - generic [ref=e130]: Рейтинг облигаций
+                - generic [ref=e131]: PDF 201 kb
+  - generic [ref=e132] [cursor=pointer]:
+    - img "Помощник" [ref=e136]
+    - generic [ref=e137]: Нужна помощь? Спросите у меня!
+  - generic [ref=e139] [cursor=pointer]:
+    - generic [ref=e141]:
+      - img "Госуслуги" [ref=e142]
+      - generic [ref=e143]: Решаем вместе
+    - generic [ref=e144]:
+      - generic [ref=e145]:
+        - generic [ref=e146]: Возникли проблемы с подключением к электросети? Есть вопросы по газификации дома, трудности в процессе получения услуги?
+        - generic [ref=e147]: Напишите об этом — Минэнерго поможет с решением
+      - button "Сообщить о проблеме" [ref=e149]
+  - contentinfo [ref=e150]:
+    - generic [ref=e153]:
+      - generic [ref=e154]:
+        - img "icon" [ref=e155]
+        - generic [ref=e156]: Горячая линия «Мособлэнерго» По вопросам аварийных отключений и качеству электроэнергии
+        - link "+7 (495) 99-500-99" [ref=e157] [cursor=pointer]:
+          - /url: tel:+74959950099
+      - generic [ref=e158]:
+        - img "icon" [ref=e159]
+        - generic [ref=e160]: Технологическое присоединение Консультации по вопросам присоединения к электросети
+        - link "+7 (495) 785-00-00" [ref=e161] [cursor=pointer]:
+          - /url: tel:+74957850000
+    - generic [ref=e163]:
+      - generic [ref=e164]:
+        - generic [ref=e165]:
+          - generic [ref=e166]: О компании
+          - list [ref=e169]:
+            - listitem [ref=e170]:
+              - link "Информация о компании" [ref=e171] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e176]:
+              - link "Миссия" [ref=e177] [cursor=pointer]:
+                - /url: /mission
+            - listitem [ref=e182]:
+              - link "Цели и задачи" [ref=e183] [cursor=pointer]:
+                - /url: /goals
+            - listitem [ref=e188]:
+              - link "Основные направления деятельности" [ref=e189] [cursor=pointer]:
+                - /url: /mainDirection
+            - listitem [ref=e194]:
+              - link "Раскрытие информации" [ref=e195] [cursor=pointer]:
+                - /url: /informationDisclosures
+            - listitem [ref=e200]:
+              - link "Антикоррупционная деятельность" [ref=e201] [cursor=pointer]:
+                - /url: /antiCorruption
+            - listitem [ref=e206]:
+              - link "Сертификаты" [ref=e207] [cursor=pointer]:
+                - /url: /certs
+            - listitem [ref=e212]:
+              - link "Информация по облигациям" [ref=e213] [cursor=pointer]:
+                - /url: /informationOnBonds
+        - generic [ref=e218]:
+          - link "Потребителям" [ref=e220] [cursor=pointer]:
+            - /url: /consumers
+          - list [ref=e222]:
+            - listitem [ref=e223]:
+              - link "Территория обслуживания сетевой организации" [ref=e224] [cursor=pointer]:
+                - /url: /territory
+            - listitem [ref=e229]:
+              - link "Передача электрической энергии" [ref=e230] [cursor=pointer]:
+                - /url: /servicePassports
+            - listitem [ref=e235]:
+              - link "Технологическое присоединение" [ref=e236] [cursor=pointer]:
+                - /url: /technologicalConnection
+            - listitem [ref=e241]:
+              - link "Коммерческий учет электрической энергии" [ref=e242] [cursor=pointer]:
+                - /url: /electricityAccounting
+            - listitem [ref=e247]:
+              - link "Обслуживание потребителей" [ref=e248] [cursor=pointer]:
+                - /url: /customerService
+            - listitem [ref=e253]:
+              - link "Нормативные правовые акты" [ref=e254] [cursor=pointer]:
+                - /url: /regulatoryLegalActs
+            - listitem [ref=e259]:
+              - link "Отключения электроэнергии" [ref=e260] [cursor=pointer]:
+                - /url: /plannedOutages
+            - listitem [ref=e265]:
+              - link "Консолидация электросетевого имущества" [ref=e266] [cursor=pointer]:
+                - /url: /consolidationOfElectric
+            - listitem [ref=e271]:
+              - link "Вниманию объединений садоводов" [ref=e272] [cursor=pointer]:
+                - /url: /gardeners
+            - listitem [ref=e277]:
+              - link "Зарядные станции для электромобилей" [ref=e278] [cursor=pointer]:
+                - /url: /chargingStations
+            - listitem [ref=e283]:
+              - link "Реализация товарно-материальных ценностей" [ref=e284] [cursor=pointer]:
+                - /url: /saleOfItems
+            - listitem [ref=e289]:
+              - link "Дополнительные услуги" [ref=e290] [cursor=pointer]:
+                - /url: /additionalServices
+            - listitem [ref=e295]:
+              - link "Внимание мошенничество" [ref=e296] [cursor=pointer]:
+                - /url: /attentionFraud
+            - listitem [ref=e301]:
+              - link "Программа повышения надёжности электроснабжения" [ref=e302] [cursor=pointer]:
+                - /url: /productionPrograms
+        - link "ИНВЕСТОРАМ" [ref=e309] [cursor=pointer]:
+          - /url: /investors
+        - link "Филиалы" [ref=e312] [cursor=pointer]:
+          - /url: /filials
+        - generic [ref=e313]:
+          - generic [ref=e314]: Пресс-центр
+          - list [ref=e317]:
+            - listitem [ref=e318]:
+              - link "Новости" [ref=e319] [cursor=pointer]:
+                - /url: /news
+            - listitem [ref=e324]:
+              - link "Специальные проекты" [ref=e325] [cursor=pointer]:
+                - /url: /specialProjects
+            - listitem [ref=e330]:
+              - link "20 лет «Мособлэнерго»" [ref=e331] [cursor=pointer]:
+                - /url: /20years
+        - link "Вакансии" [ref=e338] [cursor=pointer]:
+          - /url: /mycareer
+        - generic [ref=e339]:
+          - generic [ref=e340]: Контакты
+          - list [ref=e343]:
+            - listitem [ref=e344]:
+              - link "Контактная информация" [ref=e345] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e350]:
+              - link "Реквизиты компании" [ref=e351] [cursor=pointer]:
+                - /url: /requisites
+      - generic [ref=e357]:
+        - generic [ref=e358]:
+          - img "Герб" [ref=e359]
+          - link "Правительство московской области" [ref=e360] [cursor=pointer]:
+            - /url: https://mosreg.ru/
+          - link "Министерство энергетики Московской области" [ref=e361] [cursor=pointer]:
+            - /url: https://minenergo.mosreg.ru/
+        - generic [ref=e362]:
+          - generic [ref=e363]: Мы в социальных сетях
+          - list [ref=e364]:
+            - listitem [ref=e365]:
+              - link [ref=e366] [cursor=pointer]:
+                - /url: https://vk.com/mosoblenergo
+                - img "Вконтакте" [ref=e367]
+            - listitem [ref=e368]:
+              - link [ref=e369] [cursor=pointer]:
+                - /url: https://ok.ru/mosoblenergo
+                - img "Одноклассники" [ref=e370]
+            - listitem [ref=e371]:
+              - link [ref=e372] [cursor=pointer]:
+                - /url: https://t.me/mosoblenergo
+                - img "Telegram" [ref=e373]
+            - listitem [ref=e374]:
+              - link [ref=e375] [cursor=pointer]:
+                - /url: https://web.max.ru/-70667119585929
+                - img "Max" [ref=e376]
+        - link "Политика обработки персональных данных" [ref=e378] [cursor=pointer]:
+          - /url: https://mosoblenergo.ru/back/uploads/Politika_obrabotki_personalnyh_dannyh_e5625323fd.pdf
+        - generic [ref=e383]:
+          - generic [ref=e384]: Copyright © 2026 АО «Мособлэнерго».
+          - generic [ref=e385]: Все права защищены.
