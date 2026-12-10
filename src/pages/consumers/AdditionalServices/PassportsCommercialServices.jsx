@@ -3,22 +3,9 @@ import React, { useEffect, useState } from "react";
 import TopImage from "../../../components/TopImage";
 import img7705c92ee469adb3142aa609f3e9e15a from "../../../img/7705c92ee469adb3142aa609f3e9e15a.jpg";
 import { addressServer } from "../../../config";
-import pdf from "../../../img/pdf.svg";
-import doc from "../../../img/doc.svg";
-import docx from "../../../img/docx.svg";
-import rar from "../../../img/rar.svg";
-import xls from "../../../img/xls.svg";
-import rtf from "../../../img/rtf.svg";
 import Container1600 from "../../../components/Container1600";
 import { api } from "../../../api/client";
-const type = {
-    pdf,
-    doc,
-    docx,
-    rar,
-    xls,
-    rtf,
-};
+import { DocLine } from "../../../components/DocList/DocList";
 
 export default function PassportsCommercialServices() {
     const [passports, setPassports] = useState()
@@ -42,29 +29,12 @@ export default function PassportsCommercialServices() {
                         {passports &&
                             passports.files?.sort((a, b) => a.name - b.name).map((item, index) => (
                                 <li key={index} className="page-grid__content__li">
-                                    <a
-                                        className="doc-line"
-                                        href={`${addressServer}${item.url}`}
-                                        download=""
-                                        rel="noopener noreferrer"
-                                        target="_blank"
-                                    >
-                                        <div className="doc-line__wrap-icon">
-                                            <img
-                                                src={type[item.ext.slice(1)]}
-                                                alt={`icon ${item.ext.slice(1)}`}
-                                              loading="lazy"
-                                              decoding="async"
-                                            />
-                                        </div>
-                                        <div className="doc-line__wrap-text">
-                                            <span className="doc-line__name">{`${item.name}. ${item.alternativeText}`}</span>
-                                            <span className="doc-line__file-info">
-                                                {/* {item.ext.slice(1)}{" "} */}
-                                                {item.size > 1024 ? `${(item.size / 1000).toFixed(2)} МБ` : `${Math.round(item.size)} КБ`}
-                                            </span>
-                                        </div>
-                                    </a>
+                                    <DocLine
+                                      href={`${addressServer}${item.url}`}
+                                      name={`${item.name}. ${item.alternativeText}`}
+                                      ext={item.ext}
+                                      size={item.size}
+                                    />
                                 </li>
                             ))}
                     </ul>

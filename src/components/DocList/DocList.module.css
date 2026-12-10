@@ -1,0 +1,68 @@
+/* Стили строки документа. Раньше жили глобально в App.css (.doc-line*);
+   оставлены там до миграции остальных страниц, новые места используют модуль. */
+
+.line {
+  display: flex;
+  align-items: flex-start;
+}
+
+.line:hover .name {
+  color: var(--color-link);
+}
+
+.icon {
+  display: block;
+  width: 38px;
+  min-width: 38px;
+  margin-right: 25px;
+  margin-top: 8px;
+}
+
+.icon img {
+  display: block;
+  width: 100%;
+}
+
+.text {
+  display: block;
+}
+
+.name {
+  display: block;
+  font-size: 20px;
+  line-height: 32px;
+  color: var(--color-ink);
+  transition: color 0.3s ease-in-out;
+}
+
+.info {
+  display: block;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+.empty {
+  color: var(--color-text-muted);
+}
+
+.list {
+  list-style: none;
+}
+
+/* между строками отступ даёт <li>: у страниц он уже есть (20px), поэтому сама
+   строка отступ не задаёт и не удваивает его */
+.list > li:not(:last-child) {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 767px) {
+  .name {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .list > li:not(:last-child) {
+    margin-bottom: 22px;
+  }
+}

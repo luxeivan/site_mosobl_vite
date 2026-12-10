@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { addressServer } from "../../config";
-import pdf from "../../img/pdf.svg";
 import TopImage from "../../components/TopImage";
 import imgfile178scaled from "../../img/file_178-scaled.jpg";
 import { strapiGet } from "../../api/client";
+import { DocLine } from "../DocList/DocList";
 
-const type = {
-  pdf,
-};
 
 export default function TCRates() {
   const [documents, setDocuments] = useState([]);
@@ -219,32 +216,12 @@ export default function TCRates() {
                 })
                 .map((item, index) => (
                   <li key={index} className="page-grid__content__li">
-                    <a
-                      className="doc-line"
+                    <DocLine
                       href={`${addressServer}${item.url}`}
-                      download=""
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      <div className="doc-line__wrap-icon">
-                        <img
-                          src={type[item.ext.slice(1)]}
-                          alt={`icon ${item.ext.slice(1)}`}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                      <div className="doc-line__wrap-text">
-                        <span className="doc-line__name">
-                          {index + 1}. {item.name}
-                        </span>
-                        <span className="doc-line__file-info">
-                          {Number(item.size) > 1000
-                            ? `${(item.size / 1000).toFixed(2)} МБ`
-                            : `${Math.round(item.size)} КБ`}
-                        </span>
-                      </div>
-                    </a>
+                      name={`${index + 1}. ${item.name}`}
+                      ext={item.ext}
+                      size={item.size}
+                    />
                   </li>
                 ))}
           </ul>

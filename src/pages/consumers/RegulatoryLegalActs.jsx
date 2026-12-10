@@ -2,22 +2,9 @@ import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import { addressServer } from "../../config";
 import TopImage from "../../components/TopImage";
-import pdf from "../../img/pdf.svg";
-import doc from "../../img/doc.svg";
-import docx from "../../img/docx.svg";
-import rar from "../../img/rar.svg";
-import xls from "../../img/xls.svg";
-import rtf from "../../img/rtf.svg";
 import img0ee8b84173f27d6237b20317168e863e from "../../img/0ee8b84173f27d6237b20317168e863e.jpg";
 import { strapiGet } from "../../api/client";
-const type = {
-  pdf,
-  doc,
-  docx,
-  rar,
-  xls,
-  rtf,
-};
+import { DocLine } from "../../components/DocList/DocList";
 
 export default function RegulatoryLegalActs() {
   const [acts, setActs] = useState([]);
@@ -57,21 +44,12 @@ export default function RegulatoryLegalActs() {
 
               .map((item, index) => (
                 <li key={index} className="page-grid__content__li">
-                  <a
-                    className="doc-line"
+                  <DocLine
                     href={`${addressServer}${item.url}`}
-                    download=""
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <div className="doc-line__wrap-icon">
-                      <img src={type[item.ext.slice(1)]} alt={`icon ${item.ext.slice(1)}`} loading="lazy" decoding="async"/>
-                    </div>
-                    <div className="doc-line__wrap-text">
-                      <span className="doc-line__name">{item.name}</span>
-                      <span className="doc-line__file-info">{Number(item.size) > 1000 ? `${(item.size / 1000).toFixed(2)} МБ`:`${Math.round(item.size)} КБ`}</span>
-                    </div>
-                  </a>
+                    name={item.name}
+                    ext={item.ext}
+                    size={item.size}
+                  />
                 </li>
               ))}
         </ul>

@@ -5,22 +5,8 @@ import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import MarkDownText from "../../components/MarkDownText/MarkDownText";
 import img4c2c362e8d8fa557788c556795d32fae from "../../img/photo_5343684875758200971_y.jpg";
-import pdf from "../../img/pdf.svg";
-import doc from "../../img/doc.svg";
-import docx from "../../img/docx.svg";
-import rar from "../../img/rar.svg";
-import xls from "../../img/xls.svg";
-import jpg from "../../img/jpg.svg";
 import { strapiGet } from "../../api/client";
-
-const type = {
-  pdf,
-  doc,
-  docx,
-  rar,
-  xls,
-  jpg,
-};
+import { DocLine } from "../../components/DocList/DocList";
 
 const EXPERT_GROUP_MARKER = "Эксперт РА";
 const SECTION_YEARS = [2026, 2025];
@@ -48,27 +34,15 @@ function toSectionYear(year) {
 
 function DocumentLink({ fileData }) {
   if (!fileData?.url) return <p>Файл недоступен</p>;
-
-  const ext = (fileData.ext || "").slice(1).toLowerCase();
-
   return (
-    <a
-      className="doc-line"
+    <DocLine
       href={`${addressServer}${fileData.url}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={(event) => event.stopPropagation()}
-    >
-      <div className="doc-line__wrap-icon">
-        <img src={type[ext] || pdf} alt={`icon ${ext || "file"}`} loading="lazy" decoding="async"/>
-      </div>
-      <div className="doc-line__wrap-text">
-        <span className="doc-line__name">{fileData.name}</span>
-        <span className="doc-line__file-info">
-          {ext.toUpperCase()} {Math.round(fileData.size)} kb
-        </span>
-      </div>
-    </a>
+      name={fileData.name}
+      ext={fileData.ext}
+      size={fileData.size}
+      download={false}
+      onOpen={(event) => event.stopPropagation()}
+    />
   );
 }
 
@@ -247,13 +221,7 @@ export default function InvestorDetail() {
 // import TopImage from "../../components/TopImage";
 // import img4c2c362e8d8fa557788c556795d32fae from "../../img/photo_5343684875758200971_y.jpg";
 
-// import pdf from "../../img/pdf.svg";
-// import doc from "../../img/doc.svg";
-// import docx from "../../img/docx.svg";
-// import rar from "../../img/rar.svg";
-// import xls from "../../img/xls.svg";
-// import jpg from "../../img/jpg.svg";
-
+// // // // // // 
 // const type = {
 //   pdf,
 //   doc,
@@ -366,13 +334,7 @@ export default function InvestorDetail() {
 // import TopImage from "../../components/TopImage";
 // import img4c2c362e8d8fa557788c556795d32fae from "../../img/photo_5343684875758200971_y.jpg";
 
-// import pdf from "../../img/pdf.svg";
-// import doc from "../../img/doc.svg";
-// import docx from "../../img/docx.svg";
-// import rar from "../../img/rar.svg";
-// import xls from "../../img/xls.svg";
-// import jpg from "../../img/jpg.svg";
-
+// // // // // // 
 // const type = {
 //   pdf,
 //   doc,
