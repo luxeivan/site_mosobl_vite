@@ -131,7 +131,6 @@ const stationPopupBranch = (attributes, statecode) => `<div>
   <b>Режим работы:</b> ${attributes.operating_mode}<br>
   ${attributes.disabled || statecode !== "available" ? UNAVAILABLE_NOTE : ""}
 </div>`;
-let tempArray = [];
 
 export default React.memo(function ElectricChargingStations() {
   const [loadingAllStation, setLoadingAllStation] = useState(false);
@@ -162,29 +161,34 @@ export default React.memo(function ElectricChargingStations() {
   //       console.log(err);
   //     });
   // }
-  async function getAllStation(page = 1) {
-    await externalApi
-      .get(
+  // Забираем все страницы ЭЗС. Аккумулятор передаём параметром, а не держим
+  // в переменной модуля: иначе при повторном монтировании (StrictMode, возврат
+  // на страницу) список накапливался и каждая станция появлялась дважды.
+  async function getAllStation(page = 1, acc = []) {
+    let res;
+    try {
+      res = await externalApi.get(
         `${chargingAddressServer}/api/ezses?populate=*&pagination[page]=${page}&pagination[pageSize]=100`
-      )
-      .then(async (res) => {
-        //await setAllListStation((prev) => prev.concat(res.data.data));
-        //console.log('0: ',res.data.data);
-        tempArray = tempArray.concat(res.data.data);
-        //console.log('1: ',tempArray);
-        if (
-          res.data.meta.pagination.pageCount !== res.data.meta.pagination.page
-        ) {
-          await getAllStation(res.data.meta.pagination.page + 1);
-        } else {
-          // console.log('2: ',tempArray);
-          setAllListStation(tempArray);
-        }
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+      );
+    } catch (err) {
+      console.log(err);
+      return;
+    }
+
+    const collected = acc.concat(res.data.data);
+    const pagination = res.data.meta.pagination;
+
+    if (pagination.pageCount !== pagination.page) {
+      await getAllStation(pagination.page + 1, collected);
+      return;
+    }
+
+    // на всякий случай убираем дубли по id (некоторые CMS-выгрузки их содержат)
+    const unique = new globalThis.Map();
+    collected.forEach((station) => unique.set(station.id, station));
+    setAllListStation([...unique.values()]);
   }
+
   useEffect(() => {
     getAllStation();
   }, []);

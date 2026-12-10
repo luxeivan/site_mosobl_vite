@@ -45,12 +45,13 @@ const toCoords = (coords) => {
   return [lat, lon];
 };
 
-const iconStyle = (src, imgSize, scale = 1) =>
+const iconStyle = (src, imgSize, scale = 1, opacity = 1) =>
   new Style({
     image: new Icon({
       src: src || DEFAULT_ICON,
       anchor: [0.5, 1],
       crossOrigin: "anonymous",
+      opacity,
       ...(imgSize ? { imgSize, scale } : {}),
     }),
   });
@@ -94,7 +95,13 @@ const dominantColor = (members) => {
 };
 
 const markerStyle = (marker = {}) => {
-  if (marker.icon) return iconStyle(marker.icon, marker.iconImgSize, marker.iconScale);
+  if (marker.icon)
+    return iconStyle(
+      marker.icon,
+      marker.iconImgSize,
+      marker.iconScale,
+      marker.iconOpacity ?? 1,
+    );
   if (marker.label) return labelStyle(marker.label, marker.labelColor);
   return iconStyle();
 };
@@ -250,7 +257,11 @@ export default function MapView({
     map.getView().on("change:resolution", onResolution);
 
     mapRef.current = map;
-    if (import.meta.env.DEV) window.__olMap = map; // отладка карты в dev
+    if (import.meta.env.DEV) {
+      // отладка карт в dev
+      window.__olMap = map;
+      window.__olMaps = [...(window.__olMaps || []).filter(Boolean), map];
+    }
 
     // Колесо над картой не должно прокручивать страницу. OpenLayers гасит событие
     // только когда зум реально меняется (на границах minZoom/maxZoom — уже нет),
@@ -262,8 +273,12 @@ export default function MapView({
     return () => {
       container.removeEventListener("wheel", stopWheel);
       map.setTarget(undefined);
+      map.dispose();
       mapRef.current = null;
       markerLayerRef.current = null;
+      if (import.meta.env.DEV && window.__olMaps) {
+        window.__olMaps = window.__olMaps.filter((item) => item !== map);
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -302,7 +317,7 @@ export default function MapView({
 
     if (!useClusterEarly) {
       const resolution = map.getView().getResolution() || 1;
-      const radius = 26 * resolution;
+      const radius = 34 * resolution;
       const groups = {};
       prepared.forEach((item) => {
         const key = `${item.coords[0].toFixed(5)},${item.coords[1].toFixed(5)}`;
