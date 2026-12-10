@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@pbe/react-yandex-maps": "^1.2.5",
     "@reduxjs/toolkit": "^2.5.0",
     "@strapi/client": "^1.4.0",
     "antd": "^5.23.1",
@@ -19,6 +18,7 @@
     "dayjs": "^1.11.13",
     "framer-motion": "^11.17.0",
     "markdown-to-jsx": "^7.7.3",
+    "ol": "^10.11.0",
     "qs": "^6.13.1",
     "react": "^19.1.0",
     "react-cookie": "^8.1.2",

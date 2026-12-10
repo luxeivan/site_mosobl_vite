@@ -7,4 +7,12 @@ export default defineConfig({
   server: {
     port: 5174,
   },
+  resolve: {
+    // ol — один экземпляр модулей, иначе ломается instanceof внутри Map/View
+    dedupe: ["ol"],
+  },
+  optimizeDeps: {
+    // OpenLayers не предсобираем: иначе Vite создаёт копии модулей и ol ломается
+    exclude: ["ol"],
+  },
 })

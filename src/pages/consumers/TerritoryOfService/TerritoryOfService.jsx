@@ -5,7 +5,6 @@ import img2fde80ac63c76cbc7aa002fb91d2bd94 from "../../../img/2fde80ac63c76cbc7a
 import { Button, Descriptions, Flex, Input, Modal, Table, Typography } from 'antd';
 import { chargingAddressServer } from "../../../config";
 import { strapi } from '@strapi/client';
-import { YMaps, Map, Placemark, ZoomControl } from "@pbe/react-yandex-maps";
 import debounce from "../../../utils/debounce";
 import styles from "./TerritoryOfService.module.css"
 import { Link } from 'react-router';
@@ -274,76 +273,9 @@ export default function TerritoryOfService() {
                     ]} />
                 }
 
-                {/* {currentTerritory?.listFiasHouse?.length > 0 &&
-                    (() => {
-                        let latitude = 55.754475
-                        let longitude = 37.621869
-                        if ((latitude = currentTerritory.listFiasHouse[Math.round(currentTerritory.listFiasHouse.length / 2)]?.latitude) && (longitude = currentTerritory.listFiasHouse[Math.round(currentTerritory.listFiasHouse.length / 2)]?.longitude)) {
-                            return < YMaps >
-                                <Map
-                                    state={{
-                                        center: [
-                                            currentTerritory.listFiasHouse[Math.round(currentTerritory.listFiasHouse.length / 2)]?.latitude,
-                                            currentTerritory.listFiasHouse[Math.round(currentTerritory.listFiasHouse.length / 2)]?.longitude
-                                        ],
-                                        zoom: 16,
-                                        behaviors: ["scrollZoom", "drag"],
-                                    }}
-                                    className="yandex-map"
-                                    modules={["geoObject.addon.balloon", "geoObject.addon.hint"]}
-                                >
-                                    <ZoomControl />
-                                    {currentTerritory.listFiasHouse.map((item, index) => {
-                                        return (
-                                            <Placemark
-                                                // onClick={(event) => {
-                                                //     event.preventDefault()
-                                                //     console.log(item.attributes.address)
-                                                // }}
-                                                key={index}
-                                                geometry={{
-                                                    type: "Point",
-                                                    coordinates: [
-                                                        item.latitude,
-                                                        item.longitude,
-                                                    ],
-                                                }}
-                                                properties={{
-                                                    // balloonContent: `${item.houseNumber}`,
-                                                    // iconContent: "X",
-                                                    //hintContent: "Ну давай уже тащи",
-                                                    //balloonContent: 'А эта — новогодняя',
-                                                    iconContent: `${item.houseNumber}`,
-                                                    hintContent: `${item.houseNumber}`,
-                                                }}
-                                                options={{
-                                                    // iconLayout: "default#image",
-                                                    preset: "islands#redStretchyIcon",
-                                                    // Своё изображение иконки метки.
-                                                    // iconImageHref: (() => {
-                                                    //     if (item.attributes.disabled || item.statecode != "available") {
-                                                    //         return chargingIco_dis
-                                                    //     } else if (item.attributes.power == 22) {
-                                                    //         return chargingIco22
-                                                    //     } else if (item.attributes.power == 150) {
-                                                    //         return chargingIco150
-                                                    //     } else {
-                                                    //         return chargingIco
-                                                    //     }
-                                                    // })(),
-                                                    // iconImageSize,
-                                                }}
-                                            />
-                                        );
-                                    })}
-                                </Map>
-                            </YMaps>
-                        } else {
-                            return false
-                        }
-
-                    })()
-                } */}
+                {/* Карта домов отключена. Если понадобится — делать на
+                    src/components/Map/MapView (Яндекс.Карты убраны с сайта),
+                    координаты брать из currentTerritory.listFiasHouse. */}
                 {currentFilial &&
                     <Flex style={{ margin: 20 }} align='center' justify='center'>
 

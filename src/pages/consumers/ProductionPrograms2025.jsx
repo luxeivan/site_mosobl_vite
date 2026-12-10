@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { YMaps, Map, Placemark, ZoomControl } from "@pbe/react-yandex-maps";
+import MapView from "../../components/Map/MapView";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import img37550ba6c53ac1236dc634e6c4f22cc1 from "../../img/37550ba6c53ac1236dc634e6c4f22cc1.jpg";
@@ -43,42 +43,21 @@ export default function ProductionPrograms2025() {
       />
       <div className="page-grid__content" id="content">
         <div className="text-area">
-          <YMaps>
-            <Map
-              state={{
-                center: [55.754475, 37.621869],
-                zoom: 8,
-                behaviors: ["scrollZoom", "drag"],
-              }}
-              className="yandex-map"
-              modules={["geoObject.addon.balloon", "geoObject.addon.hint"]}
-            >
-              <ZoomControl />
-              {productionPrograms?.map((item, index) => {
-                return (
-                  <Placemark
-                    key={index}
-                    geometry={{
-                      type: "Point",
-                      coordinates: [item.latitude, item.longitude],
-                    }}
-                    properties={{
-                      balloonContent: `<div className="ballon-down">
-                                            <p style="color: #000; margin-bottom: 5px">Производственная программа ${item.name}</p>
-                                            <a href="${addressServer}${item.file[0].url}" rel="noopener noreferrer" target="_blank" >Посмотреть</a>
-                                            </div>`,
-
-                      iconContent: `${item.name}`,
-                      hintContent: `${item.name}`,
-                    }}
-                    options={{
-                      preset: "islands#orangeStretchyIcon",
-                    }}
-                  />
-                );
-              })}
-            </Map>
-          </YMaps>
+          <MapView
+            center={[55.754475, 37.621869]}
+            zoom={8}
+            markers={(productionPrograms || []).map((item, index) => ({
+              id: index,
+              coordinates: [item.latitude, item.longitude],
+              hint: item.name,
+              label: item.name,
+              labelColor: "#e37021",
+              popup: `<div>
+                <p style="margin-bottom: 5px">Производственная программа ${item.name}</p>
+                <a href="${addressServer}${item.file[0].url}" rel="noopener noreferrer" target="_blank">Посмотреть</a>
+              </div>`,
+            }))}
+          />
           <ul
             style={{
               marginTop: "20px",

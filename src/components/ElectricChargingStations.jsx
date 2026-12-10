@@ -2,7 +2,7 @@ import { externalApi } from "../api/client";
 import React, { useCallback } from "react";
 import { useState } from "react";
 import { useEffect } from "react";
-import { YMaps, Map, Placemark, ZoomControl } from "@pbe/react-yandex-maps";
+import MapView from "./Map/MapView";
 import { chargingAddressServer } from "../config";
 import chargingIco from "../img/Chargingico.png";
 import chargingIco22 from "../img/Chargingico22.png";
@@ -15,7 +15,45 @@ import punkte from "../img/charging/b8a82179-eef4-4056-b198-0521b8e9f91d.jpg";
 import { utils, writeFileXLSX } from "xlsx";
 import { Button, Flex } from "antd";
 
-const iconImageSize = [130 / 4, 221 / 4];
+const iconImageSize = [130, 221];
+const iconScale = 0.25;
+
+/** Иконка маркера в зависимости от мощности и доступности ЭЗС. */
+const stationIcon = (attributes, statecode) => {
+  if (attributes.disabled || statecode !== "available") return chargingIco_dis;
+  if (attributes.power == 22) return chargingIco22;
+  if (attributes.power == 150) return chargingIco150;
+  if (attributes.power == 200) return chargingIco200;
+  return chargingIco;
+};
+
+const UNAVAILABLE_NOTE =
+  "<h4 style='color: red; margin-bottom: 0'>ВРЕМЕННО НЕДОСТУПНА</h4>";
+
+/** Балун для карты всех ЭЗС. */
+const stationPopupAll = (attributes, statecode) => `<div>
+  <b>Адрес:</b> ${attributes.address}<br>
+  <b>Мощность:</b> ${attributes.power} кВт<br>
+  <b>Тип разьема:</b> ${attributes.connector_type}<br>
+  <b>Режим зарядки:</b> ${attributes.charging_mode}<br>
+  <b>Способ монтажа:</b> ${attributes.method_of_installation}<br>
+  <b>Мобильное приложение:</b> PUNKT E<br>
+  <b>Тех. поддержка:</b> +7 (800) 222-37-00<br>
+  <b>Режим работы:</b> ${attributes.operating_mode}<br>
+  ${attributes.disabled || statecode !== "available" ? UNAVAILABLE_NOTE : ""}
+</div>`;
+
+/** Балун для карты ЭЗС внутри филиала. */
+const stationPopupBranch = (attributes, statecode) => `<div>
+  <b>Адрес:</b> ${attributes.address}<br>
+  <b>Мощность:</b> ${attributes.power} кВт/ч<br>
+  <b>Тип разьема:</b> ${attributes.connector_type}<br>
+  <b>Режим зарядки:</b> ${attributes.charging_mode}<br>
+  <b>Мобильное приложение:</b> ${attributes.mobile_applications}<br>
+  <b>Тех. поддержка:</b> ${attributes.support_phone_number}<br>
+  <b>Режим работы:</b> ${attributes.operating_mode}<br>
+  ${attributes.disabled || statecode !== "available" ? UNAVAILABLE_NOTE : ""}
+</div>`;
 let tempArray = [];
 
 export default React.memo(function ElectricChargingStations() {
@@ -391,126 +429,35 @@ export default React.memo(function ElectricChargingStations() {
               </label>
             </div>
           </div>
-          <YMaps>
-            <Map
-              state={{
-                center: [55.754475, 37.621869],
-                zoom: 8,
-                behaviors: ["scrollZoom", "drag"],
-              }}
-              className="yandex-map"
-              modules={["geoObject.addon.balloon", "geoObject.addon.hint"]}
-            >
-              <ZoomControl />
-              {listAllStationWithStatus
-                .filter((item) => {
-                  if (item.statecode != "available" && !filter.unavailable)
-                    return false;
-                  if (item.attributes.disabled && !filter.unavailable)
-                    return false;
-                  if (item.attributes.power == 22 && filter.power22)
-                    return true;
-                  if (item.attributes.power == 3.5 && filter.power3_5)
-                    return true;
-                  if (item.attributes.power == 150 && filter.power150)
-                    return true;
-                  if (item.attributes.power == 200 && filter.power200)
-                    return true;
+          <MapView
+            center={[55.754475, 37.621869]}
+            zoom={8}
+            cluster
+            fitBounds={false}
+            markers={listAllStationWithStatus
+              .filter((item) => {
+                if (item.statecode != "available" && !filter.unavailable)
                   return false;
-                })
-                .map((item, index) => {
-                  return (
-                    <Placemark
-                      // onClick={(event) => {
-                      //     event.preventDefault()
-                      //     console.log(item.attributes.address)
-                      // }}
-                      key={index}
-                      geometry={{
-                        type: "Point",
-                        coordinates: [
-                          item.attributes.latitude,
-                          item.attributes.longitude,
-                        ],
-                      }}
-                      properties={{
-                        balloonContent: `<div className="ballon-down">
-                                                            <b>Адрес:</b> ${item.attributes
-                            .address
-                          }<br>
-                                                            <b>Мощность:</b> ${item.attributes
-                            .power
-                          } кВт<br>
-                                                            <b>Тип разьема:</b> ${item.attributes
-                            .connector_type
-                          }<br>
-                                                            <b>Режим зарядки:</b> ${item.attributes
-                            .charging_mode
-                          }<br>
-                                                            <b>Способ монтажа:</b> ${item.attributes
-                            .method_of_installation
-                          }<br>
-                                                            <b>Мобильное приложение:</b> PUNKT E<br>
-                                                            <b>Тех. поддержка:</b> +7 (800) 222-37-00<br>
-                                                            <b>Режим работы:</b> ${item.attributes
-                            .operating_mode
-                          }<br>
-                                                            ${item.attributes
-                            .disabled ||
-                            item.statecode !=
-                            "available"
-                            ? "<h4 style='color: red; margin-bottom: 0'>ВРЕМЕННО НЕДОСТУПНА</h4>"
-                            : ""
-                          }
-                                                            </div>`,
-                        //iconContent: "X",
-                        //hintContent: "Ну давай уже тащи",
-                        //balloonContent: 'А эта — новогодняя',
-                        iconContent: "12",
-                        hintContent: `${item.attributes.address}`,
-                      }}
-                      options={{
-                        iconLayout: "default#image",
-                        // Своё изображение иконки метки.
-                        iconImageHref: (() => {
-                          if (item.attributes.disabled || item.statecode != "available") {
-                            return chargingIco_dis
-                          } else if (item.attributes.power == 22) {
-                            return chargingIco22
-                          } else if (item.attributes.power == 150) {
-                            return chargingIco150
-                          } else if (item.attributes.power == 200) {
-                            return chargingIco200
-                          } else {
-                            return chargingIco
-                          }
-                        })(),
-                        // item.attributes.power == 22
-                        //   ? item.attributes.disabled ||
-                        //     item.statecode != "available"
-                        //     ? chargingIco_dis
-                        //     : chargingIco22
-                        //   : item.attributes.disabled ||
-                        //     item.statecode != "available"
-                        //     ? chargingIco_dis
-                        //     : chargingIco,
-                        // Размеры метки.
-                        iconImageSize,
-                        // Смещение левого верхнего угла иконки относительно
-                        // её "ножки" (точки привязки).
-                        //iconImageOffset: [-5, -38],
-                        //preset: "islands#orangeAutoIcon",
-                        // preset: "islands#icon",
-                        // preset: "islands#greenDotIconWithCaption",
-                        // iconLayout: "default#image",
-                        // iconColor: "red",
-                        //iconImageHref: noPlug,
-                      }}
-                    />
-                  );
-                })}
-            </Map>
-          </YMaps>
+                if (item.attributes.disabled && !filter.unavailable) return false;
+                if (item.attributes.power == 22 && filter.power22) return true;
+                if (item.attributes.power == 3.5 && filter.power3_5) return true;
+                if (item.attributes.power == 150 && filter.power150) return true;
+                if (item.attributes.power == 200 && filter.power200) return true;
+                return false;
+              })
+              .map((item) => ({
+                id: item.id,
+                coordinates: [
+                  item.attributes.latitude,
+                  item.attributes.longitude,
+                ],
+                hint: item.attributes.address,
+                icon: stationIcon(item.attributes, item.statecode),
+                iconImgSize: iconImageSize,
+                iconScale,
+                popup: stationPopupAll(item.attributes, item.statecode),
+              }))}
+          />
         </>
       ) : (
         <>
@@ -670,104 +617,29 @@ export default React.memo(function ElectricChargingStations() {
                 </div>
                 {currentOpenRow === index && (
                   <>
-                    <YMaps>
-                      <Map
-                        state={{
-                          center: [
-                            item.ezs[0].attributes.latitude,
-                            item.ezs[0].attributes.longitude,
-                          ],
-                          zoom: 11,
-                          behaviors: ["disable('scrollZoom')", "drag"],
-                        }}
-                        className="yandex-map"
-                        modules={[
-                          "geoObject.addon.balloon",
-                          "geoObject.addon.hint",
-                        ]}
-                      >
-                        <ZoomControl />
-                        {item.ezs.map((item, index) => {
-                          return (
-                            <Placemark
-                              key={index}
-                              geometry={{
-                                type: "Point",
-                                coordinates: [
-                                  item.attributes.latitude,
-                                  item.attributes.longitude,
-                                ],
-                              }}
-                              properties={{
-                                balloonContent: `<div className="ballon-down">
-                                                            <b>Адрес:</b> ${item.attributes
-                                    .address
-                                  }<br>
-                                                            <b>Мощность:</b> ${item.attributes
-                                    .power
-                                  } кВт/ч<br>
-                                                            <b>Тип разьема:</b> ${item.attributes
-                                    .connector_type
-                                  }<br>
-                                                            <b>Режим зарядки:</b> ${item.attributes
-                                    .charging_mode
-                                  }<br>
-                                                            <b>Мобильное приложение:</b> ${item.attributes
-                                    .mobile_applications
-                                  }<br>
-                                                            <b>Тех. поддержка:</b> ${item.attributes
-                                    .support_phone_number
-                                  }<br>
-                                                            <b>Режим работы:</b> ${item.attributes
-                                    .operating_mode
-                                  }<br>
-                                                            ${item.attributes
-                                    .disabled ||
-                                    item.statecode !=
-                                    "available"
-                                    ? "<h4 style='color: red; margin-bottom: 0'>ВРЕМЕННО НЕДОСТУПНА</h4>"
-                                    : ""
-                                  }
-                                                            </div>`,
-                                //iconContent: "X",
-                                //hintContent: "Ну давай уже тащи",
-                                //balloonContent: 'А эта — новогодняя',
-                                iconContent: "12",
-                                hintContent: `${item.attributes.address}`,
-                              }}
-                              options={{
-                                iconLayout: "default#image",
-                                // Своё изображение иконки метки.
-                                iconImageHref: (() => {
-                                  if (item.attributes.disabled || item.statecode != "available") {
-                                    return chargingIco_dis
-                                  } else if (item.attributes.power == 22) {
-                                    return chargingIco22
-                                  } else if (item.attributes.power == 150) {
-                                    return chargingIco150
-                                  } else if (item.attributes.power == 200) {
-                                    return chargingIco200
-                                  } else {
-                                    return chargingIco
-                                  }
-                                })(),
-                                // Размеры метки.
-                                iconImageSize,
-                                // Смещение левого верхнего угла иконки относительно
-                                // её "ножки" (точки привязки).
-                                //iconImageOffset: [-5, -38],
-                                //preset: "islands#orangeAutoIcon",
-                                // preset: "islands#icon",
-                                // preset: "islands#greenDotIconWithCaption",
-                                // iconLayout: "default#image",
-                                // iconColor: "red",
-                                //iconImageHref: noPlug,
-                              }}
-                            />
-                          );
-                        })}
-                      </Map>
-                    </YMaps>
+                    <MapView
+                      center={[
+                        item.ezs[0].attributes.latitude,
+                        item.ezs[0].attributes.longitude,
+                      ]}
+                      zoom={11}
+                      fitBounds={false}
+                      markers={item.ezs.map((station) => ({
+                        id: station.id,
+                        coordinates: [
+                          station.attributes.latitude,
+                          station.attributes.longitude,
+                        ],
+                        hint: station.attributes.address,
+                        icon: stationIcon(station.attributes, station.statecode),
+                        iconImgSize: iconImageSize,
+                        iconScale,
+                        popup: stationPopupBranch(
+                          station.attributes,
+                          station.statecode,
+                        ),
+                      }))}
+                    />
                   </>
                 )}
               </div>

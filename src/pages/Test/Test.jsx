@@ -230,6 +230,7 @@ export default function InformationDisclosureTest() {
         title="Раскрытие информации"
       />
 
+      <div className="container">
       <div style={{ background: "#faf9f7" }}>
         <div
           style={{
@@ -454,6 +455,7 @@ export default function InformationDisclosureTest() {
           </Content>
         </Layout>
       </Layout>
+      </div>
 
       <Modal
         open={globalVisible}

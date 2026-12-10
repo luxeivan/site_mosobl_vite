@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { YMaps, Map, Placemark, ZoomControl } from "@pbe/react-yandex-maps";
+import MapView from "../components/Map/MapView";
 import { addressServer } from "../config";
 import man from "../img/man.svg";
 import { motion } from 'framer-motion'
 import TopImage from "../components/TopImage";
 import { strapiGet } from "../api/client";
 import { setPageTitle } from "../seo/meta";
-const mapState = { center: [55.76, 37.64], zoom: 8, behaviors: ["disable('scrollZoom')", "drag"] };
+const FILIAL_POINT_ICON = `${addressServer}/uploads/Point1_0971a3cd12.svg?updated_at=2022-10-26T13:39:22.952Z`;
 export default function Filial() {
   const [filial, setFilial] = useState({});
   const params = useParams();
@@ -167,30 +167,17 @@ export default function Filial() {
           </div>
         </section>
       </div>
-      <YMaps className="YMaps">
-        <Map state={mapState} className="yandex-map" modules={["geoObject.addon.balloon", "geoObject.addon.hint"]}>
-          <ZoomControl />
-          {filial &&
-            filial.proizvodstvennye_otdeleniyas?.map((item, index) => (
-              <Placemark
-                key={index}
-                geometry={{
-                  type: "Point",
-                  coordinates: [item.latitude, item.longitude],
-                }}
-                properties={{
-                  balloonContent: `<div class="ballon-down">${item.name}</div>`,
-                  hintContent: item.address,
-                }}
-                options={{
-                  preset: "islands#greenDotIconWithCaption",
-                  iconLayout: "default#image",
-                  iconImageHref: `${addressServer}/uploads/Point1_0971a3cd12.svg?updated_at=2022-10-26T13:39:22.952Z`,
-                }}
-              />
-            ))}
-        </Map>
-      </YMaps>
+      <MapView
+        center={[55.76, 37.64]}
+        zoom={8}
+        markers={(filial?.proizvodstvennye_otdeleniyas || []).map((item) => ({
+          id: item.id,
+          coordinates: [item.latitude, item.longitude],
+          hint: item.address,
+          icon: FILIAL_POINT_ICON,
+          popup: `<div>${item.name}</div>`,
+        }))}
+      />
 
     </motion.div>
   );

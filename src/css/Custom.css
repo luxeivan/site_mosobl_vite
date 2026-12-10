@@ -435,6 +435,22 @@ button.wrap-link {
   margin-top: 20px;
 }
 
+/* Ссылки внутри балунов карты (контент приходит HTML-строкой) */
+.map-popup__link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border: 1px solid #e37021;
+  border-radius: 4px;
+  color: #e37021;
+  font-weight: 500;
+}
+
+.map-popup__link:hover {
+  background: #e37021;
+  color: #ffffff;
+}
+
 .yandex-map__button {
   display: block;
   width: 100px;
@@ -460,11 +476,6 @@ button.wrap-link {
 .button__back:hover {
   background-color: gray;
   color: #fff;
-}
-
-.yandex-map {
-  width: 100%;
-  height: 500px;
 }
 
 /* .ballon-down {
