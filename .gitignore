@@ -23,3 +23,12 @@ site_mosobl_vite.code-workspace
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local agent/debug artifacts
+agentDialog/
+.playwright-cli/

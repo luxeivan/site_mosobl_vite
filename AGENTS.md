@@ -1,0 +1,152 @@
+# AGENTS.md — Официальный сайт АО «Мособлэнерго»
+
+Контекст для ИИ-агентов и разработчиков. Читать перед правками.
+
+## Что это
+
+Публичный SPA-сайт энергокомпании АО «Мособлэнерго» (mosoblenergo.ru): новости, филиалы,
+раскрытие информации, техприсоединение, плановые/аварийные отключения, вакансии,
+спецпроекты («20 лет»), зарядные станции. ~50 маршрутов, весь контент — из внешней Strapi CMS.
+
+Итерация на Vite (перенос с CRA — см. «Наследие CRA»).
+
+## Расположение и стек
+
+- Путь: `D:\projects\01-mosoblenergo\site-vite`
+- npm-пакет: `site_mosobl_vite`, версия 0.0.0
+- Стек: React 19 + Vite 6 (SPA, `react-router-dom` 7, Redux Toolkit, antd 5, axios, framer-motion)
+- Git: https://github.com/luxeivan/site_mosobl_vite.git (ветки: `master`, `ivan`, `Stas`, `changeHeader`)
+- Статус: 🟡 спящий
+- **Источник:** `D:\web\site_mosobl_vite`
+
+## Запуск / проверка
+
+```bash
+npm install
+npm run dev      # http://localhost:5174 (порт задан в vite.config.js)
+npm run build    # dist/ (в git не попадает)
+npm run preview  # локальный просмотр сборки
+npm run lint     # eslint 9, плоский конфиг
+```
+
+Тестов нет. **Линт сейчас красный (≈123 error / 16 warning) — это унаследованный baseline.**
+Правило: не увеличивать число ошибок; править чужой код под линт только по задаче.
+`.env` в репозитории нет и быть не должно.
+
+## Точка входа и сквозная обвязка
+
+- `src/main.jsx` → `Provider(store)` → `App` (StrictMode).
+- `src/App.jsx` — все роуты в одном файле + постоянная обвязка:
+  `CookiesProvider` → `Cookie` (баннер согласия на cookie), `Header`, `<Routes>`,
+  `RobotAssistant` (ИИ-чат, плавающая кнопка), `GosuslugiBanner`, `Footer`.
+- `src/store/menu.js` — статическое дерево главного меню (`mainMenu`), из него рисуются
+  Header и Footer. **Новый раздел = правка `menu.js` + `Route` в `App.jsx`.**
+- `src/store/store.js` + `mosoblSlice.js` — Redux подключён, но фактически мёртв
+  (ни один компонент не читает `useSelector`). Новое состояние лучше держать локально.
+
+## Структура
+
+```
+src/
+  App.jsx            роуты и сквозные компоненты
+  main.jsx           вход
+  config.js          адреса бэкендов (единственное место!)
+  store/             menu.js (меню), redux (мёртвый)
+  components/        Header (1047 строк!), Footer, Cookie, TopImage, Container1600,
+                     Cookie, GosuslugiBanner, RobotAssistant, FeedbackForm/, Disconnect/,
+                     TechnologicalConnection/, MainDirections/, ServicePassports/, MarkDownText/
+  pages/             страницы по разделам; крупные разделы — подкаталоги
+                     (Vacancy/, InformationDisclosures/, SpecialProjects/, TwentyYears/,
+                     consumers/, Investors/, Certs/, Test/)
+  css/               Normalize.css, App.css (~12 300 строк, основная масса стилей), Custom.css
+  img/               картинки/иконки/шрифты, ~109 МБ (включая 20years/, vacancies/, charging/)
+public/              favicon, manifest.json, robots.txt, 20years/pages/
+```
+
+Соглашение об именах: `pages/<Раздел>.jsx` — верхний уровень раздела,
+`pages/<раздел>/<Страница>.jsx` — вложенные. CSS-модули (`*.module.css`) есть только
+у новых компонентов; остальное — глобальные классы в `css/App.css`.
+
+## Маршруты (главное)
+
+| Путь | Компонент | Комментарий |
+|---|---|---|
+| `/` | `pages/Main` | главная, меню и блоки из `main-page-menus` |
+| `/antiCorruption` | `pages/AntiCorruption` | текущая страница (в меню) |
+| `/anti-corruption` | `pages/AntiCorruptionNew/AntiCorruptionNew` | новая версия по ТЗ СБ, **скрытая** — в `menu.js` не добавлена |
+| `/informationDisclosures` | `pages/Test/Test` | **новое** раскрытие информации |
+| `/informationDisclosures/:id` | `InformationDisclosuresItem` | старое раскрытие (в шапке помечено как legacy) |
+| `/informationDisclosures/companyratings[/expert]` | `CompanyRatings[/Expert]` | рейтинги |
+| `/consumers`… | `pages/consumers/*` | техприсоединение, отключения, услуги |
+| `/plannedOutages` и `/consumer/planovye-raboty/planovye-otklyucheniya` | `PlannedOutages` | два пути на одну страницу (внешние ссылки) |
+| `/territory`, `/territoryOfService` | `TerritoryOfService` | дубль-алиасы |
+| `/news`, `/news2` | `News2` | `pages/News.jsx` не используется |
+| `/mycareer`, `/secrethr` | `Vacancies`, `VacanciesTwo` | |
+| `/secret` | `SecretDisconnect` | служебная страница отключений для внутренних ссылок |
+| `/20years` | `TwentyYears` | флипбук, картинки в `public/20years` и `src/img/20years` |
+| `/*` | `Page404` | |
+
+При добавлении роута проверять, нет ли уже алиаса: исторически один и тот же экран
+живёт на 2–3 URL, потому что старые ссылки и SEO нельзя ломать.
+
+## Данные и внешние сервисы
+
+Все адреса — в `src/config.js` (`addressServer`, `chargingAddressServer`). Менять только осознанно.
+
+- **Strapi CMS**: `https://mosoblenergo.ru/back/api/*` (`filialies`, `news`, `information-disclosures`,
+  `investorams`, `main-page-menus`, `proizvodstvennye-programmies`, …), файлы — `${addressServer}/uploads/...`.
+  Формат — Strapi: `data[].attributes`, `populate[...]`, пагинация `pagination[page]`.
+- **Отключения (JTN)**: `https://jtv.mosoblenergo.ru/services/site/planned-outages` и `.../emergency-outages`
+  (переопределяются `VITE_JTN_PLANNED_OUTAGES_URL` / `VITE_JTN_EMERGENCY_OUTAGES_URL`).
+- **Зарядные станции / PlugMe**: `https://nopowersupply.mosoblenergo.ru/station/api/...` (+ `@strapi/client`),
+  `https://plugme.ru/oauth2/token` и `https://plugme.ru/api/v1/charge_point/list`.
+- **Робот-ассистент**: webhook n8n `https://n8n.mosoblenergo.ru/webhook/...` (POST, потоковый ответ).
+- **Прочее**: `https://subscribers.mosoblenergo.ru/api/countSubscriber` (счётчик), виджеты
+  `pos.gosuslugi.ru` (banner + форма) и Яндекс.Метрика (id 90999336) — подключены в `index.html`.
+- Форма обратной связи (`components/FeedbackForm`) **не отправляет запросы**: собирает `mailto:` на
+  `mail@mosoblenergo.ru`.
+
+Слоя API нет: каждый компонент сам грузит данные (`fetch` или `axios`, без единого паттерна),
+состояния загрузки/ошибки — локальные `useState`. Повторяющиеся вещи копипастятся — при правке
+проверять соседние компоненты того же раздела.
+
+## Стили и UI
+
+- Шрифт: локальный **Oswald** (`src/fonts/Oswald`) + системный стек из `src/index.css`.
+- Основные стили — глобальные классы в `src/css/App.css`; точечные оверрайды — `Custom.css`.
+  Для новых независимых компонентов предпочтительны `*.module.css`.
+- `antd` v5 используется в Header/Cookie/формах; тема — через `theme.useToken()`.
+- Анимации — `framer-motion`, галереи — `react-photo-album` / `yet-another-react-lightbox`,
+  флипбук — `react-pageflip`, markdown — `markdown-to-jsx`, xlsx — с CDN sheetjs.
+- Вёрстка должна оставаться рабочей на мобильных: Header рисует отдельное мобильное меню
+  (второй проход по `mainMenu` в том же файле).
+
+## Наследие CRA и известные ловушки
+
+- `public/index.html` — шаблон CRA: там `%PUBLIC_URL%/logo192.png` (в Vite не подставляется),
+  старый `manifest.json`, а виджеты госуслуг инициализируются по событию `rendered`,
+  которое `App.jsx` рассылает через `document.dispatchEvent` в `useEffect`. Не удалять этот эффект.
+- `process.env.REACT_APP_*` в Vite **не работает** (в `Plugme.jsx` и `ElectricChargingStations.jsx`
+  превращается в `undefined`). Для новых переменных — `import.meta.env.VITE_*` (см. URL отключений).
+- `src/index.js.old`, `pages/Blank.jsx`, `pages/Reviews.jsx`, `pages/News.jsx`, `pages/consumers/Territory.jsx`,
+  `pages/consumers/AdditionalServices.jsx` — не подключены к роутам; удалять только по отдельной задаче.
+- `react-scripts: ^0.0.0` в зависимостях — заглушка после миграции, не использовать.
+- `src/img` — 109 МБ ассетов с хеш-именами и кириллицей в путях; не переименовывать и не «оптимизировать»
+  без явного запроса (сломаются ссылки и git-история).
+- Иконки для `/anti-corruption` сгенерированы (прозрачный PNG, палитра #E37021/#3A4558) и лежат в
+  `src/img/anticorruption/`; размеры выровнены, папка `agentDialog/` — рабочая (игнорируется).
+- `dist/`, `node_modules/`, `.playwright-cli/`, `agentDialog/` — локальные артефакты, в git не попадают.
+
+## Правила работы
+
+- Перед правками — `git status`; коммиты делать осмысленными, сообщения по-русски (как в истории).
+- Секреты (`.env`, токены, строки подключения) в git не коммитить и не выводить в чат.
+- Не менять чужие каталоги вне этого проекта; общие вещи (`D:\tools\*`) не трогать.
+- Контент и URL-структуру сайта согласовывать с заказчиком: это продакшн-сайт энергокомпании,
+  цены/тарифы/документы/телефоны берутся только из CMS или из ТЗ, не придумывать.
+- Правки в `Header.jsx` (1000+ строк), `App.css` (12k строк), `App.jsx` (все роуты) делать точечно,
+  через уникальные фрагменты, а не переписыванием файла.
+- После изменений минимум: `npm run build` (сборка должна проходить) + ручная проверка затронутых
+  страниц в браузере на десктопе и мобильной ширине.
+
+> git: github.com/luxeivan/site_mosobl_vite

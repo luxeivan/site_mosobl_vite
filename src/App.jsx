@@ -16,6 +16,7 @@ import Goals from "./pages/Goals";
 import MainDirections from "./pages/MainDirections";
 import Recuisites from "./pages/Recuisites";
 import AntiCorruption from "./pages/AntiCorruption";
+import AntiCorruptionNew from "./pages/AntiCorruptionNew/AntiCorruptionNew";
 import Certs from "./pages/Certs/Certs";
 import Gardeners from "./pages/Gardeners";
 import ContactForMedia from "./pages/ContactForMedia";
@@ -106,6 +107,8 @@ function App() {
             <Route path="/requisites" element={<Recuisites />} />
             <Route path="/mycareer" element={<Vacancies />} />
             <Route path="/antiCorruption" element={<AntiCorruption />} />
+            {/* Новая (скрытая) версия страницы, в меню не добавлена */}
+            <Route path="/anti-corruption" element={<AntiCorruptionNew />} />
             <Route path="/certs" element={<Certs />} />
             <Route path="/informationOnBonds" element={<InformationOnBonds />} />
             <Route path="/gardeners" element={<Gardeners />} />

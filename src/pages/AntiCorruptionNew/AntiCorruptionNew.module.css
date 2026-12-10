@@ -1,0 +1,710 @@
+.page {
+  --ink: #3a4558;
+  --muted: #767d8b;
+  --blue: #0061aa;
+  --orange: #e37021;
+  --line: #d8dade;
+  --soft: #f1f3f6;
+  --navy-from: #014a92;
+  --navy-to: #012a54;
+
+  padding: 0 clamp(16px, 2.9vw, 46px) 80px;
+  color: var(--ink);
+}
+
+/* ─── Вступление ─────────────────────────────────────────── */
+.intro {
+  max-width: 980px;
+  padding: 32px 0 4px;
+}
+
+.introLead {
+  margin: 0 0 10px;
+  font-family: "Oswald", sans-serif;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.introText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--muted);
+}
+
+/* ─── Секции ─────────────────────────────────────────────── */
+.section {
+  padding: 56px 0 0;
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+}
+
+.sectionHead {
+  margin-bottom: 32px;
+}
+
+.h2 {
+  position: relative;
+  margin: 0 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(58, 69, 88, 0.2);
+  font-family: "Oswald", sans-serif;
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 40px;
+  height: 4px;
+  background-color: var(--orange);
+}
+
+.sectionLead {
+  margin: 0;
+  max-width: 900px;
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--muted);
+}
+
+/* ─── «Мы против коррупции» ──────────────────────────────── */
+.reportLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.reportGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 20px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reportCard {
+  position: relative;
+  padding: 24px 26px;
+  background-color: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.reportCard:hover {
+  border-color: var(--orange);
+  box-shadow: 0 12px 28px rgba(58, 69, 88, 0.09);
+  transform: translateY(-3px);
+}
+
+.reportCardTitle {
+  margin: 0 0 10px;
+  font-family: "Oswald", sans-serif;
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.reportCardText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.hotline {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 30px;
+  border-radius: 16px;
+  background-image: linear-gradient(
+    155deg,
+    var(--navy-from),
+    var(--navy-to) 70%
+  );
+  color: #fff;
+}
+
+.hotlineLabel {
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hotlinePhone {
+  display: block;
+  margin: 14px 0 6px;
+  font-family: "Oswald", sans-serif;
+  font-size: 34px;
+  line-height: 42px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hotlinePhone:hover {
+  color: #ffb273;
+}
+
+.hotlineExtra {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hotlineDivider {
+  height: 1px;
+  margin: 24px 0;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.hotlineNote {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hotlineEmail {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 12px 18px 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hotlineEmail img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.hotlineEmail:hover {
+  border-color: var(--orange);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Документы ──────────────────────────────────────────── */
+.docsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* нечётное количество документов — последний занимает всю строку */
+.docsGrid > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.docCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  height: 100%;
+  padding: 20px 22px;
+  background-color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.docCard:hover {
+  border-color: var(--orange);
+  box-shadow: 0 12px 28px rgba(58, 69, 88, 0.09);
+  transform: translateY(-2px);
+}
+
+.docCard:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.docIcon {
+  flex: none;
+  width: 34px;
+  margin-top: 2px;
+}
+
+.docName {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.docCard:hover .docName {
+  color: var(--blue);
+}
+
+.docMeta {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+/* ─── «Сообщи о коррупции и нарушениях» ──────────────────── */
+.reportContent {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.reportLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topicGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 18px 20px;
+  background-color: var(--soft);
+  border-radius: 14px;
+  grid-column: span 2;
+}
+
+.topic:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.topicIcon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.topicTitle {
+  font-family: "Oswald", sans-serif;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.contactCard {
+  padding: 26px;
+  background-color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.contactCardTitle {
+  margin: 0 0 20px;
+  font-family: "Oswald", sans-serif;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: center;
+}
+
+.contactRow {
+  display: grid;
+  gap: 18px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 16px;
+  background-color: var(--soft);
+  border-radius: 12px;
+}
+
+.contactIcon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.contactLabel {
+  display: block;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contactValue {
+  display: block;
+  margin: 2px 0 2px;
+  font-family: "Oswald", sans-serif;
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contactValue:hover {
+  color: var(--orange);
+}
+
+.contactHint {
+  display: block;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--muted);
+}
+
+.slogan {
+  display: table;
+  margin: 24px auto 0;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background-color: var(--orange);
+  font-family: "Oswald", sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* ─── Карточки 01–04 ─────────────────────────────────────── */
+.faqGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  height: 100%;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faqCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 20px;
+  background-color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faqCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 28px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background-color: var(--orange);
+}
+
+.faqCard:hover {
+  border-color: var(--orange);
+  box-shadow: 0 12px 28px rgba(58, 69, 88, 0.08);
+}
+
+.faqNum {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  font-family: "Oswald", sans-serif;
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
+  color: rgba(58, 69, 88, 0.13);
+}
+
+.faqTitle {
+  margin: 8px 0 12px;
+  padding-right: 48px;
+  font-family: "Oswald", sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.faqText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted);
+}
+
+.faqCard > .faqText:last-of-type {
+  margin-bottom: 14px;
+}
+
+.faqList {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faqList li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--muted);
+}
+
+.faqList li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--orange);
+}
+
+.faqOrdered {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--muted);
+}
+
+.faqOrdered li {
+  list-style-type: decimal;
+  padding-left: 4px;
+}
+
+.faqOrdered li::marker {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.penaltyList {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.penaltyLabel {
+  display: block;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.penaltyValue {
+  display: block;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--muted);
+}
+
+.penaltyLink {
+  display: block;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--blue);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.penaltyLink:hover {
+  color: var(--orange);
+  text-decoration: underline;
+}
+
+.faqFooter {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.faqCard > * + .faqFooter {
+  margin-top: auto;
+}
+
+/* ─── Адаптив ────────────────────────────────────────────── */
+@media (max-width: 1360px) {
+  .reportContent {
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1180px) {
+  .reportLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reportContent {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faqGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .h2 {
+    font-size: 32px;
+  }
+
+  .introLead {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .docsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hotline {
+    padding: 26px 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .faqGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-inline: 16px;
+    padding-bottom: 48px;
+  }
+
+  .intro {
+    padding-top: 36px;
+  }
+
+  .h2 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .section {
+    padding-top: 36px;
+    margin-top: 36px;
+  }
+
+  .reportGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    height: auto;
+  }
+
+  .reportCard {
+    padding: 20px;
+  }
+
+  .hotlinePhone {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .topicGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topic,
+  .topic:nth-child(-n + 2) {
+    grid-column: span 1;
+  }
+
+  .contactRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contactCardTitle {
+    font-size: 20px;
+  }
+
+  .hotlineEmail {
+    font-size: 16px;
+  }
+
+  .faqNum {
+    font-size: 24px;
+  }
+}
