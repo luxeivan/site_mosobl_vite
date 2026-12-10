@@ -3,7 +3,7 @@ import dayjs from "../../utils/date";
 import { externalApi } from "../../api/client";
 import { endpoints } from "../../config";
 import { DatePicker } from "antd";
-import { handleActivationKey } from "../../utils/accordion";
+import Accordion from "../Accordion/Accordion";
 
 // Временно отключено по задаче 2026-08-11: карта плановых и кнопки "Показать на карте".
 
@@ -203,184 +203,154 @@ export default function Disconnect() {
             <ul className="disconnect__list">
               {Object.entries(listDisconnect).map((item, index) => {
                 return (
-                  <div key={index} className="accordion-row">
-                    <div
-                      id={`City-${index}`}
-                      className="accordion-row__up"
-              role="button"
-              tabIndex={0}
-              onKeyDown={handleActivationKey}
-                      onClick={(event) => {
-                        document.querySelectorAll(".accordion-row");
-                        event.currentTarget
-                          .closest(".accordion-row")
-                          .classList.toggle("open-accordion");
-                        event.currentTarget.classList.toggle("active");
-                        const drop = event.currentTarget
-                          .closest(".accordion-row")
-                          .querySelector(".accordion-row__drop-down");
-                        if (drop.style.maxHeight == "") {
-                          drop.style.maxHeight = `${drop.scrollHeight + 1200}px`;
-                        } else {
-                          drop.style.maxHeight = "";
-                        }
-                      }}
-                    >
-                      <span className="accordion-row__text city">
-                        {addGO(item[0])}
-                      </span>
-                    </div>
-                    <div className="accordion-row__drop-down">
-                      <div className="accordion-row__wrapper1">
-                        <div className="text-area1 disconnect__for-desktop">
-                          <ul className="street__list">
-                            <li className="street__item street-row">
-                              <div className="street-table__th">Улицы</div>
-                              <div className="street-table__th">Комментарий</div>
-                              <div className="street-table__th">Описание плановых работ</div>
-                              <div className="street-table__th">Начало</div>
-                              <div className="street-table__th">Окончание</div>
+                  <Accordion title={addGO(item[0])} key={index} wrapperClassName="accordion-row__wrapper1">
+                    <div className="text-area1 disconnect__for-desktop">
+                      <ul className="street__list">
+                        <li className="street__item street-row">
+                          <div className="street-table__th">Улицы</div>
+                          <div className="street-table__th">Комментарий</div>
+                          <div className="street-table__th">Описание плановых работ</div>
+                          <div className="street-table__th">Начало</div>
+                          <div className="street-table__th">Окончание</div>
+                        </li>
+                        {item[1].map((item, index) => {
+                          const begin = formatLocalDateTime(
+                            item.attributes.begin
+                          );
+                          const end = formatLocalDateTime(
+                            item.attributes.end
+                          );
+                          return (
+                            <li
+                              key={index}
+                              className="street__item street-row"
+                            >
+                              <div className="street-table__td street-table">
+                                <ul>
+                                  {getStreetRows(item).map(
+                                    (item, index) => (
+                                      <li
+                                        className="street-table__item"
+                                        type="none"
+                                        style={{ listStyle: "none" }}
+                                        key={index}
+                                      >
+                                        <b>{addGO(item.attributes.name)}</b>
+                                      </li>
+                                    )
+                                  )}
+                                </ul>
+                              </div>
+                              <div
+                                className="street-table__td"
+                                style={{ wordBreak: "break-word" }}
+                              >
+                                {item.attributes.comment}
+                              </div>
+                              <div
+                                className="street-table__td"
+                                style={{ wordBreak: "break-word" }}
+                              >
+                                {item.attributes.description}
+                              </div>
+                              <div className="street-table__td">
+                                {begin}
+                              </div>
+                              <div className="street-table__td">
+                                {end}
+                              </div>
                             </li>
-                            {item[1].map((item, index) => {
-                              const begin = formatLocalDateTime(
-                                item.attributes.begin
-                              );
-                              const end = formatLocalDateTime(
-                                item.attributes.end
-                              );
-                              return (
-                                <li
-                                  key={index}
-                                  className="street__item street-row"
-                                >
-                                  <div className="street-table__td street-table">
-                                    <ul>
-                                      {getStreetRows(item).map(
-                                        (item, index) => (
-                                          <li
-                                            className="street-table__item"
-                                            type="none"
-                                            style={{ listStyle: "none" }}
-                                            key={index}
-                                          >
-                                            <b>{addGO(item.attributes.name)}</b>
-                                          </li>
-                                        )
-                                      )}
-                                    </ul>
-                                  </div>
-                                  <div
-                                    className="street-table__td"
-                                    style={{ wordBreak: "break-word" }}
-                                  >
-                                    {item.attributes.comment}
-                                  </div>
-                                  <div
-                                    className="street-table__td"
-                                    style={{ wordBreak: "break-word" }}
-                                  >
-                                    {item.attributes.description}
-                                  </div>
-                                  <div className="street-table__td">
-                                    {begin}
-                                  </div>
-                                  <div className="street-table__td">
-                                    {end}
-                                  </div>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-
-                        <div className="text-area1 disconnect__for-mobile">
-                          <ul className="street__list">
-                            <li className="street__item street-row">
-                              <div className="street-table__th">Улицы</div>
-                              <div className="street-table__th">Комментарий</div>
-                              <div className="street-table__th">Описание плановых работ</div>
-                              <div className="street-table__th">Время</div>
-                            </li>
-                            {item[1].map((item, index) => {
-                              const begin = formatLocalDateTime(
-                                item.attributes.begin
-                              );
-                              const end = formatLocalDateTime(
-                                item.attributes.end
-                              );
-                              return (
-                                <li
-                                  key={index}
-                                  className="street__item street-row"
-                                >
-                                  <div className="street-table__td street-table">
-                                    <ul>
-                                      {getStreetRows(item).map(
-                                        (item, index) => (
-                                          <li
-                                            className="street-table__item"
-                                            type="none"
-                                            style={{ listStyle: "none" }}
-                                            key={index}
-                                          >
-                                            <b>{item.attributes.name}</b>
-                                          </li>
-                                        )
-                                      )}
-                                    </ul>
-                                  </div>
-                                  <div className="street-table__td">
-                                    {item.attributes.comment}
-                                  </div>
-                                  <div className="street-table__td">
-                                    {item.attributes.description}
-                                  </div>
-                                  <div className="street-table__td">
-                                    <b>Начало:</b>
-                                    <br />
-                                    {begin}
-                                    <br />
-                                    <b>Окончание:</b>
-                                    <br />
-                                    {end}
-                                  </div>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-
-                        {/*
-                        Временно отключено по задаче 2026-08-11: кнопка "Показать на карте"
-                        и вложенная карта выбранного города.
-
-                        <div className="open-map">
-                          <button
-                            type="button"
-                            className="open-map__button"
-                            onClick={(event) => {
-                              if (currentOpenRow === index) {
-                                setCurrentOpenRow();
-                              } else {
-                                setCurrentOpenRow(index);
-                              }
-                            }}
-                          >
-                            {currentOpenRow === index
-                              ? "Скрыть карту"
-                              : "Показать на карте"}
-                          </button>
-                        </div>
-                        {currentOpenRow === index && (
-                          <>
-                            (карта отключена — при включении делать на
-                             src/components/Map/MapView, Яндекс.Карты убраны с сайта)
-                          </>
-                        )}
-                      */}
-                      </div>
+                          );
+                        })}
+                      </ul>
                     </div>
-                  </div>
+
+                    <div className="text-area1 disconnect__for-mobile">
+                      <ul className="street__list">
+                        <li className="street__item street-row">
+                          <div className="street-table__th">Улицы</div>
+                          <div className="street-table__th">Комментарий</div>
+                          <div className="street-table__th">Описание плановых работ</div>
+                          <div className="street-table__th">Время</div>
+                        </li>
+                        {item[1].map((item, index) => {
+                          const begin = formatLocalDateTime(
+                            item.attributes.begin
+                          );
+                          const end = formatLocalDateTime(
+                            item.attributes.end
+                          );
+                          return (
+                            <li
+                              key={index}
+                              className="street__item street-row"
+                            >
+                              <div className="street-table__td street-table">
+                                <ul>
+                                  {getStreetRows(item).map(
+                                    (item, index) => (
+                                      <li
+                                        className="street-table__item"
+                                        type="none"
+                                        style={{ listStyle: "none" }}
+                                        key={index}
+                                      >
+                                        <b>{item.attributes.name}</b>
+                                      </li>
+                                    )
+                                  )}
+                                </ul>
+                              </div>
+                              <div className="street-table__td">
+                                {item.attributes.comment}
+                              </div>
+                              <div className="street-table__td">
+                                {item.attributes.description}
+                              </div>
+                              <div className="street-table__td">
+                                <b>Начало:</b>
+                                <br />
+                                {begin}
+                                <br />
+                                <b>Окончание:</b>
+                                <br />
+                                {end}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+
+                    {/*
+                    Временно отключено по задаче 2026-08-11: кнопка "Показать на карте"
+                    и вложенная карта выбранного города.
+
+                    <div className="open-map">
+                      <button
+                        type="button"
+                        className="open-map__button"
+                        onClick={(event) => {
+                          if (currentOpenRow === index) {
+                            setCurrentOpenRow();
+                          } else {
+                            setCurrentOpenRow(index);
+                          }
+                        }}
+                      >
+                        {currentOpenRow === index
+                          ? "Скрыть карту"
+                          : "Показать на карте"}
+                      </button>
+                    </div>
+                    {currentOpenRow === index && (
+                      <>
+                        (карта отключена — при включении делать на
+                         src/components/Map/MapView, Яндекс.Карты убраны с сайта)
+                      </>
+                    )}
+                  */}
+                  </Accordion>
                 );
               })}
             </ul>

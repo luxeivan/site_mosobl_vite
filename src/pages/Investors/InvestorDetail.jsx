@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { addressServer } from "../../config";
 import { motion } from "framer-motion";
@@ -7,6 +7,7 @@ import MarkDownText from "../../components/MarkDownText/MarkDownText";
 import img4c2c362e8d8fa557788c556795d32fae from "../../img/photo_5343684875758200971_y.jpg";
 import { strapiGet } from "../../api/client";
 import { DocLine } from "../../components/DocList/DocList";
+import Accordion from "../../components/Accordion/Accordion";
 
 const EXPERT_GROUP_MARKER = "Эксперт РА";
 const SECTION_YEARS = [2026, 2025];
@@ -66,11 +67,6 @@ function FileList({ filesSort }) {
 }
 
 function ExpertYearSections({ filesSort }) {
-  const [openYears, setOpenYears] = useState(() =>
-    Object.fromEntries(SECTION_YEARS.map((year) => [year, false]))
-  );
-  const dropRefs = useRef({});
-
   const ratingsByYear = useMemo(() => {
     const groups = Object.fromEntries(SECTION_YEARS.map((year) => [year, []]));
     (filesSort || []).forEach((fileEntry) => {
@@ -82,69 +78,25 @@ function ExpertYearSections({ filesSort }) {
     return groups;
   }, [filesSort]);
 
-  useEffect(() => {
-    SECTION_YEARS.forEach((year) => {
-      const drop = dropRefs.current[year];
-      if (!drop) return;
-      if (openYears[year]) {
-        drop.style.maxHeight = `${drop.scrollHeight}px`;
-      } else {
-        drop.style.maxHeight = "";
-      }
-    });
-  }, [filesSort, openYears]);
-
-  const toggleYear = (year) => {
-    setOpenYears((prev) => ({ ...prev, [year]: !prev[year] }));
-  };
-
   return (
     <div>
       {SECTION_YEARS.map((year) => {
         const items = ratingsByYear[year] || [];
-        const isOpen = openYears[year];
 
         return (
-          <div
-            key={year}
-            className={`accordion-row${isOpen ? " open-accordion" : ""}`}
-            onClick={() => toggleYear(year)}
-          >
-            <div className={`accordion-row__up${isOpen ? " active" : ""}`}>
-              <span className="accordion-row__text">Рейтинг {year}</span>
-              <div className="accordion-row__wrap-arrow">
-                <svg className="accordion-row__arrow">
-                  <use href="img/arrow-nav.svg#arrow-nav"></use>
-                </svg>
-              </div>
-            </div>
-            <div
-              className="accordion-row__drop-down"
-              ref={(el) => {
-                dropRefs.current[year] = el;
-              }}
-            >
-              <div className="accordion-row__wrapper">
-                {items.length > 0 ? (
-                  <ul>
-                    {items.map((fileEntry, fileIndex) => {
-                      const fileData = fileEntry.files?.[0];
-                      return (
-                        <li
-                          key={fileEntry.id ?? fileIndex}
-                          className="page-grid__content__li"
-                        >
-                          <DocumentLink fileData={fileData} />
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : (
-                  <p>Документы не размещены</p>
-                )}
-              </div>
-            </div>
-          </div>
+          <Accordion key={year} title={`Рейтинг ${year}`}>
+            {items.length > 0 ? (
+              <ul>
+                {items.map((fileEntry, fileIndex) => (
+                  <li key={fileEntry.id ?? fileIndex} className="page-grid__content__li">
+                    <DocumentLink fileData={fileEntry.files?.[0]} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>Документы не размещены</p>
+            )}
+          </Accordion>
         );
       })}
     </div>

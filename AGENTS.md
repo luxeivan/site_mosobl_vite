@@ -178,6 +178,25 @@ HTTP-запросы — только через `src/api/client.js`: `api` / `st
 Общие блоки страниц живут в `src/components/<Имя>/` и владеют своими стилями
 (CSS-модуль), чтобы не тянуть глобальный `App.css`.
 
+**`Accordion`** (`src/components/Accordion/`) — раскрывающийся блок:
+
+```jsx
+import Accordion from "../../components/Accordion/Accordion";
+
+<Accordion title="Вопрос">…содержимое…</Accordion>
+```
+
+- Оформление — старые классы `.accordion-row*` из `App.css`, поведение — в компоненте.
+- Заголовок — настоящая `<button>`: Enter/Space и Tab работают без JS-хелперов,
+  есть `aria-expanded`, `aria-controls`, содержимое — `role="region"` с `aria-labelledby`.
+- Высота считается по факту через `ResizeObserver` — не нужен запас «+1200 px» и клики
+  по `classList.toggle`/`querySelector`. Ссылки внутри раскрытого блока не переключают блок.
+- Стрелка рисуется инлайновым svg (`arrow` по умолчанию `true`). Старая разметка
+  ссылалась на несуществующий символ `arrow-nav.svg#arrow-nav`, поэтому стрелок не было
+  видно нигде; теперь они есть во всех аккордеонах. `arrow={false}` — только если
+  стрелка действительно мешает.
+- `onClick` вешать на внешний блок нельзя: клик по содержимому тоже переключал бы блок.
+
 **`DocList` / `DocLine`** (`src/components/DocList/`) — строка и список документов:
 
 ```jsx

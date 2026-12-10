@@ -15,7 +15,7 @@ import punkte from "../img/charging/b8a82179-eef4-4056-b198-0521b8e9f91d.jpg";
 
 import { utils, writeFileXLSX } from "xlsx";
 import { Button, Checkbox, Flex, Segmented } from "antd";
-import { handleActivationKey } from "../utils/accordion";
+import Accordion from "./Accordion/Accordion";
 
 const iconImageSize = [130, 221];
 const iconScale = 0.25;
@@ -388,170 +388,142 @@ export default React.memo(function ElectricChargingStations() {
         if (item.ezs.length === 0) return null;
 
         return (
-          <div className="accordion-row" key={index}>
-            <div
-              className="accordion-row__up"
-              role="button"
-              tabIndex={0}
-              onKeyDown={handleActivationKey}
-              onClick={(event) => {
-                document.querySelectorAll(".accordion-row");
-                event.currentTarget
-                  .closest(".accordion-row")
-                  .classList.toggle("open-accordion");
-                event.currentTarget.classList.toggle("active");
-                const drop = event.currentTarget
-                  .closest(".accordion-row")
-                  .querySelector(".accordion-row__drop-down");
-                if (drop.style.maxHeight == "") {
-                  drop.style.maxHeight = `${drop.scrollHeight + 1200}px`;
-                } else {
-                  drop.style.maxHeight = "";
-                }
-              }}
-            >
-              <span className="accordion-row__text">{item.city}</span>
-              <div className="accordion-row__wrap-arrow"></div>
-            </div>
-            <div className="accordion-row__drop-down">
-              <div className="accordion-row__wrapper">
-                <div className="wrap-table">
-                  <table>
-                    <tbody>
-                      <tr>
-                        <th scope="col">Адрес</th>
-                        <th scope="col">GPS-координаты</th>
-                        <th scope="col">Мощность (кВт*ч)</th>
-                        <th scope="col">Тип разъема</th>
-                        <th scope="col">Режим зарядки</th>
-                        <th scope="col">Способ монтажа</th>
-                        <th scope="col">Количество коннекторов</th>
-                        <th scope="col">Статус</th>
-                      </tr>
-                      {item.ezs.map((item, index) => (
-                        <tr key={index}>
-                          <td>{item.attributes.address}</td>
-                          <td>
-                            {item.attributes.latitude}{" "}
-                            {item.attributes.longitude}
-                          </td>
-                          <td
-                            style={(() => {
-                              if (item.attributes.power == 22) {
-                                return {
-                                  backgroundColor: "rgba(0,0,255,1)",
-                                  color: "#fff",
-                                  textAlign: "center",
-                                }
-                              } else if (item.attributes.power == 150) {
-                                return {
-                                  backgroundColor: "rgba(218,132,64,1)",
-                                  color: "#000",
-                                  textAlign: "center",
-                                }
-                              } else if (item.attributes.power == 200) {
-                                return {
-                                  backgroundColor: "rgb(218, 64, 64)",
-                                  color: "#000",
-                                  textAlign: "center",
-                                }
-                              } else {
-                                return {
-                                  backgroundColor: "rgba(0,255,0,1)",
-                                  color: "#000",
-                                  textAlign: "center",
-                                }
-                              }
-                            })()
-                              // item.attributes.power == 22
-                              //   ? {
-                              //       backgroundColor: "rgba(0,0,255,1)",
-                              //       color: "#fff",
-                              //       textAlign: "center",
-                              //     }
-                              //   : {
-                              //       backgroundColor: "rgba(0,255,0,1)",
-                              //       color: "#000",
-                              //       textAlign: "center",
-                              //     }
+          <Accordion title={item.city} key={index}>
+            <div className="wrap-table">
+              <table>
+                <tbody>
+                  <tr>
+                    <th scope="col">Адрес</th>
+                    <th scope="col">GPS-координаты</th>
+                    <th scope="col">Мощность (кВт*ч)</th>
+                    <th scope="col">Тип разъема</th>
+                    <th scope="col">Режим зарядки</th>
+                    <th scope="col">Способ монтажа</th>
+                    <th scope="col">Количество коннекторов</th>
+                    <th scope="col">Статус</th>
+                  </tr>
+                  {item.ezs.map((item, index) => (
+                    <tr key={index}>
+                      <td>{item.attributes.address}</td>
+                      <td>
+                        {item.attributes.latitude}{" "}
+                        {item.attributes.longitude}
+                      </td>
+                      <td
+                        style={(() => {
+                          if (item.attributes.power == 22) {
+                            return {
+                              backgroundColor: "rgba(0,0,255,1)",
+                              color: "#fff",
+                              textAlign: "center",
                             }
-                          >
-                            {item.attributes.power}
-                          </td>
-                          <td>{item.attributes.connector_type}</td>
-                          <td>{item.attributes.charging_mode}</td>
-                          <td>{item.attributes.method_of_installation}</td>
-                          <td>{item.attributes.number_of_connectors}</td>
-                          <td
-                            style={
-                              item.attributes.disabled ||
-                                item.statecode != "available"
-                                ? {
-                                  backgroundColor: "rgba(255,0,0,1)",
-                                  color: "#fff",
-                                  textAlign: "center",
-                                }
-                                : { textAlign: "center" }
+                          } else if (item.attributes.power == 150) {
+                            return {
+                              backgroundColor: "rgba(218,132,64,1)",
+                              color: "#000",
+                              textAlign: "center",
                             }
-                          >
-                            {item.attributes.disabled ||
-                              item.statecode != "available"
-                              ? "Временно недоступна"
-                              : "Доступна"}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <div className="open-map">
-                  <button
-                    type="button"
-                    className="open-map__button charging-open-map__button"
-                    onClick={() => {
-                      if (currentOpenRow === index) {
-                        setCurrentOpenRow();
-                      } else {
-                        setCurrentOpenRow(index);
-                      }
-                    }}
-                  >
-                    {currentOpenRow === index
-                      ? "Скрыть карту"
-                      : "Показать на карте"}
-                  </button>
-                </div>
-                {currentOpenRow === index && (
-                  <>
-                    <MapView
-                      center={[
-                        item.ezs[0].attributes.latitude,
-                        item.ezs[0].attributes.longitude,
-                      ]}
-                      zoom={11}
-                      fitBounds={false}
-                      markers={item.ezs.map((station) => ({
-                        id: station.id,
-                        coordinates: [
-                          station.attributes.latitude,
-                          station.attributes.longitude,
-                        ],
-                        hint: station.attributes.address,
-                        icon: stationIcon(station.attributes, station.statecode),
-                        iconImgSize: iconImageSize,
-                        iconScale,
-                        color: powerColor(station.attributes, station.statecode),
-                        popup: stationPopupBranch(
-                          station.attributes,
-                          station.statecode,
-                        ),
-                      }))}
-                    />
-                  </>
-                )}
-              </div>
+                          } else if (item.attributes.power == 200) {
+                            return {
+                              backgroundColor: "rgb(218, 64, 64)",
+                              color: "#000",
+                              textAlign: "center",
+                            }
+                          } else {
+                            return {
+                              backgroundColor: "rgba(0,255,0,1)",
+                              color: "#000",
+                              textAlign: "center",
+                            }
+                          }
+                        })()
+                          // item.attributes.power == 22
+                          //   ? {
+                          //       backgroundColor: "rgba(0,0,255,1)",
+                          //       color: "#fff",
+                          //       textAlign: "center",
+                          //     }
+                          //   : {
+                          //       backgroundColor: "rgba(0,255,0,1)",
+                          //       color: "#000",
+                          //       textAlign: "center",
+                          //     }
+                        }
+                      >
+                        {item.attributes.power}
+                      </td>
+                      <td>{item.attributes.connector_type}</td>
+                      <td>{item.attributes.charging_mode}</td>
+                      <td>{item.attributes.method_of_installation}</td>
+                      <td>{item.attributes.number_of_connectors}</td>
+                      <td
+                        style={
+                          item.attributes.disabled ||
+                            item.statecode != "available"
+                            ? {
+                              backgroundColor: "rgba(255,0,0,1)",
+                              color: "#fff",
+                              textAlign: "center",
+                            }
+                            : { textAlign: "center" }
+                        }
+                      >
+                        {item.attributes.disabled ||
+                          item.statecode != "available"
+                          ? "Временно недоступна"
+                          : "Доступна"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          </div>
+            <div className="open-map">
+              <button
+                type="button"
+                className="open-map__button charging-open-map__button"
+                onClick={() => {
+                  if (currentOpenRow === index) {
+                    setCurrentOpenRow();
+                  } else {
+                    setCurrentOpenRow(index);
+                  }
+                }}
+              >
+                {currentOpenRow === index
+                  ? "Скрыть карту"
+                  : "Показать на карте"}
+              </button>
+            </div>
+            {currentOpenRow === index && (
+              <>
+                <MapView
+                  center={[
+                    item.ezs[0].attributes.latitude,
+                    item.ezs[0].attributes.longitude,
+                  ]}
+                  zoom={11}
+                  fitBounds={false}
+                  markers={item.ezs.map((station) => ({
+                    id: station.id,
+                    coordinates: [
+                      station.attributes.latitude,
+                      station.attributes.longitude,
+                    ],
+                    hint: station.attributes.address,
+                    icon: stationIcon(station.attributes, station.statecode),
+                    iconImgSize: iconImageSize,
+                    iconScale,
+                    color: powerColor(station.attributes, station.statecode),
+                    popup: stationPopupBranch(
+                      station.attributes,
+                      station.statecode,
+                    ),
+                  }))}
+                />
+              </>
+            )}
+          </Accordion>
         );
       })}
       <button

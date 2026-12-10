@@ -7,7 +7,7 @@ import { motion } from 'framer-motion'
 import TopImage from "../components/TopImage";
 import { strapiGet } from "../api/client";
 import { setPageTitle } from "../seo/meta";
-import { handleActivationKey } from "../utils/accordion";
+import Accordion from "../components/Accordion/Accordion";
 const FILIAL_POINT_ICON = `${addressServer}/uploads/Point1_0971a3cd12.svg?updated_at=2022-10-26T13:39:22.952Z`;
 export default function Filial() {
   const [filial, setFilial] = useState({});
@@ -28,21 +28,6 @@ export default function Filial() {
   useEffect(() => {
     setPageTitle(filial?.name);
   }, [filial?.name]);
-  const handlerRowUp = (event) => {
-    document.querySelectorAll(".accordion-row");
-    event.currentTarget
-      .closest(".accordion-row")
-      .classList.toggle("open-accordion");
-    event.currentTarget.classList.toggle("active");
-    const drop = event.currentTarget
-      .closest(".accordion-row")
-      .querySelector(".accordion-row__drop-down");
-    if (drop.style.maxHeight == "") {
-      drop.style.maxHeight = `${drop.scrollHeight + 1200}px`;
-    } else {
-      drop.style.maxHeight = "";
-    }
-  };
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <TopImage title={"Информация о компании"} />
@@ -103,55 +88,40 @@ export default function Filial() {
 
               {filial &&
                 filial.proizvodstvennye_otdeleniyas?.map((item, index) => (
-                  <div key={index} className="accordion-row">
-                    <div className="accordion-row__up"
-              role="button"
-              tabIndex={0}
-              onKeyDown={handleActivationKey} onClick={handlerRowUp}>
-                      <span className="accordion-row__text">{item.name}</span>
-                      <div className="accordion-row__wrap-arrow">
-                        {/* <svg className="accordion-row__arrow">
-                            <use href="/local/templates/vg/assets/img/arrow-nav.svg#arrow-nav"></use>
-                          </svg> */}
+                  <Accordion title={item.name} key={index}>
+                    <div className="text-area">
+                      <p style={{ marginBottom: 10 }}>
+                        Адрес: <em>{item.address}</em>
+                      </p>
+                      <div>
+                        {item.work_schedule?.map((item, index) =>
+                          <p style={{ marginBottom: 0 }} key={index}>{item.days} - <em>{item.times}</em></p>
+                        )}
                       </div>
+                      {item && item.email && <div> <p>Email: <a className="inner-post__date" href={`mailto:${item.email}`}>{item.email}</a></p>  </div>}
                     </div>
-                    <div className="accordion-row__drop-down">
-                      <div className="accordion-row__wrapper">
-                        <div className="text-area">
-                          <p style={{ marginBottom: 10 }}>
-                            Адрес: <em>{item.address}</em>
-                          </p>
-                          <div>
-                            {item.work_schedule?.map((item, index) =>
-                              <p style={{ marginBottom: 0 }} key={index}>{item.days} - <em>{item.times}</em></p>
-                            )}
-                          </div>
-                          {item && item.email && <div> <p>Email: <a className="inner-post__date" href={`mailto:${item.email}`}>{item.email}</a></p>  </div>}
-                        </div>
-                        <div className="accordion-row__grid">
-                          {item.kontakties?.map((item, index) => (
-                            <div key={index} className="positions-post">
-                              <div className="positions-post__wrapper">
-                                <div className="positions-post__down">
-                                  <div className="positions-post__row-name">
-                                    <h4 className="positions-post__name">{item.post}</h4>
-                                  </div>
-                                  <div className="positions-post__wrap-text">
-                                    <span>
-                                      тел.:{" "}
-                                      <a className="positions-post__tel" href={`tel:${item.tel}`}>
-                                        {item.tel}
-                                      </a>
-                                    </span>
-                                  </div>
-                                </div>
+                    <div className="accordion-row__grid">
+                      {item.kontakties?.map((item, index) => (
+                        <div key={index} className="positions-post">
+                          <div className="positions-post__wrapper">
+                            <div className="positions-post__down">
+                              <div className="positions-post__row-name">
+                                <h4 className="positions-post__name">{item.post}</h4>
+                              </div>
+                              <div className="positions-post__wrap-text">
+                                <span>
+                                  тел.:{" "}
+                                  <a className="positions-post__tel" href={`tel:${item.tel}`}>
+                                    {item.tel}
+                                  </a>
+                                </span>
                               </div>
                             </div>
-                          ))}
+                          </div>
                         </div>
-                      </div>
+                      ))}
                     </div>
-                  </div>
+                  </Accordion>
                 ))}
             </div>
 

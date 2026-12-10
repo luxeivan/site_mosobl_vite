@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { addressServer } from "../../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../../components/TopImage";
@@ -10,6 +10,7 @@ import rar from "../../../img/rar.svg";
 import xls from "../../../img/xls.svg";
 import jpg from "../../../img/jpg.svg";
 import { strapiGet } from "../../../api/client";
+import Accordion from "../../../components/Accordion/Accordion";
 
 const type = {
   pdf,
@@ -67,11 +68,6 @@ function RatingDocument({ rating }) {
 
 export default function CompanyRatingsExpert() {
   const [ratings, setRatings] = useState([]);
-  const [openYears, setOpenYears] = useState(() =>
-    Object.fromEntries(SECTION_YEARS.map((year) => [year, false]))
-  );
-  const dropRefs = useRef({});
-
   useEffect(() => {
     strapiGet(`/api/rejtingovoe-agentstvo-ao-ekspert-ras?populate=files`)
       .then((data) => {
@@ -92,22 +88,6 @@ export default function CompanyRatingsExpert() {
     return groups;
   }, [ratings]);
 
-  useEffect(() => {
-    SECTION_YEARS.forEach((year) => {
-      const drop = dropRefs.current[year];
-      if (!drop) return;
-      if (openYears[year]) {
-        drop.style.maxHeight = `${drop.scrollHeight}px`;
-      } else {
-        drop.style.maxHeight = "";
-      }
-    });
-  }, [ratings, openYears]);
-
-  const toggleYear = (year) => {
-    setOpenYears((prev) => ({ ...prev, [year]: !prev[year] }));
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -122,41 +102,19 @@ export default function CompanyRatingsExpert() {
       <div className="page-grid__content" id="content">
         {SECTION_YEARS.map((year) => {
           const items = ratingsByYear[year] || [];
-          const isOpen = openYears[year];
 
           return (
-            <div
-              key={year}
-              className={`accordion-row${isOpen ? " open-accordion" : ""}`}
-              onClick={() => toggleYear(year)}
-            >
-              <div className={`accordion-row__up${isOpen ? " active" : ""}`}>
-                <span className="accordion-row__text">Рейтинг {year}</span>
-                <div className="accordion-row__wrap-arrow">
-                  <svg className="accordion-row__arrow">
-                    <use href="img/arrow-nav.svg#arrow-nav"></use>
-                  </svg>
-                </div>
-              </div>
-              <div
-                className="accordion-row__drop-down"
-                ref={(el) => {
-                  dropRefs.current[year] = el;
-                }}
-              >
-                <div className="accordion-row__wrapper">
-                  {items.length > 0 ? (
-                    <ul>
-                      {items.map((rating) => (
-                        <RatingDocument key={rating.documentId || rating.id} rating={rating} />
-                      ))}
-                    </ul>
-                  ) : (
-                    <p>Документы не размещены</p>
-                  )}
-                </div>
-              </div>
-            </div>
+            <Accordion key={year} title={`Рейтинг ${year}`}>
+              {items.length > 0 ? (
+                <ul>
+                  {items.map((rating) => (
+                    <RatingDocument key={rating.documentId || rating.id} rating={rating} />
+                  ))}
+                </ul>
+              ) : (
+                <p>Документы не размещены</p>
+              )}
+            </Accordion>
           );
         })}
       </div>
