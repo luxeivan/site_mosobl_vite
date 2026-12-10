@@ -6,6 +6,7 @@ import { DatePicker, ConfigProvider } from "antd";
 import locale from "antd/es/locale/ru_RU";
 // import DatePicker from "react-date-picker";
 import "react-date-picker/dist/DatePicker.css";
+import { handleActivationKey } from "../../utils/accordion";
 
 // Временно отключено по задаче 2026-08-11: карта плановых и кнопки "Показать на карте".
 
@@ -211,6 +212,9 @@ export default function Disconnect() {
                     <div
                       id={`City-${index}`}
                       className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}
                       onClick={(event) => {
                         document.querySelectorAll(".accordion-row");
                         event.currentTarget

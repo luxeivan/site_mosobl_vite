@@ -9,22 +9,30 @@ import max_white from "../img/max_white.svg";
 import { Link } from "react-router-dom";
 
 export default function Footer() {
-  const handlerOpenAccordion = (event) => {
+  // Раскрытие/сворачивание блока подвала (мобильная ширина).
+  // Принимаем сам блок, а не событие: обработчик вызывается и по клику,
+  // и с клавиатуры (Enter/Space) с заголовка раздела.
+  const toggleAccordion = (block) => {
+    if (!block) return;
     document.querySelectorAll(".page-footer__block").forEach((item) => {
-      if (event.currentTarget == item) {
+      if (block === item) {
         return;
       }
       item.classList.remove("open-accordion");
       item.querySelector(".caption-row").classList.remove("active");
+      item.querySelector(".caption-row").setAttribute("aria-expanded", "false");
       if (item.querySelector(".accordion-content")) {
         item.querySelector(".accordion-content").style.maxHeight = "";
       }
     });
-    event.currentTarget.classList.toggle("open-accordion");
-    event.currentTarget
-      .querySelector(".caption-row")
-      .classList.toggle("active");
-    const drop = event.currentTarget.querySelector(".accordion-content");
+    block.classList.toggle("open-accordion");
+    const caption = block.querySelector(".caption-row");
+    caption.classList.toggle("active");
+    caption.setAttribute(
+      "aria-expanded",
+      block.classList.contains("open-accordion") ? "true" : "false"
+    );
+    const drop = block.querySelector(".accordion-content");
     if (drop.style.maxHeight == "") {
       drop.style.maxHeight = `${drop.scrollHeight}px`;
     } else {
@@ -48,7 +56,7 @@ export default function Footer() {
               <img
                 className="sm-icon"
                 src={imgd207b8fbfd66032909fbe79073f45685}
-                alt="icon"
+                alt=""
                 loading="lazy"
                 decoding="async"
               />
@@ -68,7 +76,7 @@ export default function Footer() {
               <img
                 className="sm-icon"
                 src={imgd207b8fbfd66032909fbe79073f45685}
-                alt="icon"
+                alt=""
                 loading="lazy"
                 decoding="async"
               />
@@ -98,9 +106,32 @@ export default function Footer() {
                 <div
                   className="page-footer__block"
                   key={index}
-                  onClick={item.link == "" ? handlerOpenAccordion : null}
+                  onClick={
+                    item.link == "" ? (e) => toggleAccordion(e.currentTarget) : null
+                  }
                 >
-                  <div className="caption-row">
+                  <div
+                    className="caption-row"
+                    // раздел без ссылки — это переключатель аккордеона
+                    role={item.link == "" ? "button" : undefined}
+                    tabIndex={item.link == "" ? 0 : undefined}
+                    aria-expanded={item.link == "" ? false : undefined}
+                    aria-label={
+                      item.link == "" ? `Раздел «${item.mainTitle}»` : undefined
+                    }
+                    onKeyDown={
+                      item.link == ""
+                        ? (e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              toggleAccordion(
+                                e.currentTarget.closest(".page-footer__block")
+                              );
+                            }
+                          }
+                        : undefined
+                    }
+                  >
                     {item.link == "" ? (
                       <span className="caption-row__caption">
                         {item.mainTitle}

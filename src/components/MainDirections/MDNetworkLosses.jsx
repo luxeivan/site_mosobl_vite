@@ -77,7 +77,7 @@ export default function MDNetworkLosses() {
                   ))}
               </ul>
               <div className="text-area">
-                <p class="text-md">{item.text}</p>
+                <p className="text-md">{item.text}</p>
               </div>
             </div>
           ))}

@@ -15,7 +15,12 @@ const ModalWindow = ({ title, content, onClose }) => {
 
   return (
     <div className={style['modal-window__overlay']}>
-      <div className={style['modal-window']}>
+      <div
+        className={style['modal-window']}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Текст письма для отправки"
+      >
         <p className={style['modal-window__title']}>{title}</p>
         <pre className={style['modal-window__content']}>{`Тема: ${title}\n\n${content}`}</pre>
         <hr />

@@ -17,7 +17,7 @@ export default function Consumers() {
         title={"Потребителям сетевой организации"}
       />
       <div className="page-grid__content" id="content">
-        <div class="text-area">
+        <div className="text-area">
           <p>
             <b>Уважаемые клиенты!</b>
           </p>

@@ -36,7 +36,7 @@ export default function History() {
             {mission.map((item, index) => (
               <li key={index}>
                 <p style={{ display: "flex", alignItems: "center" }}>
-                  {/* <img src={checkIcon} style={{ marginRight: "10px" }} loading="lazy" decoding="async"/> */}
+                  {/* <img src={checkIcon} alt="" style={{ marginRight: "10px" }} loading="lazy" decoding="async"/> */}
                   {item}
                 </p>
               </li>

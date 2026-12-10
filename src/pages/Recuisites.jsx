@@ -20,30 +20,30 @@ export default function Recuisites() {
         title={"Реквизиты компании"}
       />
       <div className="page-grid__content" id="content">
-        <div class="contacts-block">
-          <div class="contacts-row">
-            <div class="contacts-row__wrap-icon">
-              <img class="contacts-row__icon" src={mapImg} alt="address" loading="lazy" decoding="async"/>
+        <div className="contacts-block">
+          <div className="contacts-row">
+            <div className="contacts-row__wrap-icon">
+              <img className="contacts-row__icon" src={mapImg} alt="address" loading="lazy" decoding="async"/>
             </div>
-            <div class="contacts-row__wrap-text">
-              <span class="contacts-row__caption">
+            <div className="contacts-row__wrap-text">
+              <span className="contacts-row__caption">
                 Адрес юридического лица:
               </span>
-              <span class="contacts-row__text">
+              <span className="contacts-row__text">
                 143421, Московская область, г.о. Красногорск, тер. Автодорога
                 Балтия, км 26-й, д. 5 стр. 5/3, помещ. 2, ком. 1
               </span>
             </div>
           </div>
-          <div class="contacts-row">
-            <div class="contacts-row__wrap-icon">
-              <img class="contacts-row__icon" src={emailImg} alt="mail" loading="lazy" decoding="async"/>
+          <div className="contacts-row">
+            <div className="contacts-row__wrap-icon">
+              <img className="contacts-row__icon" src={emailImg} alt="mail" loading="lazy" decoding="async"/>
             </div>
-            <div class="contacts-row__wrap-text">
-              <span class="contacts-row__caption">
+            <div className="contacts-row__wrap-text">
+              <span className="contacts-row__caption">
                 Адрес для корреспонденции:
               </span>
-              <span class="contacts-row__text">
+              <span className="contacts-row__text">
                 {/* 143421, Московская область, Красногорский р-н, 26 км автодороги
                 «Балтия», Бизнес Центр «Рига-Ленд», строение Б3 */}
                 143421, Московская область, г.о. Красногорск, тер. Автодорога
@@ -51,25 +51,25 @@ export default function Recuisites() {
               </span>
             </div>
           </div>
-          <div class="contacts-row">
-            <div class="contacts-row__wrap-icon">
-              <img class="contacts-row__icon" src={telImg} alt="phone" loading="lazy" decoding="async"/>
+          <div className="contacts-row">
+            <div className="contacts-row__wrap-icon">
+              <img className="contacts-row__icon" src={telImg} alt="phone" loading="lazy" decoding="async"/>
             </div>
-            <div class="contacts-row__wrap-text">
-              <span class="contacts-row__caption">Наш телефон:</span>
-              <span class="contacts-row__text">
+            <div className="contacts-row__wrap-text">
+              <span className="contacts-row__caption">Наш телефон:</span>
+              <span className="contacts-row__text">
                 <b>8 (495) 780-39-62</b>{" "}
               </span>
             </div>
           </div>
         </div>
-        <div class="company-details">
-          <div class="up-row">
-            <h2 class="title">Банковские реквизиты</h2>
+        <div className="company-details">
+          <div className="up-row">
+            <h2 className="title">Банковские реквизиты</h2>
           </div>
-          <div class="company-details__grid">
-            <div class="company-details__wrap">
-              <div class="text-area">
+          <div className="company-details__grid">
+            <div className="company-details__wrap">
+              <div className="text-area">
                 <p>ИНН&nbsp;5032137342,&nbsp; КПП 502401001</p>
                 <p>ОГРН 1055006353478</p>
                 <p>ОКПО 78100576, ОКТМО 46628101</p>
@@ -79,8 +79,8 @@ export default function Recuisites() {
                 <p>БИК&nbsp;044525823</p>{" "}
               </div>
             </div>
-            <div class="company-details__wrap">
-              <div class="text-area">
+            <div className="company-details__wrap">
+              <div className="text-area">
                 <p>для департамента технологических присоединений:</p>
                 <p>Р/сч №&nbsp;&nbsp;40602810500760000043</p>
                 <p>ФИЛИАЛ "ЦЕНТРАЛЬНЫЙ" БАНКА ВТБ (ПАО) Г. МОСКВА</p>

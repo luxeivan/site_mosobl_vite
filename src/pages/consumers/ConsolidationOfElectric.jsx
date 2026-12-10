@@ -3,6 +3,7 @@ import React from "react";
 import TopImage from "../../components/TopImage";
 import imgce9f86d084ddc1e80da3b2479c9625a2 from "../../img/ce9f86d084ddc1e80da3b2479c9625a2.jpg";
 import woman from "../../img/woman.svg";
+import { handleActivationKey } from "../../utils/accordion";
 
 export default function ConsolidationOfElectric() {
   return (
@@ -49,7 +50,10 @@ export default function ConsolidationOfElectric() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">
               Документы, предоставляемые физическими лицами
             </span>
@@ -262,7 +266,10 @@ export default function ConsolidationOfElectric() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">
               Документы, предоставляемые юридическими лицами
             </span>
@@ -430,7 +437,10 @@ export default function ConsolidationOfElectric() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Контактная информация</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -446,7 +456,7 @@ export default function ConsolidationOfElectric() {
                     <div className="positions-post">
                       <div className="positions-post__up">
                         <div className="positions-post__wrap-image">
-                          <img src={woman} alt="Woman" title="" loading="lazy" decoding="async"/>
+                          <img src={woman} alt="" title="" loading="lazy" decoding="async"/>
                         </div>
                       </div>
                       <div className="positions-post__down">
@@ -470,7 +480,7 @@ export default function ConsolidationOfElectric() {
                     <div className="positions-post">
                       <div className="positions-post__up">
                         <div className="positions-post__wrap-image">
-                          <img src={woman} alt="Woman" title="" loading="lazy" decoding="async"/>
+                          <img src={woman} alt="" title="" loading="lazy" decoding="async"/>
                         </div>
                       </div>
                       <div className="positions-post__down">

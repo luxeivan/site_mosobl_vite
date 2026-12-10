@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import React from "react";
 import TopImage from "../../components/TopImage";
 import img2b65d686819fc9b93c206372c993dcd8 from "../../img/2b65d686819fc9b93c206372c993dcd8.jpg";
+import { handleActivationKey } from "../../utils/accordion";
 
 export default function ElectricityAccounting() {
   return (
@@ -28,7 +29,10 @@ export default function ElectricityAccounting() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Общая информация</span>
           </div>
           <div className="accordion-row__drop-down">
@@ -127,7 +131,10 @@ export default function ElectricityAccounting() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Нормативные документы</span>
           </div>
           <div className="accordion-row__drop-down">
@@ -174,7 +181,10 @@ export default function ElectricityAccounting() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Замена прибора учета электрической энергии</span>
           </div>
           <div className="accordion-row__drop-down">

@@ -43,7 +43,19 @@ export const RobotButton = ({ onClick, isVisible = true }) => {
   if (!isVisible) return null;
 
   return (
-    <div className={styles.robotWidget} onClick={onClick}>
+    <div
+      className={styles.robotWidget}
+      role="button"
+      tabIndex={0}
+      aria-label="Открыть чат с помощником"
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+    >
       <div className={styles.robotAvatarWrapper}>
         <div className={styles.robotPulse}></div>
         <Avatar
@@ -227,7 +239,12 @@ export const RobotChatModal = ({ isOpen, onClose }) => {
     >
 
       <div className={styles.chatContainer}>
-        <div className={styles.messagesWrapper}>
+        <div
+          className={styles.messagesWrapper}
+          role="log"
+          aria-live="polite"
+          aria-label="История сообщений"
+        >
           {messages.map((message) => (
             <div
               key={message.id}
@@ -269,6 +286,7 @@ export const RobotChatModal = ({ isOpen, onClose }) => {
             onChange={(e) => setInputValue(e.target.value)}
             onKeyPress={handleKeyPress}
             placeholder="Введите ваш вопрос..."
+            aria-label="Ваш вопрос помощнику"
             autoSize={{ minRows: 1, maxRows: 4 }}
             className={styles.chatInput}
             disabled={isLoading}
@@ -276,6 +294,7 @@ export const RobotChatModal = ({ isOpen, onClose }) => {
           <Button
             type="primary"
             icon={<SendOutlined style={{ color: "white", transform: "translate(1px, 1px)" }} />}
+            aria-label="Отправить сообщение"
             onClick={handleSend}
             disabled={!inputValue.trim() || isLoading}
           />

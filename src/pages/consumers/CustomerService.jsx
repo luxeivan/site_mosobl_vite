@@ -3,6 +3,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import TopImage from "../../components/TopImage";
 import img3801d8dbad0155e175330105a314be91 from "../../img/3801d8dbad0155e175330105a314be91.jpg";
+import { handleActivationKey } from "../../utils/accordion";
 
 export default function CustomerService() {
   return (
@@ -13,13 +14,16 @@ export default function CustomerService() {
         
         <Link to="/filials" >
           <div className="accordion-row" style={{marginBottom: "40px"}}>
-            <div className="accordion-row__up">
+            <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
               <span className="accordion-row__text">Офисы обслуживания потребителей</span>
             </div>
           </div>
         </Link>
         <h4 className="branch-post__caption">Заочное обслуживание посредством телефонной связи</h4>
-        <div class="text-area">
+        <div className="text-area">
           <p>
             Получить консультацию по вопросам технологических нарушений и перебоев в электроснабжении, осуществления технологического присоединения, включая консультации по содержанию договоров технологического присоединения и технических условий, по
             работе с электронными заявками в Личном кабинете, а также по всем видам дополнительных услуг, вы можете по телефону горячей линии АО «Мособлэнерго»:{" "}
@@ -69,7 +73,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">В какую сетевую организацию необходимо обратиться с заявкой?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -105,7 +112,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Как подать заявку на ТП?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -146,7 +156,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Заявитель является новым собственником земельного участка. Предыдущий собственник подписал договор и получил технические условия. Как поступить в данной ситуации новому собственнику?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -175,7 +188,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Как передаются объекты электросетевого хозяйства третьих лиц на баланс АО «Мособлэнерго»?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -207,7 +223,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Как подключить отдельно свою половину дома?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -247,7 +266,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Как узнать о стадии рассмотрения заявки?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -284,7 +306,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Какие документы должен предъявить представитель при подаче заявок в АО «Мособлэнерго» и получении документов?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -322,7 +347,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Каким образом можно получить готовые документы?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -351,7 +379,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Каким образом осуществляется оплата за технологическое присоединение?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -380,7 +411,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Какой нормативный документ регламентирует порядок ТП?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -412,7 +446,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Какой уровень напряжения выбрать?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -463,7 +500,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Категории надежности электроснабжения</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -522,7 +562,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Поменялось название организации, сменился собственник, что делать? (переоформление).</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -558,7 +601,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">После получения договора об осуществлении технологического присоединения:</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -599,7 +645,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Что делать после выполнения мероприятий по техническим условиям?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -657,7 +706,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Что делать после завершения процедуры технологического присоединения?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -690,7 +742,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Что делать, если утеряна разрешительная документация, подтверждающая технологическое присоединение?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -719,7 +774,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Что такое аварийная броня?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
@@ -756,7 +814,10 @@ export default function CustomerService() {
             }
           }}
         >
-          <div className="accordion-row__up">
+          <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}>
             <span className="accordion-row__text">Что такое технологическая броня?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">

@@ -83,8 +83,12 @@ function App() {
 
         <Cookie />
         <BrowserRouter>
+          <a className="skip-link" href="#content">
+            Перейти к содержимому
+          </a>
           <RouteMeta />
           <Header />
+          <main id="content" tabIndex={-1}>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
             <Route path="/" element={<Main />} />
@@ -185,6 +189,7 @@ function App() {
             <Route path="/*" element={<Page404 />} />
             </Routes>
           </Suspense>
+          </main>
           <RobotAssistant/>
           <GosuslugiBanner />
           <Footer />

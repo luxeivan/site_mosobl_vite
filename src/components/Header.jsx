@@ -392,6 +392,7 @@ export default function Header() {
                 <nav
                   className="navigation"
                   id="i-5-i-4-bitrix-menu-top-XEVOpkwAkIZ0"
+                  aria-label="Основное меню"
                 >
                   <ul className="navigation__list">
                     {mainMenu &&
@@ -438,8 +439,19 @@ export default function Header() {
                 <div className="page-header__right-block">
                   <div
                     className="burger"
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Открыть меню"
+                    aria-expanded={openMobMenu}
+                    aria-controls="mob-menu"
                     onClick={() => {
                       setOpenMobMenu(true);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setOpenMobMenu(true);
+                      }
                     }}
                   >
                     <div className="burger__line"></div>
@@ -468,17 +480,27 @@ export default function Header() {
                       maxLength="50"
                       required=""
                       placeholder="введите ключевое слово"
+                      aria-label="Поиск по сайту"
                     />
                     <button type="submit">
-                      <img src={searchIcon2} alt="текст" />
+                      <img src={searchIcon2} alt="" />
                       <span>Найти</span>
                     </button>
                   </div>
                 </form>
                 <div
                   className="search-line__close"
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Закрыть поиск"
                   onClick={() => {
                     setOpenSearchLine(false);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setOpenSearchLine(false);
+                    }
                   }}
                 >
                   <div>x</div>
@@ -504,7 +526,11 @@ export default function Header() {
           </div>
         </section>
         {/* ------------------------------------------------------------------------------ */}
-        <section className={openMobMenu ? "mob-menu open-menu" : "mob-menu"}>
+        <section
+          id="mob-menu"
+          className={openMobMenu ? "mob-menu open-menu" : "mob-menu"}
+          aria-hidden={!openMobMenu}
+        >
           <div className="mob-menu-up">
             <div className="container">
               <div className="mob-menu-up__flex">
@@ -614,8 +640,17 @@ export default function Header() {
                 <div className="mob-menu-up__right">
                   <div
                     className="close-menu"
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Закрыть меню"
                     onClick={() => {
                       setOpenMobMenu(false);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setOpenMobMenu(false);
+                      }
                     }}
                   ></div>
                 </div>
@@ -630,7 +665,7 @@ export default function Header() {
               <div className="mob-menu-middle__wrapper-scroll">
                 <div className="mob-menu-middle__container">
                   <div className="mob-menu-middle__scroll-container">
-                    <nav className="mob-menu-middle__nav">
+                    <nav className="mob-menu-middle__nav" aria-label="Основное меню (мобильная версия)">
                       <ul className="mob-menu-middle__list">
                         {mainMenu &&
                           mainMenu.map((item, index) => (
@@ -905,6 +940,10 @@ export default function Header() {
                   >
                     <div className="container">
                       <div className="first-screen__block">
+                        {/* у главной страницы не было h1: герой — картинка и блоки */}
+                        <h1 className="visually-hidden">
+                          АО «Мособлэнерго» — официальный сайт
+                        </h1>
                         <div
                           className="logo_two"
                           style={{
@@ -917,7 +956,7 @@ export default function Header() {
                           <img
                             className="first-screen__img"
                             src={firstScreenLogo}
-                            alt="logo"
+                            alt="20 лет АО «Мособлэнерго»"
                             style={{ marginTop: 100 }}
                           />
                         </div>

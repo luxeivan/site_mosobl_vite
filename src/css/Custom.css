@@ -1442,7 +1442,7 @@ th {
   justify-content: center;
   gap: 14px;
   padding: 120px 20px 80px;
-  color: #767d8b;
+  color: #697080;
   font-size: 14px;
 }
 
@@ -1459,4 +1459,95 @@ th {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* ---------- Доступность: видимый фокус для клавиатуры ---------- */
+/* Мышиные клики фокус-рамку не показывают (:focus-visible), поэтому
+   визуально ничего не меняется, но с клавиатуры видно, где находишься. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid #e37021;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* На тёмном фоне (подвал, шапка) оранжевый заменяем на светлый */
+.page-footer a:focus-visible,
+.page-footer [role="button"]:focus-visible,
+.page-header a:focus-visible,
+.page-header [role="button"]:focus-visible,
+.mob-menu a:focus-visible,
+.mob-menu [role="button"]:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ---------- Доступность: пропуск навигации ---------- */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  padding: 12px 20px;
+  background: #0061aa;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 6px 6px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid #ffffff;
+  outline-offset: -6px;
+}
+
+/* Основной контент не должен показывать рамку фокуса после перехода по skip-link */
+main:focus {
+  outline: none;
+}
+
+/* ---------- Заголовок страницы без картинки-хедера ---------- */
+/* Так выглядели страницы, где TopImage вызывали без image: синяя полоса
+   без заголовка (класс .dummy). Теперь внутри полосы стоит штатный h1. */
+.first-screen-inner--plain {
+  background-color: #0061aa;
+}
+
+.first-screen-inner--plain .first-screen-inner__container {
+  /* 130px сверху — как у полосы с картинкой: под фиксированной шапкой */
+  min-height: 235px;
+  padding: 140px 0 40px;
+}
+
+@media (max-width: 768px) {
+  .first-screen-inner--plain .first-screen-inner__container {
+    min-height: 110px;
+    padding: 120px 0 24px;
+  }
+
+  .first-screen-inner--plain .title-page {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+/* ---------- Скрытый заголовок (для страниц, где h1 не нужен визуально) ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }

@@ -38,7 +38,10 @@ export default function ModalFeedbackFormAnother({ onClose }) {
 
   return (
     <>
-      <dialog className={style.modal__feedback__background}>
+      <dialog
+        className={style.modal__feedback__background}
+        aria-label="Форма обращения в АО «Мособлэнерго»"
+      >
         <div
           className={style.modal__feedback__content}
           onClick={(e) => e.stopPropagation()}
@@ -48,6 +51,7 @@ export default function ModalFeedbackFormAnother({ onClose }) {
           <form onSubmit={handleSubmit}>
             <select
               className={style.feedback__select}
+              aria-label="Тема обращения"
               onChange={handleIssueChange}
               defaultValue=""
             >
@@ -211,7 +215,9 @@ export default function ModalFeedbackFormAnother({ onClose }) {
             </button>
           </form>
           <button
+            type="button"
             className={`${style.feedback__button} ${style.feedback__button_close}`}
+            aria-label="Закрыть форму обращения"
             onClick={() => {
               onClose();
             }}

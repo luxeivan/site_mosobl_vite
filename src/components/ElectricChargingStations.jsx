@@ -15,6 +15,7 @@ import punkte from "../img/charging/b8a82179-eef4-4056-b198-0521b8e9f91d.jpg";
 
 import { utils, writeFileXLSX } from "xlsx";
 import { Button, Checkbox, Flex, Segmented } from "antd";
+import { handleActivationKey } from "../utils/accordion";
 
 const iconImageSize = [130, 221];
 const iconScale = 0.25;
@@ -291,7 +292,7 @@ export default React.memo(function ElectricChargingStations() {
       <Flex wrap="wrap" justify="center" align="center" gap={10} style={{ marginBottom: 20 }}>
         <div className="qr-punkte-comp__text-area">
           <div className="qr-punkte-comp__title-area">
-            <img src={punkte} alt="текст" loading="lazy" decoding="async" width={500} height={500}/>
+            <img src={punkte} alt="PUNKT E" loading="lazy" decoding="async" width={500} height={500}/>
             <h3 style={{ textTransform: "inherit" }}>
               PUNKT E
             </h3>
@@ -307,7 +308,7 @@ export default React.memo(function ElectricChargingStations() {
         </div>
         <div className="qr-punkte-comp__qr-area">
           <div className="qr-punkte-comp__qr">
-            <img src={qrpunkte} alt="Playmarket" className="qr-punkte-comp__img" loading="lazy" decoding="async" width={1584} height={1584}/>
+            <img src={qrpunkte} alt="QR-код: скачать приложение PUNKT E" className="qr-punkte-comp__img" loading="lazy" decoding="async" width={1584} height={1584}/>
             <a
               // type="button"
               className="qr-punkte-comp__link"
@@ -364,7 +365,7 @@ export default React.memo(function ElectricChargingStations() {
       ) : (
         <>
           <div className="loader-area">
-            <span class="loader"></span>
+            <span className="loader"></span>
           </div>
         </>
       )}
@@ -390,6 +391,9 @@ export default React.memo(function ElectricChargingStations() {
           <div className="accordion-row" key={index}>
             <div
               className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey}
               onClick={(event) => {
                 document.querySelectorAll(".accordion-row");
                 event.currentTarget
@@ -415,14 +419,14 @@ export default React.memo(function ElectricChargingStations() {
                   <table>
                     <tbody>
                       <tr>
-                        <th>Адрес</th>
-                        <th>GPS-координаты</th>
-                        <th>Мощность (кВт*ч)</th>
-                        <th>Тип разъема</th>
-                        <th>Режим зарядки</th>
-                        <th>Способ монтажа</th>
-                        <th>Количество коннекторов</th>
-                        <th>Статус</th>
+                        <th scope="col">Адрес</th>
+                        <th scope="col">GPS-координаты</th>
+                        <th scope="col">Мощность (кВт*ч)</th>
+                        <th scope="col">Тип разъема</th>
+                        <th scope="col">Режим зарядки</th>
+                        <th scope="col">Способ монтажа</th>
+                        <th scope="col">Количество коннекторов</th>
+                        <th scope="col">Статус</th>
                       </tr>
                       {item.ezs.map((item, index) => (
                         <tr key={index}>

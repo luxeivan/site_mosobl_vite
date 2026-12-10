@@ -57,7 +57,7 @@ export default function Contact() {
                 <img
                   className="contact-information__icon"
                   src={telImg}
-                  alt="icon"
+                  alt=""
                   loading="lazy"
                   decoding="async"
                 />
@@ -74,7 +74,7 @@ export default function Contact() {
                 <img
                   className="contact-information__icon"
                   src={telImg}
-                  alt="icon"
+                  alt=""
                   loading="lazy"
                   decoding="async"
                 />
@@ -91,7 +91,7 @@ export default function Contact() {
                 <img
                   className="contact-information__icon"
                   src={emailImg}
-                  alt="icon"
+                  alt=""
                   loading="lazy"
                   decoding="async"
                 />
@@ -111,7 +111,7 @@ export default function Contact() {
                 <img
                   className="contact-information__icon"
                   src={emailImg}
-                  alt="icon"
+                  alt=""
                   loading="lazy"
                   decoding="async"
                 />
@@ -131,7 +131,7 @@ export default function Contact() {
             <div className="contact-information__grid-text">
               <div className="contacts-row">
                 <div className="contacts-row__wrap-icon">
-                  <img className="contacts-row__icon" src={mapImg} alt="icon" loading="lazy" decoding="async"/>
+                  <img className="contacts-row__icon" src={mapImg} alt="" loading="lazy" decoding="async"/>
                 </div>
                 <div className="contacts-row__wrap-text">
                   <span className="contacts-row__caption">
@@ -145,7 +145,7 @@ export default function Contact() {
               </div>
               <div className="contacts-row">
                 <div className="contacts-row__wrap-icon">
-                  <img className="contacts-row__icon" src={mapImg} alt="icon" loading="lazy" decoding="async"/>
+                  <img className="contacts-row__icon" src={mapImg} alt="" loading="lazy" decoding="async"/>
                 </div>
                 <div className="contacts-row__wrap-text">
                   <span className="contacts-row__caption">

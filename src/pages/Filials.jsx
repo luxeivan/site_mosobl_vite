@@ -44,7 +44,7 @@ export default function Filials() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <TopImage title={"Информация о компании"} />
+      <TopImage title={"Филиалы"} />
       <div className="page-grid__content" id="content">
         <div className="branch-post">
           <h4 className="branch-post__caption">Аппарат управления</h4>
@@ -67,7 +67,7 @@ export default function Filials() {
         <div className="branches">
           {isLoading ? (
             <div className="isLoading">
-              <img className="isLoading__img" src={loading} loading="lazy" decoding="async" width={296} height={323}/>
+              <img className="isLoading__img" src={loading} alt="" loading="lazy" decoding="async" width={296} height={323}/>
             </div>
           ) : (
             <div className="branches__grid">
@@ -114,7 +114,7 @@ export default function Filials() {
           iconImgSize: [41, 70],
           iconScale: 0.85,
           popup: `<div>${item.name}<br>
-            <a href="/filials/${item.documentId}" class="map-popup__link">Подробнее</a>
+            <a href="/filials/${item.documentId}" className="map-popup__link">Подробнее</a>
           </div>`,
         }))}
       />

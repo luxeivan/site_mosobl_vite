@@ -7,6 +7,7 @@ import { motion } from 'framer-motion'
 import TopImage from "../components/TopImage";
 import { strapiGet } from "../api/client";
 import { setPageTitle } from "../seo/meta";
+import { handleActivationKey } from "../utils/accordion";
 const FILIAL_POINT_ICON = `${addressServer}/uploads/Point1_0971a3cd12.svg?updated_at=2022-10-26T13:39:22.952Z`;
 export default function Filial() {
   const [filial, setFilial] = useState({});
@@ -103,7 +104,10 @@ export default function Filial() {
               {filial &&
                 filial.proizvodstvennye_otdeleniyas?.map((item, index) => (
                   <div key={index} className="accordion-row">
-                    <div className="accordion-row__up" onClick={handlerRowUp}>
+                    <div className="accordion-row__up"
+              role="button"
+              tabIndex={0}
+              onKeyDown={handleActivationKey} onClick={handlerRowUp}>
                       <span className="accordion-row__text">{item.name}</span>
                       <div className="accordion-row__wrap-arrow">
                         {/* <svg className="accordion-row__arrow">

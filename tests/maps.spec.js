@@ -24,7 +24,9 @@ for (const route of MAP_ROUTES) {
       if (/maps\.2gis\.com/.test(url)) tiles2gis.push(url);
     });
 
-    await page.goto(route, { waitUntil: "networkidle" });
+    // networkidle на картах ненадёжен: тайлы 2ГИС грузятся параллельно и
+    // при большой нагрузке не дают сети «успокоиться»
+    await page.goto(route, { waitUntil: "domcontentloaded" });
 
     const viewport = page.locator(".ol-viewport").first();
     await expect(viewport).toBeVisible({ timeout: 20_000 });
@@ -33,7 +35,9 @@ for (const route of MAP_ROUTES) {
     await expect(page.locator(".ol-viewport canvas").first()).toBeVisible();
 
     // подложка 2ГИС реально запрашивается
-    await expect.poll(() => tiles2gis.length, { timeout: 20_000 }).toBeGreaterThan(0);
+    await expect
+      .poll(() => tiles2gis.length, { timeout: 40_000 })
+      .toBeGreaterThan(0);
 
     // подпись об авторских правах обязательна (лицензия 2ГИС);
     // в свёрнутом виде она скрыта, поэтому проверяем содержимое

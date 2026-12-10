@@ -48,7 +48,7 @@ export default function Main() {
 
         <div className="items-wrap">
           <div className="items marquee">
-            <img className="" src={sun} loading="lazy" decoding="async"/>
+            <img className="" src={sun} alt="" loading="lazy" decoding="async"/>
 
             <span className="marquee__text">
               Внимание! Для предотвращения угроз информационной безопасности АО
@@ -58,7 +58,7 @@ export default function Main() {
             </span>
           </div>
           <div aria-hidden="true" className="items marquee">
-            <img className="" src={sun} loading="lazy" decoding="async"/>
+            <img className="" src={sun} alt="" loading="lazy" decoding="async"/>
             <span className="marquee__text">
               Внимание! Для предотвращения угроз информационной безопасности АО
               «Мособлэнерго» осуществляет блокировку доставки и приема писем от
@@ -152,7 +152,7 @@ export default function Main() {
                           <img
                             className="post-block__img"
                             src={addressServer + item.pic.url}
-                            alt="icon"
+                            alt={item.title || ""}
                             loading="lazy"
                             decoding="async"
                           />
@@ -204,7 +204,7 @@ export default function Main() {
                           <img
                             className="post-block__img"
                             src={addressServer + item.pic.url}
-                            alt="icon"
+                            alt={item.title || ""}
                             loading="lazy"
                             decoding="async"
                           />

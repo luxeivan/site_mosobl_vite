@@ -67,7 +67,7 @@ export default function PlannedOutages() {
               <table style={{ maxWidth: "200%" }}>
                 <thead>
                   <tr>
-                    <th style={{
+                    <th scope="col" style={{
                       textAlign: "center",
                       padding: "10px",
                       backgroundColor: "#f2f2f2",
@@ -77,7 +77,7 @@ export default function PlannedOutages() {
                     }}>
                       Городской<br /> округ
                     </th>
-                    <th style={{
+                    <th scope="col" style={{
                       textAlign: "center",
                       padding: "10px",
                       backgroundColor: "#f2f2f2",
@@ -87,7 +87,7 @@ export default function PlannedOutages() {
                     }}>
                       Улицы
                     </th>
-                    <th style={{
+                    <th scope="col" style={{
                       textAlign: "center",
                       padding: "10px",
                       backgroundColor: "#f2f2f2",
@@ -97,7 +97,7 @@ export default function PlannedOutages() {
                     }}>
                       Дата и время <br />отключения
                     </th>
-                    <th style={{
+                    <th scope="col" style={{
                       textAlign: "center",
                       padding: "10px",
                       backgroundColor: "#f2f2f2",
@@ -159,7 +159,7 @@ export default function PlannedOutages() {
           <div className="planned-notification">
             <div className="planned-notification__area planned-notification__area_col">
               <div className="planned-notification__title-area">
-                <img src={alarm} className="planned-notification__picture" loading="lazy" decoding="async"/>
+                <img src={alarm} className="planned-notification__picture" alt="" loading="lazy" decoding="async"/>
                 <h3 className="planned-notification__title">
                   Уведомления в Telegram о возможных плановых отключениях по
                   указанному адресу
@@ -194,7 +194,7 @@ export default function PlannedOutages() {
               <div className="planned-notification__link-area">
                 <img
                   src={telegramQR}
-                  alt="qr"
+                  alt="QR-код: подписаться на уведомления в Telegram"
                   className="planned-notification__qr"
                   loading="lazy"
                   decoding="async"
@@ -213,7 +213,7 @@ export default function PlannedOutages() {
               <div className="planned-notification__link-area">
                 <img
                   src={maxQR}
-                  alt="qr"
+                  alt="QR-код: подписаться на уведомления в MAX"
                   className="planned-notification__qr"
                   loading="lazy"
                   decoding="async"

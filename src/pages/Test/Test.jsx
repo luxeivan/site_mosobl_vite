@@ -53,7 +53,7 @@ const iconByType = (ext) => {
     case "jpg":
     case "jpeg":
     case "png":
-      return <img src={jpgIcon} alt="img" style={{ width: 24 }} loading="lazy" decoding="async"/>;
+      return <img src={jpgIcon} alt="" style={{ width: 24 }} loading="lazy" decoding="async"/>;
     case "rar":
       return <img src={rarIcon} alt="rar" style={{ width: 24 }} loading="lazy" decoding="async"/>;
     default:

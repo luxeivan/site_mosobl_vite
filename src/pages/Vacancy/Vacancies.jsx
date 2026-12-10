@@ -110,7 +110,7 @@ export default function Vacancies() {
                 </a>
               </div>
             </div>
-            <img className="vacancies__img" src={qr_rabota_ru} loading="lazy" decoding="async" width={1776} height={1776}/>
+            <img className="vacancies__img" src={qr_rabota_ru} alt="QR-код: вакансии АО «Мособлэнерго» на портале «Работа России»" loading="lazy" decoding="async" width={1776} height={1776}/>
           </div>
           <div className="vacancies-main__item main-info">
             <h2 className="vacancies-main__title branch-post__caption">
