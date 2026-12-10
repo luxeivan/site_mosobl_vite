@@ -44,6 +44,8 @@ export default function Main() {
           }}
           loading="lazy"
           decoding="async"
+          width={672}
+          height={1200}
         /> */}
 
         <div className="items-wrap">

@@ -24,6 +24,8 @@ export default function CreditRating() {
             alt="logo"
             loading="lazy"
             decoding="async"
+            width={723}
+            height={1024}
           />
           <div className="page-creditRating__desc">
             <h2>

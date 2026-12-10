@@ -60,6 +60,8 @@ export default function Investors() {
               }}
               loading="lazy"
               decoding="async"
+              width={121}
+              height={36}
             />
           </a>
           <a

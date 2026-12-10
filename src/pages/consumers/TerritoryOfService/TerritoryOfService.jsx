@@ -6,7 +6,7 @@ import { Button, Descriptions, Flex, Input, Modal, Table, Typography } from 'ant
 import { chargingAddressServer } from "../../../config";
 import { strapi } from '@strapi/client';
 import { YMaps, Map, Placemark, ZoomControl } from "@pbe/react-yandex-maps";
-import debounce from "lodash/debounce";
+import debounce from "../../../utils/debounce";
 import styles from "./TerritoryOfService.module.css"
 import { Link } from 'react-router';
 import { api } from "../../../api/client";
@@ -131,18 +131,24 @@ export default function TerritoryOfService() {
         setOpenModal(docId)
         fetchTerritory(docId)
     }
-    const changeValue = debounce((type, value) => {
-        if (type === 'cityDistrict') {
-            setCityDistrict(value)
-        }
-        if (type === 'locality') {
-            setLocality(value)
-        }
-        if (type === 'street') {
-            setStreet(value)
-        }
+    // Создаём один раз: иначе debounce пересоздавался на каждый рендер и не работал
+    const changeValue = React.useMemo(
+        () =>
+            debounce((type, value) => {
+                if (type === 'cityDistrict') {
+                    setCityDistrict(value)
+                }
+                if (type === 'locality') {
+                    setLocality(value)
+                }
+                if (type === 'street') {
+                    setStreet(value)
+                }
+            }, 1000),
+        []
+    )
 
-    }, 1000)
+    React.useEffect(() => () => changeValue.cancel(), [changeValue])
 
     return (
         <motion.div

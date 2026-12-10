@@ -99,6 +99,8 @@ export default function VacanciesTwo() {
                   className={styles.pillImage}
                   loading="lazy"
                   decoding="async"
+                  width={1669}
+                  height={577}
                 />
               </div>
             </Col>
@@ -110,6 +112,8 @@ export default function VacanciesTwo() {
                 className={styles.menImage}
                 loading="lazy"
                 decoding="async"
+                width={1712}
+                height={1700}
               />
             </Col>
           </Row>

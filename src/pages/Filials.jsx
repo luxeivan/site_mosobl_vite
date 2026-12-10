@@ -72,7 +72,7 @@ export default function Filials() {
         <div className="branches">
           {isLoading ? (
             <div className="isLoading">
-              <img className="isLoading__img" src={loading} loading="lazy" decoding="async"/>
+              <img className="isLoading__img" src={loading} loading="lazy" decoding="async" width={296} height={323}/>
             </div>
           ) : (
             <div className="branches__grid">

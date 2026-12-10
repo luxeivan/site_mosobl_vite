@@ -66,7 +66,7 @@ export default function TwentyYears() {
       {/* Шапка */}
       <Flex justify="space-between" align="center" className={styles.flex}>
         <img src={back} className={`${styles.img} ${styles.reverse}`} alt="" loading="lazy" decoding="async"/>
-        <img src={logo} className={styles.logo} alt="20 лет МосОблЭнерго" loading="lazy" decoding="async"/>
+        <img src={logo} className={styles.logo} alt="20 лет МосОблЭнерго" loading="lazy" decoding="async" width={991} height={404}/>
         <img src={back} className={styles.img} alt="" loading="lazy" decoding="async"/>
         <div className={styles.line}>
           <motion.div

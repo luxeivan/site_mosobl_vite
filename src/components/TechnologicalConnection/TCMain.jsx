@@ -18,6 +18,8 @@ export default function TCMain() {
                 alt="Контакт-центр"
                 loading="lazy"
                 decoding="async"
+                width={1336}
+                height={480}
               />
             </picture>
           </div>
@@ -61,6 +63,8 @@ export default function TCMain() {
                 alt="Портал потребителя"
                 loading="lazy"
                 decoding="async"
+                width={1336}
+                height={480}
               />
             </picture>
           </div>
@@ -92,6 +96,8 @@ export default function TCMain() {
                 alt="Портал Государственных и муниципальных услуг Московской области"
                 loading="lazy"
                 decoding="async"
+                width={1336}
+                height={480}
               />
             </picture>
           </div>

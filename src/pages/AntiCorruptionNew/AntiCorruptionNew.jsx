@@ -209,7 +209,7 @@ export default function AntiCorruptionNew() {
                   конфиденциальность гарантируем.
                 </p>
                 <a className={styles.hotlineEmail} href={`mailto:${EMAIL}`}>
-                  <img src={iconMail} alt="" loading="lazy" decoding="async"/>
+                  <img src={iconMail} alt="" loading="lazy" decoding="async" width={512} height={512}/>
                   {EMAIL}
                 </a>
               </aside>
@@ -273,6 +273,8 @@ export default function AntiCorruptionNew() {
                         alt=""
                         loading="lazy"
                         decoding="async"
+                        width={512}
+                        height={512}
                       />
                       <span>
                         <span className={styles.contactLabel}>
@@ -293,6 +295,8 @@ export default function AntiCorruptionNew() {
                         alt=""
                         loading="lazy"
                         decoding="async"
+                        width={512}
+                        height={512}
                       />
                       <span>
                         <span className={styles.contactLabel}>По e-mail</span>
