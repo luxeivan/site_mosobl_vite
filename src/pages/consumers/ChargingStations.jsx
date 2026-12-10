@@ -15,7 +15,7 @@ import img8 from "../../img/charging/8.png";
 import img9 from "../../img/charging/9.png";
 import img10 from "../../img/charging/10.png";
 import ElectricChargingStations from "../../components/ElectricChargingStations";
-import { Flex, Image, Typography } from "antd";
+import { Flex, Image } from "antd";
 
 const instalApp = [
   {
@@ -128,21 +128,21 @@ export default React.memo(function ChargingStations() {
                 Удобное приложение для пользователей PUNKT E
               </h3>
               <div>
-                <Typography.Title level={4}>Установка приложения</Typography.Title>
+                <h4>Установка приложения</h4>
                 <Flex gap={10} wrap="wrap">
                   <Image.PreviewGroup>
 
                     {instalApp.map((item, index) => <Flex key={index} vertical align="center">
                       <Image src={item.img} width={200} />
                       <div style={{ width: 200 }}>
-                        <Typography.Text>{item.text}</Typography.Text>
+                        <span className="charging-app-caption">{item.text}</span>
                       </div>
                     </Flex>)}
                   </Image.PreviewGroup>
                 </Flex>
               </div>
               <div>
-                <Typography.Title level={4}>Этапы процесса зарядки электромобиля</Typography.Title>
+                <h4>Этапы процесса зарядки электромобиля</h4>
                 <Flex gap={10} wrap="wrap">
                   <Image.PreviewGroup>
                     {useApp.map((item, index) => <Flex key={index} vertical align="center">
@@ -150,7 +150,7 @@ export default React.memo(function ChargingStations() {
                         title: "Посмотреть"
                       }} />
                       <div style={{ width: 200 }}>
-                        <Typography.Text>{item.text}</Typography.Text>
+                        <span className="charging-app-caption">{item.text}</span>
                       </div>
                     </Flex>)}
                   </Image.PreviewGroup>

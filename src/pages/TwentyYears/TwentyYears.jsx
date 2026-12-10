@@ -192,7 +192,7 @@ export default function TwentyYears() {
         {/* Галереи по филиалам */}
         {photos.map((filial) => (
           <section key={filial.id} className={styles.branchSection}>
-            <Title level={3}>{filial.nameFilial}</Title>
+            <h3>{filial.nameFilial}</h3>
             <div className={styles.gallery}>
               {filial.photos.map(({ name, formats }, idx) => (
                 <figure key={idx} className={styles.galleryItem}>

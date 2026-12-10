@@ -1393,7 +1393,7 @@ button {
   }
 
   .pagination .block-btn__wrap-svg {
-    margin: 0 !important;
+    margin: 0;
   }
 }
 
@@ -1668,8 +1668,8 @@ button {
 
 .adrees-field .field__description {
   margin-bottom: 8px;
-  margin-right: 0 !important;
-  max-width: inherit !important;
+  margin-right: 0;
+  max-width: inherit;
 }
 
 .adrees-field__wrap {
@@ -2771,7 +2771,7 @@ button {
   }
 }
 
-.grid-list li {
+.grid-list li:not(:where([class*="ant-"])) {
   max-width: 542px;
 }
 
@@ -2796,7 +2796,7 @@ button {
   border-radius: 4px;
 }
 
-.text-area ul li a {
+.text-area ul li a:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: 24px;
 }
@@ -2878,7 +2878,7 @@ button {
 
 .circle-hint__wrap-text p,
 .circle-hint__wrap-text span,
-.company-details__wrap ul li span {
+.company-details__wrap ul li span:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: normal;
   color: var(--color-ink);
@@ -3681,12 +3681,12 @@ button {
 }
 
 .tel-contacts,
-.text-block h4 {
+.text-block h4:not(:where([class*="ant-"])) {
   text-transform: uppercase;
   color: var(--color-ink);
 }
 
-.text-block h4 {
+.text-block h4:not(:where([class*="ant-"])) {
   opacity: 0.8;
   display: block;
   margin-bottom: 15px;
@@ -3698,14 +3698,14 @@ button {
 }
 
 .text-block p,
-.text-block span {
+.text-block span:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: 24px;
   display: block;
   color: var(--color-ink);
 }
 
-.text-block a {
+.text-block a:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: 24px;
   text-decoration: underline;
@@ -3822,7 +3822,7 @@ button {
 
 .text-area,
 .text-area p,
-.text-area ul {
+.text-area ul:not(:where([class*="ant-"])) {
   margin-bottom: 32px;
 }
 
@@ -3840,13 +3840,13 @@ button {
   color: var(--color-ink);
 }
 
-.text-area p {
+.text-area p:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: 24px;
   color: rgba(var(--color-ink-rgb), 0.7);
 }
 
-.text-area p em {
+.text-area p em:not(:where([class*="ant-"])) {
   font-style: normal;
   color: var(--color-ink);
 }
@@ -3855,42 +3855,42 @@ button {
 .text-area ol:last-child,
 .text-area p:last-child,
 .text-area ul li:last-child,
-.text-area ul:last-child {
+.text-area ul:not(:where([class*="ant-"])):last-child {
   margin-bottom: 0;
 }
 
 .form-page__text a,
-.text-area a {
+.text-area a:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: 24px;
 }
 
 .text-area a.email-link:hover,
 .text-area a:hover,
-.text-area ul li a:hover {
+.text-area ul li a:not(:where([class*="ant-"])):hover {
   text-decoration: underline;
 }
 
 .text-area a.email-link,
 .text-area h3,
-.text-area span strong {
+.text-area span strong:not(:where([class*="ant-"])) {
   font-family: "Oswald", sans-serif;
   font-size: 24px;
   letter-spacing: 0.05em;
 }
 
 .text-area h3,
-.text-area h4 {
+.text-area h4:not(:where([class*="ant-"])) {
   line-height: 32px;
   color: var(--color-ink);
 }
 
-.text-area h3 {
+.text-area h3:not(:where([class*="ant-"])) {
   text-transform: uppercase;
   margin-bottom: 30px;
 }
 
-.text-area h4 {
+.text-area h4:not(:where([class*="ant-"])) {
   font-weight: 400;
   font-size: 20px;
   display: block;
@@ -3898,7 +3898,7 @@ button {
 }
 
 .text-area ol li,
-.text-area ul li {
+.text-area ul li:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: 24px;
   color: var(--color-text-muted);
@@ -3909,7 +3909,7 @@ button {
 
 .form-page__text a,
 .text-area a,
-.text-area ul li a {
+.text-area ul li a:not(:where([class*="ant-"])) {
   color: var(--color-link);
   -webkit-transition: all 0.3s ease-in-out;
   -o-transition: all 0.3s ease-in-out;
@@ -3917,7 +3917,7 @@ button {
   transition: all 0.3s ease-in-out;
 }
 
-.text-area ul li::before {
+.text-area ul li:not(:where([class*="ant-"]))::before {
   content: "";
   position: absolute;
   left: 0;
@@ -3932,12 +3932,12 @@ button {
   background-position: center;
 }
 
-.text-area ol {
+.text-area ol:not(:where([class*="ant-"])) {
   margin-bottom: 32px;
   counter-reset: item;
 }
 
-.text-area ol li::before {
+.text-area ol li:not(:where([class*="ant-"]))::before {
   content: counter(item) ". ";
   counter-increment: item;
   position: absolute;
@@ -3949,24 +3949,33 @@ button {
   font-weight: 700;
 }
 
-.text-area span {
+/* Текст в контенте идёт строчными <span> — делаем их блоками. Но у antd-кнопок
+   и прочих компонентов текст лежит в обычном <span> без своего класса, поэтому
+   исключаем не только сами antd-узлы, но и всё внутри них: иначе кнопка внутри
+   .text-area получает display:block на тексте. */
+.text-area span:not(:where([class*="ant-"], [class*="ant-"] *)) {
   display: block;
 }
 
+/* подписи под скриншотами приложения (колонки 200px на /chargingStations) */
+.charging-app-caption {
+  line-height: 22px;
+}
+
 .text-area a.email-link,
-.text-area span strong {
+.text-area span strong:not(:where([class*="ant-"])) {
   line-height: 40px;
   margin-bottom: 5px;
 }
 
-.text-area span strong {
+.text-area span strong:not(:where([class*="ant-"])) {
   font-weight: 700;
   text-transform: uppercase;
   color: var(--color-ink);
 }
 
 @media (max-width: 575px) {
-  .text-area span strong {
+  .text-area span strong:not(:where([class*="ant-"])) {
     font-size: 20px;
     line-height: 28px;
   }
@@ -3977,18 +3986,18 @@ button {
   display: inline-block;
 }
 
-.text-area table {
+.text-area table:not(:where([class*="ant-"])) {
   border-collapse: collapse;
   width: 100%;
   border-top: 2px solid var(--color-brand);
 }
 
 .text-area table tr:nth-child(2n) td,
-.text-area table tr:nth-child(2n) th {
+.text-area table tr:nth-child(2n) th:not(:where([class*="ant-"])) {
   background-color: rgba(var(--color-ink-rgb), 0.06);
 }
 
-.text-area table th {
+.text-area table th:not(:where([class*="ant-"])) {
   text-align: start;
   font-family: "Oswald", sans-serif;
   font-weight: 700;
@@ -4001,16 +4010,16 @@ button {
 }
 
 .text-area table td:first-child,
-.text-area table th:first-child {
+.text-area table th:not(:where([class*="ant-"])):first-child {
   padding-left: 24px;
 }
 
 .text-area table td:last-child,
-.text-area table th:last-child {
+.text-area table th:not(:where([class*="ant-"])):last-child {
   padding-right: 24px;
 }
 
-.text-area table td {
+.text-area table td:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: 24px;
   color: var(--color-text-muted);
@@ -4121,7 +4130,7 @@ button {
   margin: 0 auto 40px;
 }
 
-.image-content img {
+.image-content img:not(:where([class*="ant-"])) {
   width: 100%;
 }
 
@@ -4838,7 +4847,7 @@ button {
 }
 
 .inner-post__up,
-.post-text-area p {
+.post-text-area p:not(:where([class*="ant-"])) {
   margin-bottom: 32px;
 }
 
@@ -5065,15 +5074,6 @@ button {
   }
 }
 
-.slider-gallery__lg-slide picture,
-.slider-gallery__sm-slide picture {
-  margin-bottom: 0 !important;
-  overflow: hidden;
-  -webkit-border-radius: 20px;
-  -moz-border-radius: 20px;
-  border-radius: 20px;
-}
-
 .slider-gallery__lg-slide picture {
   height: 100%;
 }
@@ -5217,7 +5217,7 @@ button {
 
 @media (max-width: 1200px) {
   .slider-gallery__sm-slide::before {
-    top: auto !important;
+    top: auto;
     right: auto;
     left: -webkit-calc(50% - 4px);
     left: -moz-calc(50% - 4px);
@@ -5328,19 +5328,19 @@ button {
 }
 
 .post-text-area img,
-.post-text-area picture {
+.post-text-area picture:not(:where([class*="ant-"])) {
   max-width: 100%;
   -webkit-border-radius: 20px;
   -moz-border-radius: 20px;
   border-radius: 20px;
 }
 
-.post-text-area picture {
+.post-text-area picture:not(:where([class*="ant-"])) {
   overflow: hidden;
   margin: 0 auto 30px;
 }
 
-.post-text-area img {
+.post-text-area img:not(:where([class*="ant-"])) {
   max-height: 760px;
   -o-object-fit: cover;
   object-fit: cover;
@@ -5351,30 +5351,39 @@ button {
 }
 
 @media (max-width: 1500px) {
-  .post-text-area img {
+  .post-text-area img:not(:where([class*="ant-"])) {
     max-height: 696px;
   }
 }
 
 @media (max-width: 1359px) {
-  .post-text-area img {
+  .post-text-area img:not(:where([class*="ant-"])) {
     max-height: 488px;
   }
 }
 
 @media (max-width: 1023px) {
-  .post-text-area img {
+  .post-text-area img:not(:where([class*="ant-"])) {
     max-height: 464px;
   }
 }
 
 @media (max-width: 575px) {
-  .post-text-area img {
+  .post-text-area img:not(:where([class*="ant-"])) {
     max-height: 232px;
   }
 }
 
-.post-text-area p {
+.slider-gallery__lg-slide picture,
+.slider-gallery__sm-slide picture {
+  margin-bottom: 0;
+  overflow: hidden;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  border-radius: 20px;
+}
+
+.post-text-area p:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: 24px;
   color: var(--color-ink);
@@ -5922,10 +5931,6 @@ button {
   color: var(--color-brand);
 }
 
-.field--sm .field__date {
-  max-width: 424px;
-}
-
 .adrees-field__field,
 .field__input {
   -webkit-align-self: flex-start;
@@ -5982,142 +5987,18 @@ button {
   fill: var(--color-brand);
 }
 
-.field__date {
-  position: relative;
-  min-width: 144px;
-}
-
 .field__date .datetimepicker .arrow-month button::before,
-.field__date .field::before {
-  content: "";
-  -webkit-background-size: contain;
-  -moz-background-size: contain;
-  background-size: contain;
-  background-position: center;
-}
-
-.field__date .field::before {
-  -webkit-transition: opacity 0.3s ease-in-out;
-  -o-transition: opacity 0.3s ease-in-out;
-  -moz-transition: opacity 0.3s ease-in-out;
-  transition: opacity 0.3s ease-in-out;
-  z-index: 1;
-  /* background-image: url(../img/date-icon.svg); */
-}
 
 .field__date .datetimepicker .arrow-month svg,
 .field__date .field .custom-button-effect,
-.field__date .field.has-value::before {
-  display: none;
-}
 
 .field__date .field .field-input,
-.field__date .field .field-label {
-  font-size: 16px;
-  line-height: 24px;
-  color: rgba(var(--color-ink-rgb), 0.7);
-  font-family: "Arial", sans-serif;
-}
-
-.field__date .field .field-input {
-  -webkit-box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2);
-  -moz-box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2);
-  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2);
-  border: 1px solid #d8dade;
-  min-height: 48px;
-  padding-left: 23px;
-}
-
-.field__date .field .field-input:hover {
-  border: 1px solid var(--color-border);
-}
-
-.field__date .field .field-label {
-  left: 23px;
-}
-
-.field__date .datetimepicker .header-picker-year {
-  opacity: 1;
-}
-
-.field__date .datetimepicker .arrow-month {
-  width: 26px;
-  -webkit-box-flex: 0 !important;
-  -webkit-flex: none !important;
-  -moz-box-flex: 0 !important;
-  -ms-flex: none !important;
-  flex: none !important;
-}
-
-.field__date .datetimepicker .arrow-month button {
-  width: 16px;
-  height: 10px;
-  position: relative;
-}
-
-.field__date .datetimepicker .arrow-month button::before {
-  position: absolute;
-  /* background-image: url(../img/arrow-date.svg); */
-  left: -webkit-calc(50% - 8px);
-  left: -moz-calc(50% - 8px);
-  left: calc(50% - 8px);
-  bottom: 0;
-  width: 16px;
-  top: 0;
-  background-repeat: no-repeat;
-}
-
-.field__date .datetimepicker .arrow-month .datepicker-prev {
-  -webkit-transform: rotate(-180deg);
-  -moz-transform: rotate(-180deg);
-  -ms-transform: rotate(-180deg);
-  -o-transform: rotate(-180deg);
-  transform: rotate(-180deg);
-}
-
-.field__date .field.has-value .field-label {
-  -webkit-transform: translateY(-2px);
-  -moz-transform: translateY(-2px);
-  -ms-transform: translateY(-2px);
-  -o-transform: translateY(-2px);
-  transform: translateY(-2px);
-}
 
 .field__date .field.has-value .custom-button-content:hover span::after,
-.field__date .field.has-value .custom-button-content:hover span::before {
-  background-color: var(--color-link);
-}
-
-.field__date .field.has-value .custom-button-content span {
-  font-size: 0;
-  position: relative;
-  width: 26px;
-  height: 26px;
-}
-
-.field__date .field.is-focused .field-input {
-  -webkit-box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--color-border);
-  -moz-box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--color-border);
-  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--color-border);
-  border: 1px solid var(--color-border) !important;
-}
 
 .field__date .field::before,
-.field__date img {
-  position: absolute;
-  right: 17px;
-  top: -webkit-calc(50% - 7.5px);
-  top: -moz-calc(50% - 7.5px);
-  top: calc(50% - 7.5px);
-  width: 15px;
-  height: 15px;
-  cursor: pointer;
-}
 
 .field__date .adrees-field__field,
-.field__date .field__input {
-  padding-right: 40px;
-}
 
 .field--error .adrees-field__field,
 .field--error .field__field,
@@ -6150,7 +6031,7 @@ button {
   margin-bottom: 22px;
 }
 
-.subscription-block__wrapper p {
+.subscription-block__wrapper p:not(:where([class*="ant-"])) {
   margin-bottom: 15px;
 }
 
@@ -7031,7 +6912,7 @@ button {
     overflow: auto;
   }
 
-  .wrap-table table {
+  .wrap-table table:not(:where([class*="ant-"])) {
     width: 1336px;
   }
 }
@@ -7057,7 +6938,7 @@ button {
 }
 
 .company-details__wrap h3,
-.company-details__wrap h4 {
+.company-details__wrap h4:not(:where([class*="ant-"])) {
   font-size: 20px;
   line-height: 32px;
   color: var(--color-ink);
@@ -7066,7 +6947,7 @@ button {
   margin-bottom: 20px;
 }
 
-.company-details__wrap ul li {
+.company-details__wrap ul li:not(:where([class*="ant-"])) {
   font-size: 16px;
   line-height: normal;
   color: var(--color-text-muted);
@@ -7749,14 +7630,14 @@ button {
 }
 
 .text-line h3,
-.text-line h4 {
+.text-line h4:not(:where([class*="ant-"])) {
   font-family: "Oswald", sans-serif;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.text-line h3 {
+.text-line h3:not(:where([class*="ant-"])) {
   display: block;
   line-height: 48px;
   color: var(--color-ink);
@@ -7765,16 +7646,16 @@ button {
 }
 
 .text-line h4,
-.text-line p {
+.text-line p:not(:where([class*="ant-"])) {
   line-height: 32px;
   color: var(--color-ink);
 }
 
-.text-line h4 {
+.text-line h4:not(:where([class*="ant-"])) {
   font-size: 24px;
 }
 
-.text-line p {
+.text-line p:not(:where([class*="ant-"])) {
   font-size: 20px;
 }
 
@@ -7801,7 +7682,7 @@ button {
 }
 
 .page-header--change .logo--inner-mob,
-.text-line p {
+.text-line p:not(:where([class*="ant-"])) {
   display: block;
 }
 
@@ -10025,7 +9906,7 @@ button {
   }
 
   .topics-modal__down .block-btn {
-    margin-bottom: 0 !important;
+    margin-bottom: 0;
     width: 100%;
   }
 }
@@ -11370,7 +11251,7 @@ button {
   }
 
   .block-info__caption,
-  .text-line h3 {
+  .text-line h3:not(:where([class*="ant-"])) {
     font-size: 32px;
     line-height: 40px;
   }
@@ -12000,7 +11881,7 @@ button {
   }
 
   .grid-posts__wrapper .post-block {
-    width: 100% !important;
+    width: 100%;
     margin-bottom: 16px;
   }
 
@@ -12143,7 +12024,7 @@ button {
   }
 
   .footer-wrap-link__row:last-child,
-  .text-line h3:last-child {
+  .text-line h3:not(:where([class*="ant-"])):last-child {
     margin-bottom: 0;
   }
 
@@ -12158,7 +12039,7 @@ button {
   .block-info__caption,
   .text-line h3,
   .text-line h4,
-  .text-line h5 {
+  .text-line h5:not(:where([class*="ant-"])) {
     font-size: 24px;
     line-height: 32px;
   }
@@ -12185,7 +12066,7 @@ button {
 
   .doc-line__name,
   .text-area p.text-md,
-  .text-line p {
+  .text-line p:not(:where([class*="ant-"])) {
     font-size: 18px;
     line-height: 26px;
   }
@@ -12275,5 +12156,5 @@ button {
 }
 
 .hh-button.ant-btn-primary span {
-  color: #fff !important;
+  color: #fff;
 }

@@ -276,7 +276,7 @@ button.wrap-link {
   column-gap: 0;
 }
 
-.post-text-area p {
+.post-text-area p:not(:where([class*="ant-"])) {
   color: #757c8a;
   opacity: 1;
 }
@@ -478,27 +478,6 @@ button.wrap-link {
   color: #fff;
 }
 
-/* .ballon-down {
-  border-radius: 5px;
-  background-color: #fff;
-  border: 1px solid gray;
-  padding: 10px;
-  padding-right: 30px;
-}
-.ymaps-2-1-79-balloon {
-  box-shadow: none !important;
-}
-
-.ymaps-2-1-79-balloon__content {
-  padding: 0 !important;
-  background: transparent !important;
-  margin: 0 !important;
-}
-
-.ymaps-2-1-79-balloon__layout {
-  background: transparent !important;
-  border: none !important;
-} */
 .block-info__up {
   margin-bottom: 20px;
 }
