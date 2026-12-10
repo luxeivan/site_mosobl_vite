@@ -9,13 +9,8 @@ import chargingIco22 from "../img/Chargingico22.png";
 import chargingIco150 from "../img/Chargingico150.png";
 import chargingIco200 from "../img/Chargingico200.png";
 import chargingIco_dis from "../img/Chargingico_dis.png";
-import qrPlaymarket from "../img/qr_plugme_playmarket.svg";
-import qrAppstore from "../img/qr_plugme_appstore.svg";
-import Playmarket from "../img/playmarket.png";
 import qrpunkte from "../img/charging/qr.png";
-import Appstore from "../img/appstore.png";
 import punkte from "../img/charging/b8a82179-eef4-4056-b198-0521b8e9f91d.jpg";
-import Cookies from "js-cookie";
 
 import { utils, writeFileXLSX } from "xlsx";
 import { Button, Flex, Result } from "antd";
@@ -80,109 +75,18 @@ export default React.memo(function ElectricChargingStations() {
         console.log(err);
       });
   }
-  //--------PLUGME API START--------------
-  // const getPlugmeToken = async () => {
-  //   const res = await axios.post(
-  //     "https://plugme.ru/oauth2/token",
-  //     {
-  //       client_id: process.env.REACT_APP_PLUGME_CLIENT_ID,
-  //       client_secret: process.env.REACT_APP_PLUGME_CLIENT_SECRET,
-  //       grant_type: "client_credentials",
-  //       scope: "plugme",
-  //     },
-  //     {
-  //       headers: {
-  //         "Content-Type": "application/x-www-form-urlencoded",
-  //       },
-  //     }
-  //   );
-  //   //console.log(res.data.access_token)
-  //   Cookies.set("plugmetoken", res.data.access_token, { expires: 1 });
-  //   getChargePoint();
-  // };
-
-  const getPlugmeToken = async () => {
-    try {
-      const res = await axios.post(
-        "https://plugme.ru/oauth2/token",
-        {
-          client_id: process.env.REACT_APP_PLUGME_CLIENT_ID,
-          client_secret: process.env.REACT_APP_PLUGME_CLIENT_SECRET,
-          grant_type: "client_credentials",
-          scope: "plugme",
-        },
-        {
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-        }
-      );
-      Cookies.set("plugmetoken", res.data.access_token, { expires: 1 });
-      getChargePoint();
-    } catch (error) {
-      setAllListStationWithStatus(listAllStation.map((station) => {
-        return { ...station, statecode: "available" }
-      }))
-      console.error("Ошибка при получении токена PlugMe: ", error);
-    }
-  };
-
-  const getChargePoint = async () => {
-    //console.log(Cookies.get('plugmetoken'))
-    try {
-      const res = await axios.post(
-        "https://plugme.ru/api/v1/charge_point/list",
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${Cookies.get("plugmetoken")}`,
-          },
-        }
-      );
-      //console.log(res.data)
-      const statusArray = listAllStation.map((station) => {
-        if (station.attributes.idStation) {
-          const result = res.data.find(
-            (plugmeStation) =>
-              station.attributes.idStation === plugmeStation.label
-          );
-          //console.log(station.attributes.idStation)
-          if (result) {
-            if (!result.connected) {
-              return { ...station, statecode: "not available" };
-            }
-            return {
-              ...station,
-              statecode: result.statecode,
-              statelabel: result.statelabel,
-            };
-          } else {
-            return { ...station, statecode: "available" };
-          }
-        } else {
-          return { ...station, statecode: "available" };
-        }
-      });
-      setAllListStationWithStatus(statusArray);
-      //console.log(statusArray)
-    } catch (error) {
-      console.error(error);
-    }
-  };
-  //--------PLUGME API END--------------
   useEffect(() => {
     getAllStation();
-    //getStation();
   }, []);
+
+  // Статусы станций берём из CMS: если станция не отключена (disabled), она доступна.
+  // Внешний оператор больше не используется — сетью ЭЗС управляет PUNKT E.
   useEffect(() => {
     if (listAllStation.length > 0) {
-      if (Cookies.get("plugmetoken")) {
-        getChargePoint();
-      } else {
-        getPlugmeToken();
-      }
+      setAllListStationWithStatus(
+        listAllStation.map((station) => ({ ...station, statecode: "available" }))
+      );
     }
-    //console.log(listAllStation)
   }, [listAllStation]);
   useEffect(() => {
     // const temp = Object.groupBy(listAllStationWithStatus,({attributes})=>attributes.gorodskoj_okrug.data.attributes.city)
@@ -289,13 +193,13 @@ export default React.memo(function ElectricChargingStations() {
     <>
       {/* <h2>Карта электрических зарядных станций</h2> */}
       <Result
-        title="C 1 сентября управление сетью электрозарядных станций АО «Мособлэнерго» переходит к новому оператору — «PUNKT E»"
-        subTitle="До 31 августа включительно продолжает действовать текущее приложение PlugMe. С 1 сентября для запуска зарядки потребуется регистрация в приложении нового оператора."
+        title="Управление сетью электрозарядных станций АО «Мособлэнерго» осуществляет оператор «PUNKT E»"
+        subTitle="Для запуска зарядки нужна регистрация в мобильном приложении оператора. Круглосуточная техническая поддержка: +7 (800) 222-37-00."
       />
 
       <Flex wrap="wrap" justify="center" align="center" gap={10} style={{ marginBottom: 20 }}>
-        <div className="qr-plugme-comp__text-area">
-          <div className="qr-plugme-comp__title-area">
+        <div className="qr-punkte-comp__text-area">
+          <div className="qr-punkte-comp__title-area">
             <img src={punkte} alt="текст" />
             <h3 style={{ textTransform: "inherit" }}>
               PUNKT E
@@ -305,17 +209,17 @@ export default React.memo(function ElectricChargingStations() {
 
           <p>
             Круглосуточная техническая поддержка:{" "}
-            <a href="tel:+78002509779" className="qr-plugme-comp__tel">
+            <a href="tel:+78002509779" className="qr-punkte-comp__tel">
               +7 (800) 222-37-00
             </a>
           </p>
         </div>
-        <div className="qr-plugme-comp__qr-area">
-          <div className="qr-plugme-comp__qr">
-            <img src={qrpunkte} alt="Playmarket" className="qr-plugme-comp__img" />
+        <div className="qr-punkte-comp__qr-area">
+          <div className="qr-punkte-comp__qr">
+            <img src={qrpunkte} alt="Playmarket" className="qr-punkte-comp__img" />
             <a
               // type="button"
-              className="qr-plugme-comp__link"
+              className="qr-punkte-comp__link"
               href="https://punkt-e.ru/app"
               rel="noopener noreferrer"
               target="_blank"
@@ -323,30 +227,7 @@ export default React.memo(function ElectricChargingStations() {
               <Button size="large" type="primary" ><span style={{ color: "#fff" }}>Скачать приложение</span></Button>
             </a>
           </div>
-          {/* <div className="qr-plugme-comp__qr">
-            <a
-              type="button"
-              className="qr-plugme-comp__link"
-              href="https://play.google.com/store/apps/details?id=com.plugme"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img src={Playmarket} alt="Playmarket" />
-            </a>
-            <img src={qrPlaymarket} alt="qr" className="qr-plugme-comp__img" />
-          </div>
-          <div className="qr-plugme-comp__qr">
-            <a
-              type="button"
-              className="qr-plugme-comp__link"
-              href="https://apps.apple.com/ru/app/plugme-%D0%B7%D0%B0%D1%80%D1%8F%D0%B4%D0%BD%D1%8B%D0%B5-%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8/id1541521419"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img src={Appstore} alt="Appstore" />
-            </a>
-            <img src={qrAppstore} alt="qr" className="qr-plugme-comp__img" />
-          </div> */}
+          {/* Старое приложение оператора-предшественника больше не используется */}
         </div>
       </Flex>
 
@@ -681,9 +562,6 @@ export default React.memo(function ElectricChargingStations() {
                         <th>Способ монтажа</th>
                         <th>Количество коннекторов</th>
                         <th>Статус</th>
-                        {/* <th>Мобильное приложения для управления ЭЗС</th>
-                                            <th>Телефон технической поддержки</th>
-                                            <th>Режим работы технической поддержки «PlugMe»</th> */}
                       </tr>
                       {item.ezs.map((item, index) => (
                         <tr key={index}>

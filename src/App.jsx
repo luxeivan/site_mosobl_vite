@@ -41,7 +41,6 @@ import { useEffect } from "react";
 import CreditRating from "./pages/CreditRating";
 import ProductionPrograms from "./pages/consumers/ProductionPrograms";
 import ProductionPrograms2024 from "./pages/consumers/ProductionPrograms2024";
-import Plugme from "./pages/Plugme";
 import SpecialProjects from "./pages/SpecialProjects/SpecialProjects";
 import GosuslugiBanner from "./components/GosuslugiBanner";
 import SecretDisconnect from "./components/Disconnect/SecretDisconnect";
@@ -165,7 +164,6 @@ function App() {
               path="/productionPrograms2025"
               element={<ProductionPrograms2025 />}
             />
-            <Route path="/plugme" element={<Plugme />} />
             <Route path="/creditRating" element={<CreditRating />} />
             <Route path="/secret" element={<SecretDisconnect />} />
             <Route path="/secrethr" element={<VacanciesTwo />} />
