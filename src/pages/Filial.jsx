@@ -175,6 +175,8 @@ export default function Filial() {
           coordinates: [item.latitude, item.longitude],
           hint: item.address,
           icon: FILIAL_POINT_ICON,
+          iconImgSize: [41, 70],
+          iconScale: 0.85,
           popup: `<div>${item.name}</div>`,
         }))}
       />

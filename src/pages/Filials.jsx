@@ -112,6 +112,8 @@ export default function Filials() {
           coordinates: [item.latitude, item.longitude],
           hint: item.address,
           icon: FILIAL_POINT_ICON,
+          iconImgSize: [41, 70],
+          iconScale: 0.85,
           popup: `<div>${item.name}<br>
             <a href="/filials/${item.documentId}" class="map-popup__link">Подробнее</a>
           </div>`,
