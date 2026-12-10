@@ -1,7 +1,7 @@
 .containeruptarif {
     padding: 20px;
-    background-color: #0061AA;
-    background: linear-gradient(138deg, #0061AA 0%, #008ED4 50%, #0061AA 100%);
+    background-color: var(--color-link);
+    background: linear-gradient(138deg, var(--color-link) 0%, var(--color-info) 50%, var(--color-link) 100%);
 }
 
 .titleText {

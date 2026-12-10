@@ -75,7 +75,7 @@ strong {
 }
 
 .link:hover{
-  color: #e37021;
+  color: var(--color-brand);
 }
 
 .ul {

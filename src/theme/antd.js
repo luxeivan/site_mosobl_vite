@@ -1,12 +1,12 @@
 /**
- * Единая конфигурация antd: локаль и (дальше) токены бренда.
+ * Единая конфигурация antd: локаль + токены бренда.
  *
- * Локаль задаётся здесь один раз — раньше `ConfigProvider locale={ru}` стоял
- * локально в трёх местах (Disconnect, ChargingStations, News2), и любой новый
- * DatePicker без обёртки показывал английские месяцы.
+ * Значения продублированы из `src/css/tokens.css` (CSS не умеет отдавать их в JS).
+ * При смене палитры править оба файла — или сначала tokens.css, потом здесь.
  *
- * Токены (палитра, шрифты, радиусы) появятся здесь же: значения берём из
- * `src/css/tokens.css`, чтобы antd и собственный CSS не расходились.
+ * Политика по antd (AGENTS.md): библиотека отвечает за поведение, оформление —
+ * за своими CSS-модулями. Поэтому здесь только то, что реально должно совпадать
+ * с брендом: акцентный цвет, ссылки, текст, радиусы, шрифт контролов.
  */
 import ruRU from "antd/locale/ru_RU";
 import dayjs from "../utils/date";
@@ -25,4 +25,50 @@ export const antdLocaleWithPreview = {
   },
 };
 
-export default antdLocale;
+/** Токены бренда — копия значений из src/css/tokens.css */
+export const brandTokens = {
+  colorBrand: "#e37021",
+  colorLink: "#0061aa",
+  colorInk: "#3a4558",
+  colorTextMuted: "#697080",
+  colorDanger: "#df0f0f",
+  borderRadius: 4,
+};
+
+export const antdTheme = {
+  token: {
+    ...brandTokens,
+    colorPrimary: brandTokens.colorBrand,
+    colorInfo: brandTokens.colorLink,
+    colorError: brandTokens.colorDanger,
+    colorText: brandTokens.colorInk,
+    colorTextSecondary: brandTokens.colorTextMuted,
+    colorTextDescription: brandTokens.colorTextMuted,
+    colorLink: brandTokens.colorLink,
+    colorLinkHover: brandTokens.colorBrand,
+    // Сайт набран Arial; заголовки — Oswald, но это классы сайта, не antd
+    fontFamily: "Arial, sans-serif",
+    fontSize: 14,
+    borderRadius: brandTokens.borderRadius,
+  },
+  components: {
+    Button: {
+      // фирменные кнопки на сайте — прямоугольные, без «таблетки»
+      borderRadius: brandTokens.borderRadius,
+      fontWeight: 600,
+    },
+    DatePicker: {
+      borderRadius: brandTokens.borderRadius,
+    },
+    Modal: {
+      borderRadiusLG: 6,
+    },
+    Table: {
+      headerBg: "#f2f2f2",
+      headerColor: brandTokens.colorInk,
+      rowHoverBg: "#faf9f7",
+    },
+  },
+};
+
+export default antdTheme;

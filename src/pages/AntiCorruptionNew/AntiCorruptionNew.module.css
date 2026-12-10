@@ -1,8 +1,8 @@
 .page {
-  --ink: #3a4558;
-  --muted: #697080;
-  --blue: #0061aa;
-  --orange: #e37021;
+  --ink: var(--color-ink);
+  --muted: var(--color-text-muted);
+  --blue: var(--color-link);
+  --orange: var(--color-brand);
   --line: #d8dade;
   --soft: #f1f3f6;
   --navy-from: #014a92;
@@ -50,7 +50,7 @@
   position: relative;
   margin: 0 0 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(58, 69, 88, 0.2);
+  border-bottom: 1px solid rgba(var(--color-ink-rgb), 0.2);
   font-family: "Oswald", sans-serif;
   font-size: 40px;
   line-height: 1.2;
@@ -118,7 +118,7 @@
 
 .reportCard:hover {
   border-color: var(--orange);
-  box-shadow: 0 12px 28px rgba(58, 69, 88, 0.09);
+  box-shadow: 0 12px 28px rgba(var(--color-ink-rgb), 0.09);
   transform: translateY(-3px);
 }
 
@@ -456,7 +456,7 @@
 
 .faqCard:hover {
   border-color: var(--orange);
-  box-shadow: 0 12px 28px rgba(58, 69, 88, 0.08);
+  box-shadow: 0 12px 28px rgba(var(--color-ink-rgb), 0.08);
 }
 
 .faqNum {
@@ -467,7 +467,7 @@
   font-size: 28px;
   line-height: 32px;
   font-weight: 700;
-  color: rgba(58, 69, 88, 0.13);
+  color: rgba(var(--color-ink-rgb), 0.13);
 }
 
 .faqTitle {

@@ -30,7 +30,7 @@ img {
   width: 48px;
   height: 48px;
   border: 5px solid #fff;
-  border-bottom-color: #0061aa;
+  border-bottom-color: var(--color-link);
   border-radius: 50%;
   display: inline-block;
   box-sizing: border-box;
@@ -84,15 +84,15 @@ img {
 
 @keyframes wrapLink {
   0% {
-    background-color: rgba(227, 112, 33, 1);
+    background-color: rgba(var(--color-brand-rgb), 1);
   }
 
   50% {
-    background-color: rgba(227, 112, 33, 0);
+    background-color: rgba(var(--color-brand-rgb), 0);
   }
 
   100% {
-    background-color: rgba(227, 112, 33, 1);
+    background-color: rgba(var(--color-brand-rgb), 1);
   }
 }
 
@@ -124,7 +124,7 @@ button.wrap-link {
 }
 
 .modal-form__errors p {
-  color: #df0f0f;
+  color: var(--color-danger);
   margin-bottom: 5px;
 }
 
@@ -146,7 +146,7 @@ button.wrap-link {
 }
 
 .check-form--error .check-form__square {
-  border-color: #df0f0f;
+  border-color: var(--color-danger);
 }
 
 .link-more--resend {
@@ -173,7 +173,7 @@ button.wrap-link {
 }
 
 .border-top {
-  border-top: 1px solid rgba(58, 69, 88, 0.2);
+  border-top: 1px solid rgba(var(--color-ink-rgb), 0.2);
   padding-top: 24px;
 }
 
@@ -186,10 +186,10 @@ button.wrap-link {
 }
 
 .adrees-field--error .adrees-field__field {
-  border-color: #df0f0f;
-  -webkit-box-shadow: 0 0 0 1px #df0f0f;
-  -moz-box-shadow: 0 0 0 1px #df0f0f;
-  box-shadow: 0 0 0 1px #df0f0f;
+  border-color: var(--color-danger);
+  -webkit-box-shadow: 0 0 0 1px var(--color-danger);
+  -moz-box-shadow: 0 0 0 1px var(--color-danger);
+  box-shadow: 0 0 0 1px var(--color-danger);
 }
 
 .block-btn--white {
@@ -202,12 +202,12 @@ button.wrap-link {
 }
 
 .block-btn--white .block-btn__text {
-  color: #3a4558;
+  color: var(--color-ink);
 }
 
 .block-btn--white:hover:before {
-  background-color: #e37021;
-  border-color: #e37021;
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
 }
 
 .block-btn--white:hover .block-btn__text {
@@ -224,7 +224,7 @@ button.wrap-link {
   font-size: 40px;
   line-height: 32px;
   letter-spacing: 0.05em;
-  color: #0061aa;
+  color: var(--color-link);
 }
 
 .contact-information>.contact-information__grid-text:first-child {
@@ -348,7 +348,7 @@ button.wrap-link {
 .dummy {
   height: 235px;
   /* height: 165px; */
-  background-color: #0061aa;
+  background-color: var(--color-link);
 }
 
 .page-footer__wrapper {
@@ -440,14 +440,14 @@ button.wrap-link {
   display: inline-block;
   margin-top: 8px;
   padding: 5px 12px;
-  border: 1px solid #e37021;
+  border: 1px solid var(--color-brand);
   border-radius: 4px;
-  color: #e37021;
+  color: var(--color-brand);
   font-weight: 500;
 }
 
 .map-popup__link:hover {
-  background: #e37021;
+  background: var(--color-brand);
   color: #ffffff;
 }
 
@@ -559,7 +559,7 @@ button.wrap-link {
 }
 
 .street-table__th {
-  background-color: #0061aa;
+  background-color: var(--color-link);
   color: #fff;
   padding: 5px;
   border: 1px solid #eee;
@@ -592,7 +592,7 @@ button.wrap-link {
 }
 
 .disconnect__status {
-  color: #0061aa;
+  color: var(--color-link);
   font-size: 18px;
   font-weight: 600;
   padding: 20px 0;
@@ -600,7 +600,7 @@ button.wrap-link {
 }
 
 .disconnect__status--error {
-  color: #e37021;
+  color: var(--color-brand);
 }
 
 .planned-outages-calendar-cell {
@@ -614,12 +614,12 @@ button.wrap-link {
 }
 
 .planned-outages-calendar-cell--active {
-  color: #0061aa;
+  color: var(--color-link);
   font-weight: 700;
 }
 
 .planned-outages-calendar-cell--active::after {
-  background-color: #0061aa;
+  background-color: var(--color-link);
   border-radius: 50%;
   bottom: 1px;
   content: "";
@@ -646,7 +646,7 @@ button.wrap-link {
 }
 
 .open-map__button {
-  background-color: #0061aa;
+  background-color: var(--color-link);
   color: #fff;
   padding: 10px;
   cursor: pointer;
@@ -662,7 +662,7 @@ button.wrap-link {
 }
 
 .open-map__button:hover {
-  background-color: #e37021;
+  background-color: var(--color-brand);
 }
 
 .open-map__button:active {
@@ -676,15 +676,15 @@ button.wrap-link {
 
 @keyframes charging__button {
   0% {
-    background-color: rgba(227, 112, 33, 1);
+    background-color: rgba(var(--color-brand-rgb), 1);
   }
 
   50% {
-    background-color: #0061aa;
+    background-color: var(--color-link);
   }
 
   100% {
-    background-color: rgba(227, 112, 33, 1);
+    background-color: rgba(var(--color-brand-rgb), 1);
   }
 }
 
@@ -708,7 +708,7 @@ th {
 
 .creditRating-area {
   border-radius: 10px;
-  border: 2px solid #3a4558;
+  border: 2px solid var(--color-ink);
   margin-bottom: 25px;
   max-width: 800px;
 }
@@ -765,7 +765,7 @@ th {
 }
 
 .creditRating__link:hover {
-  /* color: #0061aa; */
+  /* color: var(--color-link); */
   color: #000;
 }
 
@@ -807,7 +807,7 @@ th {
   font-size: 1rem;
   text-indent: 20px;
   margin-bottom: 10px;
-  color: #0061aa;
+  color: var(--color-link);
 }
 
 .mob-contact {
@@ -848,7 +848,7 @@ th {
 }
 
 .page-header__tel_mob:hover {
-  color: #e37021;
+  color: var(--color-brand);
 }
 
 .qr-punkte-comp {
@@ -998,7 +998,7 @@ th {
 }
 
 .main-info__item {
-  /* background-color: #0061aa; */
+  /* background-color: var(--color-link); */
   padding: 10px;
   display: flex;
   align-items: center;
@@ -1006,7 +1006,7 @@ th {
 }
 
 .main-info__item * {
-  color: #0061aa;
+  color: var(--color-link);
 }
 
 .main-info__filialcount {
@@ -1041,11 +1041,11 @@ th {
 }
 
 .vacancies-main__title {
-  /* color: #0061aa; */
+  /* color: var(--color-link); */
 }
 
 .vacancies__tel {
-  color: #0061aa;
+  color: var(--color-link);
   font-weight: 600;
 }
 
@@ -1057,7 +1057,7 @@ th {
 .development__year-area {
   width: 70px;
   height: 70px;
-  background-color: #0061aa;
+  background-color: var(--color-link);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1207,7 +1207,7 @@ th {
 }
 
 .description_link-to-filial {
-  color: #0061aa;
+  color: var(--color-link);
   text-decoration-line: underline;
   text-decoration-color: #cdddfc;
 }
@@ -1257,8 +1257,8 @@ th {
 .planned-notification__link {
   background-color: #fff;
   font-weight: 500;
-  color: #0061aa;
-  border: 1px solid #0061aa;
+  color: var(--color-link);
+  border: 1px solid var(--color-link);
   padding: 10px 20px;
   border-radius: 10px;
   display: inline-block;
@@ -1266,7 +1266,7 @@ th {
 }
 
 .planned-notification__link:hover {
-  background-color: #0061aa;
+  background-color: var(--color-link);
   color: #fff;
 }
 
@@ -1430,7 +1430,7 @@ th {
   justify-content: center;
   gap: 14px;
   padding: 120px 20px 80px;
-  color: #697080;
+  color: var(--color-text-muted);
   font-size: 14px;
 }
 
@@ -1439,7 +1439,7 @@ th {
   height: 34px;
   border-radius: 50%;
   border: 3px solid #d8dade;
-  border-top-color: #e37021;
+  border-top-color: var(--color-brand);
   animation: route-fallback-spin 0.8s linear infinite;
 }
 
@@ -1460,7 +1460,7 @@ textarea:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible,
 [role="button"]:focus-visible {
-  outline: 3px solid #e37021;
+  outline: 3px solid var(--color-brand);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -1482,7 +1482,7 @@ summary:focus-visible,
   left: 16px;
   z-index: 10000;
   padding: 12px 20px;
-  background: #0061aa;
+  background: var(--color-link);
   color: #ffffff;
   font-weight: 600;
   text-decoration: none;
@@ -1505,7 +1505,7 @@ main:focus {
 /* Так выглядели страницы, где TopImage вызывали без image: синяя полоса
    без заголовка (класс .dummy). Теперь внутри полосы стоит штатный h1. */
 .first-screen-inner--plain {
-  background-color: #0061aa;
+  background-color: var(--color-link);
 }
 
 .first-screen-inner--plain .first-screen-inner__container {
