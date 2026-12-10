@@ -109,8 +109,6 @@ const AdditionalServices = () => {
 
     // Формируем dataSource
     const dataSource = filteredData.map((item, index) => {
-      const { attributes } = item;
-
       if (item.isSubSection) {
         return {
           key: `subsection-${index}`,

@@ -72,7 +72,7 @@ export default function InformationDisclosuresItem() {
     }
   };
 
-  const handlerClear = (event) => {
+  const handlerClear = () => {
     document.querySelector(".informationDisclosures_search").value = "";
     document.querySelector(".informationDisclosures_search").click();
   };

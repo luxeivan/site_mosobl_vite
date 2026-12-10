@@ -11,13 +11,10 @@ const type = {
 
 export default function TCRates() {
   const [documents, setDocuments] = useState([]);
-  const [isLoading,setIsLoading] = useState(false);
 
   useEffect(() => {
-    setIsLoading(true);
     strapiGet(`/api/tp-tarify-na-tp?populate=*`)
       .then((data) => {
-        setIsLoading(false);
         setDocuments(data.data);
       })
       .catch((err) => {

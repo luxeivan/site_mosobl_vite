@@ -18,13 +18,10 @@ const type = {
 
 export default function TCStandartForms() {
   const [forms, setForms] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    setIsLoading(true);
     strapiGet(`/api/tipovye-formy-dokumentovs?populate=*`)
       .then((data) => {
-        setIsLoading(false);
         setForms(data.data);
       })
       .catch((err) => {

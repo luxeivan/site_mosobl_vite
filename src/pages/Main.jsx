@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from "react";
 import sun from "../img/sun.svg";
-import pobeda from "../img/Pobeda80_logo_main.png";
 import { addressServer } from "../config";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Flex, Image, Typography } from "antd";
-import upTarif from '../img/main/upTarif.png'
 import styles from './main.module.css'
 import { strapiGet } from "../api/client";
 

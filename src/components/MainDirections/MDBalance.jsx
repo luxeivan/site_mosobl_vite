@@ -20,13 +20,10 @@ const type = {
 
 export default function MDBalance() {
   const [files, setFiles] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    setIsLoading(true);
     strapiGet(`/api/balans-elektricheskoj-energiis?populate=*`)
       .then((data) => {
-        setIsLoading(false);
         setFiles(data.data);
         console.log(data.data);
       })

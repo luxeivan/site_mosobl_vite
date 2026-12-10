@@ -21,13 +21,10 @@ const type = {
 
 export default function RegulatoryLegalActs() {
   const [acts, setActs] = useState([]);
-  const [isLoading,setIsLoading] = useState(false);
 
   useEffect(() => {
-    setIsLoading(true);
     strapiGet(`/api/normativnye-pravovye-akty?populate=*`)
       .then((data) => {
-        setIsLoading(false);
         setActs(data.data);
       })
       .catch((err) => {

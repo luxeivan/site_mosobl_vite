@@ -29,11 +29,6 @@ export default function EventDetails() {
   const [loading, setLoading] = useState(true);
   const [index, setIndex] = useState(-1);
 
-  const layout = "columns";
-  const spacing = 20;
-  const padding = 10;
-  const width = 100;
-
   useEffect(() => {
     const fetchEvent = async () => {
       try {

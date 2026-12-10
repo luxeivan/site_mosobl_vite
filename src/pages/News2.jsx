@@ -143,7 +143,7 @@ async function fetchRutubeMeta(videoId) {
       title: data?.title || "",
       image: data?.thumbnail_url || fallback.image,
     };
-  } catch (error) {
+  } catch {
     // Rutube API не отдаёт CORS-заголовки — используем превью по id видео
     return fallback;
   }

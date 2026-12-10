@@ -35,6 +35,7 @@ async function fetchNewsItem(id) {
       const response = await api.get(endpoint);
       if (response.data?.data) return normalizeNewsItem(response.data.data);
     } catch {
+      // пробуем следующий эндпоинт
     }
   }
 

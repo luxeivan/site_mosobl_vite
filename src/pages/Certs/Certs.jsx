@@ -5,7 +5,6 @@ import { addressServer } from "../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import img4c2c362e8d8fa557788c556795d32fae from "../../img/4c2c362e8d8fa557788c556795d32fae.jpg";
-import gostPdf from "./sert.pdf"; 
 
 export default function Certs() {
   return (

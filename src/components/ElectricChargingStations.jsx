@@ -214,10 +214,8 @@ export default React.memo(function ElectricChargingStations() {
       return acc;
     }, {});
     const newarr = [];
-    for (const key in temp) {
-      if (temp.hasOwnProperty(key)) {
-        newarr.push({ city: key, ezs: temp[key] });
-      }
+    for (const key of Object.keys(temp)) {
+      newarr.push({ city: key, ezs: temp[key] });
     }
     setAllStationForListCity(newarr);
     setCopy(newarr);
@@ -227,7 +225,7 @@ export default React.memo(function ElectricChargingStations() {
     (event) => {
       let copyObj = JSON.parse(JSON.stringify(copy));
       if (copyObj) {
-        copyObj = copyObj.filter((element, index) =>
+        copyObj = copyObj.filter((element) =>
           element.city.toLowerCase().includes(event.target.value.toLowerCase())
         );
         setAllStationForListCity(copyObj);
@@ -236,7 +234,7 @@ export default React.memo(function ElectricChargingStations() {
     [copy]
   );
 
-  const handlerClear = useCallback((event) => {
+  const handlerClear = useCallback(() => {
     const searchInput = document.querySelector(
       ".informationDisclosures_search"
     );
@@ -507,7 +505,7 @@ export default React.memo(function ElectricChargingStations() {
                   <button
                     type="button"
                     className="open-map__button charging-open-map__button"
-                    onClick={(event) => {
+                    onClick={() => {
                       if (currentOpenRow === index) {
                         setCurrentOpenRow();
                       } else {

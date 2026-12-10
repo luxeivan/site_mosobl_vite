@@ -26,7 +26,7 @@ const EXPERT_GROUP_MARKER = "Эксперт РА";
 const SECTION_YEARS = [2026, 2025];
 
 function addressServerAdd(text) {
-  return text.replaceAll(/\]\([a-zA-Z0-9_\/\)\.]{2,}\)/gm, (result) => {
+  return text.replaceAll(/\]\([a-zA-Z0-9_/).]{2,}\)/gm, (result) => {
     return result.slice(0, 2) + addressServer + result.slice(2);
   });
 }

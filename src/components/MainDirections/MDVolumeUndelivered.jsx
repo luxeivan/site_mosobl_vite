@@ -20,13 +20,10 @@ const type = {
 
 export default function MDVolumeUndelivered() {
   const [files, setFiles] = useState([]);
-  const [isLoading,setIsLoading] = useState(false);
 
   useEffect(() => {
-    setIsLoading(true);
     strapiGet(`/api/obem-nedopostavlennoj-v-rezultate-avarijnyh-otklyuchenijs?populate=*`)
       .then((data) => {
-        setIsLoading(false);
         setFiles(data.data);
       })
       .catch((err) => {

@@ -20,13 +20,10 @@ const type = {
 
 export default function MDStandartLosses() {
   const [files, setFiles] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    setIsLoading(true);
     strapiGet(`/api/normativ-tehnologicheskih-poter-elektricheskoj-energiis?populate=*`)
       .then((data) => {
-        setIsLoading(false);
         setFiles(data.data);
       })
       .catch((err) => {

@@ -20,13 +20,10 @@ const type = {
 
 export default function MDNetworkLosses() {
   const [files, setFiles] = useState([]);
-  const [isLoading,setIsLoading] = useState(false);
 
   useEffect(() => {
-    setIsLoading(true);
     strapiGet(`/api/meropriyatiya-po-snizheniyu-poter-v-setyahs?populate=*`)
       .then((data) => {
-        setIsLoading(false);
         setFiles(data.data);
       })
       .catch((err) => {

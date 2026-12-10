@@ -4,11 +4,6 @@ import React, { useState } from "react";
 import TopImage from "../../components/TopImage";
 import imge5f6eb838fb5010a51a4e76952abf3f5 from "../../img/e5f6eb838fb5010a51a4e76952abf3f5.jpg";
 
-import pdf from "../../img/pdf.svg";
-import doc from "../../img/doc.svg";
-import docx from "../../img/docx.svg";
-import rar from "../../img/rar.svg";
-import xls from "../../img/xls.svg";
 import TCMain from "../../components/TechnologicalConnection/TCMain";
 import TCMainInformation from "../../components/TechnologicalConnection/TCMainInformation";
 import TCNormativeDocuments from "../../components/TechnologicalConnection/TCNormativeDocuments";
@@ -19,14 +14,7 @@ import TCAboutApplications from "../../components/TechnologicalConnection/TCAbou
 import TCInformationAboutPersons from "../../components/TechnologicalConnection/TCInformationAboutPersons";
 import TCRates from "../../components/TechnologicalConnection/TCRates";
 import TCProcedureCarrying from "../../components/TechnologicalConnection/TCProcedureCarrying";
-// eslint-disable-next-line unused-imports/no-unused-vars
-const type = {
-  pdf,
-  doc,
-  docx,
-  rar,
-  xls,
-};
+
 const submenu = [
   { id: 0, title: "Технологическое присоединение" },
   { id: 1, title: "Общая информация о технологическом присоединении" },

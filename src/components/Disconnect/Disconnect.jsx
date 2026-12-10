@@ -127,11 +127,6 @@ export default function Disconnect() {
 
   const getCityName = (item) => getCityAttributes(item)?.name || "";
 
-  const getCityCoordinates = (item) => {
-    const fias = getCityAttributes(item)?.fias?.data || {};
-    return [Number(fias.geo_lat) || 55.754475, Number(fias.geo_lon) || 37.621869];
-  };
-
   const formatLocalDateTime = (value) => {
     const date = dayjs(value || "");
     if (!date.isValid()) return "";

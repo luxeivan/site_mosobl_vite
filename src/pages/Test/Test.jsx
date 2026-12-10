@@ -175,17 +175,6 @@ export default function InformationDisclosureTest() {
     return res;
   }, [globalQuery, categories]);
 
-  const btnActive = {
-    background: highlightColor,
-    borderColor: highlightColor,
-    color: "#fff",
-  };
-  const btnInactive = {
-    background: "transparent",
-    borderColor: highlightColor,
-    color: highlightColor,
-  };
-
   const CategoryList = (
     <List
       size="small"

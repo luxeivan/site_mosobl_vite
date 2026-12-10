@@ -194,7 +194,7 @@ export default function TwentyYears() {
           <section key={filial.id} className={styles.branchSection}>
             <Title level={3}>{filial.nameFilial}</Title>
             <div className={styles.gallery}>
-              {filial.photos.map(({ url, name, formats }, idx) => (
+              {filial.photos.map(({ name, formats }, idx) => (
                 <figure key={idx} className={styles.galleryItem}>
                   <img
                     src={`${addressServer}${formats.thumbnail.url}`}

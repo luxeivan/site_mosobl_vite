@@ -18,13 +18,10 @@ const type = {
 
 export default function SPMain() {
   const [pasports, setPasports] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    setIsLoading(true);
     strapiGet(`/api/pasporta-uslug?populate=*`)
       .then((data) => {
-        setIsLoading(false);
         setPasports(data.data);
       })
       .catch((err) => {

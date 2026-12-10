@@ -43,7 +43,6 @@ export default function TerritoryOfService() {
     const [loading, setLoading] = useState(false)
     const [openModal, setOpenModal] = useState(false)
 
-    const [loadingCurrent, setLoadingCurrent] = useState(false)
     const [currentTerritory, setCurrentTerritory] = useState(null)
     const [currentFilial, setCurrentFilial] = useState(null)
 
@@ -60,7 +59,6 @@ export default function TerritoryOfService() {
     const fetchTerritory = async (id) => {
         try {
             setCurrentTerritory(null)
-            setLoadingCurrent(true)
             const getTerritories = client.collection('territories')
             const currTerritory = await getTerritories.findOne(id, {
                 populate: "filial"
@@ -80,7 +78,6 @@ export default function TerritoryOfService() {
             setCurrentTerritory({ ...currTerritory.data.attributes, key: currTerritory.data.id })
         } catch (error) {
             console.log("error", error)
-            setLoadingCurrent(false)
         }
     }
     const fetchTerritories = async (cityDistrict = false, locality = false, street = false, pagination) => {
@@ -101,7 +98,7 @@ export default function TerritoryOfService() {
                 }
             })
             setTotal(arrTerritories.meta.pagination.total)
-            setTerritories(arrTerritories.data?.map((item, index) => {
+            setTerritories(arrTerritories.data?.map((item) => {
                 // console.log(item);
 
                 item.key = item.id
@@ -218,12 +215,9 @@ export default function TerritoryOfService() {
                             align: "center",
                         }}
                         onChange={handlerChange}
-                        onRow={(record, rowIndex) => {
-                            // console.log(record);
-
+                        onRow={(record) => {
                             return {
-                                onClick: (event) => {
-                                    // console.log("onClick", event);
+                                onClick: () => {
                                     handlerOpenModal(record.key)
                                 }, // click row
                             };
