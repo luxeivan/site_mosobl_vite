@@ -15,7 +15,7 @@ export default function Main() {
     strapiGet(`/api/main-page-menus?populate=*`)
       .then((data) => setPublication(data.data))
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setPublication([]);
       });
   }, []);

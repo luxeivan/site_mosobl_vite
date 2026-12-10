@@ -29,7 +29,6 @@ export default function Header() {
   const navigate = useNavigate();
   useEffect(() => {
     const handleScroll = () => {
-      //console.log("window.scrollY", window.scrollY);
       if (window.scrollY > 0 && scroll !== "sticky") {
         setScroll("sticky");
       } else {

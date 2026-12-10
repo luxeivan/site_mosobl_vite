@@ -25,7 +25,7 @@ export default function SPMain() {
         setPasports(data.data);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setPasports([]);
       });
   }, []);

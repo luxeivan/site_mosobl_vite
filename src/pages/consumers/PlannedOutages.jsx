@@ -22,13 +22,12 @@ export default function PlannedOutages() {
   useEffect(() => {
     externalApi.get(emergencyOutagesUrl)
       .then(res => setDisconnects(res.data.data))
-      .catch(err => console.log(err));
+      .catch(err => console.error(err));
 
     externalApi.get(endpoints.subscribersCount)
       .then(res => setCountSubscriber(res.data.count))
-      .catch(err => console.log(err));
+      .catch(err => console.error(err));
   }, []);
-console.log(disconnects);
 
   const toggleAddress = (key) => {
     setExpandedAddresses((prev) => ({

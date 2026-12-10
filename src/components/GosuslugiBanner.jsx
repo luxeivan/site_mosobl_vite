@@ -3,7 +3,6 @@ import { useLocation } from "react-router";
 
 export default function GosuslugiBanner() {
   const location = useLocation()
-  // console.log(location)
   // if(location.pathname === '/secret')
   //   return false
   return (

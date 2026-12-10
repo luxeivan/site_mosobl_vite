@@ -6,7 +6,6 @@ import {motion} from 'framer-motion'
 import img78f4762845b4378f1947a2fa7912e72d from "../img/78f4762845b4378f1947a2fa7912e72d.jpg";
 import TopImage from "../components/TopImage";
 
-
 export default function ContactForMedia() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>

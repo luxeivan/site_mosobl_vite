@@ -10,7 +10,6 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   const handlerOpenAccordion = (event) => {
-    //console.log(event.currentTarget)
     document.querySelectorAll(".page-footer__block").forEach((item) => {
       if (event.currentTarget == item) {
         return;

@@ -33,7 +33,6 @@ export default function TCInformationAboutConnection() {
   );
 }
 
-
 // import React from "react";
 // import pdf from "../../img/pdf.svg";
 // import { addressServer } from "../../config";

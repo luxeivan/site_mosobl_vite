@@ -32,7 +32,6 @@ export default function GrowthChart() {
     },
   ];
 
-
   const employmentList = [
     "Работа рядом с домом;",
     "Гарантии и компенсации",

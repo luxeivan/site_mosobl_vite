@@ -28,7 +28,7 @@ export default function RegulatoryLegalActs() {
         setActs(data.data);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setActs([]);
       });
   }, []);

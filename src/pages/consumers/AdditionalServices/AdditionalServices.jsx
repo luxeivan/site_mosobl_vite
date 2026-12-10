@@ -60,7 +60,6 @@ const AdditionalServices = () => {
       throw error;
     }
   };
-  // console.log(services)
   // Получение всех данных услуг
   useEffect(() => {
     const fetchData = async () => {
@@ -139,7 +138,6 @@ const AdditionalServices = () => {
         dataIndex: "code",
         key: "code",
         render: (text, record) => {
-          // console.log(record)
           if (record.isSubSectionHeader) {
             return {
               children: (

@@ -27,11 +27,10 @@ export default function PassportsCommercialServices() {
             .then(res => {
 
                 if (res.data.data) {
-                    console.log(res.data.data);
                     setPassports(res.data.data)
                 }
             })
-            .catch(err => { console.log(err) })
+            .catch(err => { console.error(err) })
     }, [])
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>

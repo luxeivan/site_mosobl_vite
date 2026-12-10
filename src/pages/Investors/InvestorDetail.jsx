@@ -187,7 +187,7 @@ export default function InvestorDetail() {
         setSection(data.data);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
       });
   }, [params.id]);
 
@@ -273,11 +273,10 @@ export default function InvestorDetail() {
 //     )
 //
 //       .then((data) => {
-//         console.log("Полученные данные:", data);
 //         setSection(data.data);
 //       })
 //       .catch((err) => {
-//         console.log(err);
+//         console.error(err);
 //       });
 //   }, [params.id]);
 
@@ -393,11 +392,10 @@ export default function InvestorDetail() {
 //     )
 //
 //       .then((data) => {
-//         console.log("Полученные данные:", data);
 //         setSection(data.data);
 //       })
 //       .catch((err) => {
-//         console.log(err);
+//         console.error(err);
 //       });
 //   }, [params.id]);
 

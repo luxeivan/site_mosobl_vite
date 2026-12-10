@@ -1,18 +1,14 @@
-import React, { useState } from "react";
+import React from "react";
 import { Modal, Form, Input, Button, message, Checkbox, Select } from "antd";
 
 const { Option } = Select;
 
 export default function ModalStudy({ visible, onCancel }) {
   const [form] = Form.useForm();
-  const [fileList, setFileList] = useState([]);
 
-  const handleFinish = (values) => {
-    console.log("Полученные данные с формы:", values);
-    console.log("Файл(ы) резюме:", fileList);
+  const handleFinish = () => {
     message.success("Данные успешно отправлены!");
     form.resetFields();
-    setFileList([]);
     onCancel();
   };
 

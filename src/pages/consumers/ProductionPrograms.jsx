@@ -13,7 +13,6 @@ export default function ProductionPrograms() {
   useEffect(() => {
     strapiGet(`/api/programma-povysheniya-nadyozhnosti-elektrosnabzheniyas?populate=*&pagination[pageSize]=100`)
       .then((data) => {
-        console.log(data);
         setProductionPrograms(
           data.data.sort((a, b) => {
             if (a.name < b.name) {
@@ -27,7 +26,7 @@ export default function ProductionPrograms() {
         );
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setProductionPrograms([]);
       });
   }, []);

@@ -150,7 +150,6 @@ export default React.memo(function ElectricChargingStations() {
   //     .then((res) => {
   //       setListStation((prev) => prev.concat(res.data.data));
   //       setCopy((prev) => prev.concat(res.data.data));
-  //       //console.log(res.data)
   //       if (
   //         res.data.meta.pagination.pageCount !== res.data.meta.pagination.page
   //       ) {
@@ -158,7 +157,7 @@ export default React.memo(function ElectricChargingStations() {
   //       }
   //     })
   //     .catch((err) => {
-  //       console.log(err);
+  //       console.error(err);
   //     });
   // }
   // Забираем все страницы ЭЗС. Аккумулятор передаём параметром, а не держим
@@ -171,7 +170,7 @@ export default React.memo(function ElectricChargingStations() {
         `${chargingAddressServer}/api/ezses?populate=*&pagination[page]=${page}&pagination[pageSize]=100`
       );
     } catch (err) {
-      console.log(err);
+      console.error(err);
       return;
     }
 

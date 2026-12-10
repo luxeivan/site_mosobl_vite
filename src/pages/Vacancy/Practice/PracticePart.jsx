@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 import { addressServer } from "../../../config";
 import { api } from "../../../api/client";
 
-
 const { Title } = Typography;
 
 export default function PracticePart() {
@@ -55,7 +54,6 @@ export default function PracticePart() {
   //       setPracticeText(fetchedText);
   //     } catch (error) {
   //       console.error("Ошибка при загрузке текста:", error);
-  //       console.log("error.response", error.response);
   //       setPracticeText("Ошибка загрузки данных");
   //     }
   //   };

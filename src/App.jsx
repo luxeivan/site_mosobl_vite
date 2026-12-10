@@ -81,7 +81,6 @@ function App() {
     <div className="App">
       <CookiesProvider>
 
-
         <Cookie />
         <BrowserRouter>
           <RouteMeta />

@@ -17,9 +17,7 @@ export default function ModalJob({ visible, onCancel }) {
   const [form] = Form.useForm();
   const [fileList, setFileList] = useState([]);
 
-  const handleFinish = (values) => {
-    console.log("Полученные данные с формы:", values);
-    console.log("Файл(ы) резюме:", fileList);
+  const handleFinish = () => {
     message.success("Данные успешно отправлены!");
     form.resetFields();
     setFileList([]);

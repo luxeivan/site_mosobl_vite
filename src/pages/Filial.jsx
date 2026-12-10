@@ -11,16 +11,14 @@ const FILIAL_POINT_ICON = `${addressServer}/uploads/Point1_0971a3cd12.svg?update
 export default function Filial() {
   const [filial, setFilial] = useState({});
   const params = useParams();
-  // console.log(params);
 
   useEffect(() => {
     strapiGet(`/api/filialies/${params.id}?populate[0]=proizvodstvennye_otdeleniyas&populate[1]=kontakties&populate[2]=proizvodstvennye_otdeleniyas.kontakties&populate[3]=work_schedule&populate[4]=proizvodstvennye_otdeleniyas.work_schedule`)
       .then((data) => {
-        // console.log("data",data)
         setFilial(data.data)
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setFilial({});
       });
   }, [params.id]);
@@ -44,7 +42,6 @@ export default function Filial() {
       drop.style.maxHeight = "";
     }
   };
-  // console.log(filial)
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <TopImage title={"Информация о компании"} />

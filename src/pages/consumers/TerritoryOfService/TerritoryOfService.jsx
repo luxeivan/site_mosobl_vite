@@ -46,7 +46,6 @@ export default function TerritoryOfService() {
     const [currentTerritory, setCurrentTerritory] = useState(null)
     const [currentFilial, setCurrentFilial] = useState(null)
 
-
     const [cityDistrict, setCityDistrict] = useState(false)
     const [locality, setLocality] = useState(false)
     const [street, setStreet] = useState(false)
@@ -65,8 +64,6 @@ export default function TerritoryOfService() {
             })
             const filials = await api.get("/api/filialies")
             // currTerritory.filial.data.attributes.name
-            // console.log("filials", filials.data.data);
-            // console.log("currTerritory", currTerritory.data.attributes.filial.data.attributes.name);
             let curFil = null
             if (filials.data.data && currTerritory.data?.attributes?.filial?.data?.attributes?.name) {
                 curFil = filials.data.data.find(item => item.name.includes(currTerritory.data.attributes.filial.data.attributes.name))
@@ -74,10 +71,9 @@ export default function TerritoryOfService() {
             } else {
                 setCurrentFilial(null)
             }
-            console.log("curFil", curFil);
             setCurrentTerritory({ ...currTerritory.data.attributes, key: currTerritory.data.id })
         } catch (error) {
-            console.log("error", error)
+            console.error("error", error);
         }
     }
     const fetchTerritories = async (cityDistrict = false, locality = false, street = false, pagination) => {
@@ -99,25 +95,21 @@ export default function TerritoryOfService() {
             })
             setTotal(arrTerritories.meta.pagination.total)
             setTerritories(arrTerritories.data?.map((item) => {
-                // console.log(item);
 
                 item.key = item.id
                 return { ...item.attributes, key: item.key }
             }))
             setLoading(false)
         } catch (error) {
-            console.log("error", error)
+            console.error("error", error);
             setLoading(false)
         }
     }
 
-
     useEffect(() => {
-        // console.log(territories);
         fetchTerritories(cityDistrict, locality, street, pagination)
     }, [total, pagination, cityDistrict, locality, street])
     // useEffect(() => {
-    //     console.log(openModal);
     // }, [openModal])
 
     const handlerChange = (pagination) => {

@@ -12,7 +12,6 @@ export default function ProductionPrograms2024() {
   useEffect(() => {
     strapiGet(`/api/proizvodstvennye-programmies?populate=*&pagination[pageSize]=100`)
       .then((data) => {
-        console.log(data);
         setProductionPrograms(
           data.data.sort((a, b) => {
             if (a.name < b.name) {
@@ -26,7 +25,7 @@ export default function ProductionPrograms2024() {
         );
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setProductionPrograms([]);
       });
   }, []);

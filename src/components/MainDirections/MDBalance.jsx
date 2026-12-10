@@ -25,10 +25,9 @@ export default function MDBalance() {
     strapiGet(`/api/balans-elektricheskoj-energiis?populate=*`)
       .then((data) => {
         setFiles(data.data);
-        console.log(data.data);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setFiles([]);
       });
   }, []);

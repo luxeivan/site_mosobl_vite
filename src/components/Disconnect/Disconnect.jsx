@@ -20,7 +20,6 @@ export default function Disconnect() {
   const outagesCacheRef = useRef(new globalThis.Map());
   const plannedDaysCacheRef = useRef(new globalThis.Map());
 
-
   const plannedOutagesUrl = endpoints.jtnPlannedOutages;
 
   useEffect(() => {
@@ -66,7 +65,7 @@ export default function Disconnect() {
         setListDisconnect(newarray);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         if (isCancelled) return;
         setLoadError("Не удалось загрузить плановые отключения");
         setListDisconnect({});
@@ -109,7 +108,7 @@ export default function Disconnect() {
         setPlannedDays(days);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         if (!isCancelled) setPlannedDays([]);
       });
 
@@ -166,14 +165,12 @@ export default function Disconnect() {
       return name;
     }
   };
-  // console.log(DateTime.now())
   return (
     <div className="disconnect">
       <span style={{ fontWeight: 700 }}>Дата отключений: </span>
       <ConfigProvider locale={locale}>
         <DatePicker
-          onChange={(value, mode) => {
-            console.log(value, mode);
+          onChange={(value) => {
             const nextDate = value || dayjs();
             setCurrentDate(nextDate);
             setCalendarMonth(nextDate);

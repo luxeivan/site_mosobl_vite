@@ -12,7 +12,6 @@ export default function ProductionPrograms2025() {
   useEffect(() => {
     strapiGet(`/api/proizvodstvennye-programmy-2025s?populate=*&pagination[pageSize]=100`)
       .then((data) => {
-        console.log(data);
         setProductionPrograms(
           data.data.sort((a, b) => {
             if (a.name < b.name) {
@@ -26,7 +25,7 @@ export default function ProductionPrograms2025() {
         );
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setProductionPrograms([]);
       });
   }, []);
@@ -82,7 +81,6 @@ export default function ProductionPrograms2025() {
     </motion.div>
   );
 }
-
 
 // import React, { useEffect, useState } from "react";
 // import { YMaps, Map, Placemark, ZoomControl } from "@pbe/react-yandex-maps";

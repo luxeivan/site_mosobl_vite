@@ -29,7 +29,6 @@ export default function SecretDisconnect() {
         },
       })
       .then((response) => {
-        console.log("response",response.data);
         
         const rows = Array.isArray(response?.data?.data)
           ? response.data.data
@@ -93,7 +92,7 @@ export default function SecretDisconnect() {
         setDisconnects(groupedData);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
       });
   }, [selectedDate, plannedOutagesUrl]);
 
@@ -333,7 +332,7 @@ export default function SecretDisconnect() {
 //         setDisconnects(groupedData);
 //       })
 //       .catch((err) => {
-//         console.log(err);
+//         console.error(err);
 //       });
 //   }, [selectedDate]);
 

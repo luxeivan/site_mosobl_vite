@@ -27,7 +27,7 @@ export default function MDReservedPower() {
         setFiles(data.data);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setFiles([]);
       });
   }, []);

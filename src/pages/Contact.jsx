@@ -19,7 +19,7 @@ export default function Contact() {
   //     })
   //     .then((data) => setContact(data.data))
   //     .catch((err) => {
-  //       console.log(err);
+  //       console.error(err);
   //       setContact({});
   //     });
   // }, []);
@@ -27,7 +27,6 @@ export default function Contact() {
   useEffect(() => {
     strapiGet(`/api/filialies/?fields[0]=name&fields[1]=email`)
       .then((data) => {
-        console.log("data", data.data)
         setFilials(data.data.map(item => ({
           key: item.id,
           label: item.name,
@@ -35,7 +34,7 @@ export default function Contact() {
         })))
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setFilials([]);
       });
   }, []);

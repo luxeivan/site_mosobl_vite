@@ -22,7 +22,6 @@ import { api } from "../../api/client";
 import { setPageTitle } from "../../seo/meta";
 const { Paragraph } = Typography;
 
-
 export default function EventDetails() {
   const { id } = useParams();
   const [event, setEvent] = useState(null);
@@ -51,7 +50,6 @@ export default function EventDetails() {
             height: photo.height,
           })),
         };
-
 
         setEvent(eventData);
         setPageTitle(eventData.title);

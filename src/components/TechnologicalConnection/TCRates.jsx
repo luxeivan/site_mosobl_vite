@@ -18,7 +18,7 @@ export default function TCRates() {
         setDocuments(data.data);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setDocuments([]);
       });
   }, []);

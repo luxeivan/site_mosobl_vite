@@ -39,7 +39,6 @@ const compareByNumber = (a, b) => {
 
 export default function InformationDisclosuresItem() {
   const params = useParams();
-  // console.log("Ну давай уже проверим params", params);
 
   const [informationDisclosureItem, setinformationDisclosureItem] = useState(
     {}
@@ -50,12 +49,11 @@ export default function InformationDisclosuresItem() {
   useEffect(() => {
     strapiGet(`/api/information-disclosures/${params.id}?populate[0]=groupInfo&populate[1]=groupInfo.list_files&populate[2]=groupInfo.list_files.file`)
       .then((data) => {
-        // console.log("ПРОВЕРКА КАКИЕ ДАННЫЕ ПРИХОДЯТ", data.data);
         setinformationDisclosureItem(data.data);
         setCopy(data.data);
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setinformationDisclosureItem({});
       });
   }, []);
@@ -109,14 +107,8 @@ export default function InformationDisclosuresItem() {
             informationDisclosureItem &&
             informationDisclosureItem.groupInfo &&
             informationDisclosureItem.groupInfo?.map((item, index) => {
-              console.log(
-                "informationDisclosureItem.groupInfo",
-                informationDisclosureItem.groupInfo
-
-              );
 
               if (item.list_files?.length < 1) {
-                console.log("item.list_files", item.list_files);
                 return false;
               } else {
                 return (

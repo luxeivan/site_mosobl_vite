@@ -226,7 +226,6 @@ export const RobotChatModal = ({ isOpen, onClose }) => {
       centered
     >
 
-
       <div className={styles.chatContainer}>
         <div className={styles.messagesWrapper}>
           {messages.map((message) => (

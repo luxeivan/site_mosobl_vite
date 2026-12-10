@@ -18,7 +18,7 @@ export default function Investors() {
         );
       })
       .catch((err) => {
-        console.log(err);
+        console.error(err);
         setInvestorSections([]);
       });
   }, []);
@@ -119,13 +119,12 @@ export default function Investors() {
 //     strapiGet(`/api/investorams?populate=*`)
 //
 //       .then((data) => {
-//         console.log("Проверка связи", data);
 //         setInvestorSections(
 //           data.data.sort((a, b) => a.sort - b.sort)
 //         );
 //       })
 //       .catch((err) => {
-//         console.log(err);
+//         console.error(err);
 //         setInvestorSections([]);
 //       });
 //   }, []);
