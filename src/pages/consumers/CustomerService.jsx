@@ -106,7 +106,7 @@ export default function CustomerService() {
           }}
         >
           <div className="accordion-row__up">
-            <span className="accordion-row__text">Где взять форму заявки на ТП?</span>
+            <span className="accordion-row__text">Как подать заявку на ТП?</span>
             <div className="accordion-row__wrap-arrow">
               <svg className="accordion-row__arrow">
                 <use href="img/arrow-nav.svg#arrow-nav"></use>
@@ -117,9 +117,18 @@ export default function CustomerService() {
             <div className="accordion-row__wrapper">
               <div className="text-area">
                 <p>
-                  АО «Мособлэнерго» рекомендует воспользоваться разработанными&nbsp;<a href="http://utp.moesk.ru/docs/format-requests-contracts-samples-filling">типовыми формами заявок</a>, размещенными в разделе «Типовые формы».&nbsp;
+                  Подать заявку на технологическое присоединение можно на
+                  Портале потребителя АО «Мособлэнерго»{" "}
+                  <a
+                    href="https://portal.mosoblenergo.ru/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    portal.mosoblenergo.ru
+                  </a>
+                  .
                 </p>
-                <p>Вместе с тем, за заявителем остается право подачи заявки в свободной форме при условии указания в тексте обязательных в соответствии с законодательством Российской Федерации сведений.</p>{" "}
+                <p>Формы заявок и договоров доступны там же, на портале. Вместе с тем, за заявителем остается право подачи заявки в свободной форме при условии указания в тексте обязательных в соответствии с законодательством Российской Федерации сведений.</p>{" "}
               </div>
             </div>
           </div>

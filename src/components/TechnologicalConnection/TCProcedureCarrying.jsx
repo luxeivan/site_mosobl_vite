@@ -352,26 +352,12 @@ export default function TCProcedureCarrying() {
                 target="_blank"
                 href="https://portal.mosoblenergo.ru/contacts"
               >
-                В центрах обслуживания клиентов&nbsp;
+                В центрах обслуживания клиентов
               </a>
             </p>
-            <a
-              rel="noopener noreferrer"
-              target="_blank"
-              href="https://portal.mosoblenergo.ru/contacts"
-            >
-              {" "}
-            </a>
           </li>
           <li>
-            <a
-              rel="noopener noreferrer"
-              target="_blank"
-              href="https://portal.mosoblenergo.ru/contacts"
-            >
-              {" "}
-            </a>
-            направить Почтой России.
+            <p>направить Почтой России.</p>
           </li>
         </ul>
         <p>
@@ -549,13 +535,13 @@ export default function TCProcedureCarrying() {
           </li>
           <li>
             <p>
-              в остальных случаях, Заявитель сможет забрать готовые
-              документы&nbsp;<a href="https://portal.mosoblenergo.ru/contacts">в&nbsp;</a>
-              <a href="https://mrsk-cp.ru/for_consumers/consumer_service/consumer_service_office/">
-                Центрах
-              </a>
-              <a href="https://portal.mosoblenergo.ru/contacts">
-                &nbsp;обслуживания клиентов
+              в остальных случаях, Заявитель сможет забрать готовые документы{" "}
+              <a
+                href="https://portal.mosoblenergo.ru/contacts"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                в&nbsp;Центрах обслуживания клиентов
               </a>
               .
             </p>
@@ -887,14 +873,7 @@ export default function TCProcedureCarrying() {
             target="_blank"
             href="https://portal.mosoblenergo.ru/contacts"
           >
-            в&nbsp;
-          </a>
-          <a
-            rel="noopener noreferrer"
-            target="_blank"
-            href="https://portal.mosoblenergo.ru/contacts"
-          >
-            центрах обслуживания клиентов
+            в&nbsp;центрах обслуживания клиентов
           </a>
           :
         </p>
