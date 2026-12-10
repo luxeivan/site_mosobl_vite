@@ -46,19 +46,53 @@ const POWER_DOTS = {
   off: "#888888",
 };
 
-const PowerLabel = ({ power, children }) => (
-  <span className={mapStyles.option}>
-    <span className={mapStyles.dot} style={{ background: POWER_DOTS[power] }} />
-    {children}
-  </span>
+/** Точка мощности — обычный inline-элемент, чтобы стояла в строке с подписью. */
+const PowerDot = ({ power }) => (
+  <span
+    className={mapStyles.dot}
+    style={{ background: POWER_DOTS[power] }}
+    aria-hidden="true"
+  />
 );
 
 const POWER_OPTIONS = [
   { label: "Все", value: "all" },
-  { label: <PowerLabel power="3.5">3,5 кВт</PowerLabel>, value: "3.5" },
-  { label: <PowerLabel power="22">22 кВт</PowerLabel>, value: "22" },
-  { label: <PowerLabel power="150">150 кВт</PowerLabel>, value: "150" },
-  { label: <PowerLabel power="200">200 кВт</PowerLabel>, value: "200" },
+  {
+    label: (
+      <>
+        <PowerDot power="3.5" />3,5
+        <span className={mapStyles.unit}> кВт</span>
+      </>
+    ),
+    value: "3.5",
+  },
+  {
+    label: (
+      <>
+        <PowerDot power="22" />22
+        <span className={mapStyles.unit}> кВт</span>
+      </>
+    ),
+    value: "22",
+  },
+  {
+    label: (
+      <>
+        <PowerDot power="150" />150
+        <span className={mapStyles.unit}> кВт</span>
+      </>
+    ),
+    value: "150",
+  },
+  {
+    label: (
+      <>
+        <PowerDot power="200" />200
+        <span className={mapStyles.unit}> кВт</span>
+      </>
+    ),
+    value: "200",
+  },
 ];
 
 /** Подходит ли станция под выбранную мощность и доступность. */
@@ -300,13 +334,8 @@ export default React.memo(function ElectricChargingStations() {
               checked={showUnavailable}
               onChange={(event) => setShowUnavailable(event.target.checked)}
             >
-              <span className={mapStyles.option}>
-                <span
-                  className={mapStyles.dot}
-                  style={{ background: POWER_DOTS.off }}
-                />
-                Показывать недоступные
-              </span>
+              <PowerDot power="off" />
+              Показывать недоступные
             </Checkbox>
           </div>
           <MapView

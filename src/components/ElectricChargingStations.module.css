@@ -6,22 +6,30 @@
   margin: 12px 0 16px;
 }
 
-/* Вариант фильтра: цветная точка мощности + подпись */
-.option {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
+/* Точка мощности в фильтре: в строке с подписью, по центру строки.
+   `.filters .dot` — чтобы перебить глобальное `.text-area span { display: block }` */
+.filters .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
   border-radius: 50%;
-  flex: 0 0 auto;
+  vertical-align: middle;
 }
 
 @media (max-width: 768px) {
   .filters {
     gap: 10px;
+  }
+}
+
+/* На узких экранах убираем «кВт» — фильтр иначе не помещается */
+.filters .unit {
+  display: inline;
+}
+
+@media (max-width: 768px) {
+  .filters .unit {
+    display: none;
   }
 }
