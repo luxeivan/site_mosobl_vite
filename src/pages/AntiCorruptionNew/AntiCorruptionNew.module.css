@@ -14,8 +14,7 @@
 
 /* ─── Вступление ─────────────────────────────────────────── */
 .intro {
-  max-width: 980px;
-  padding: 32px 0 4px;
+  padding: 28px 0 0;
 }
 
 .introLead {
@@ -38,8 +37,8 @@
 
 /* ─── Секции ─────────────────────────────────────────────── */
 .section {
-  padding: 56px 0 0;
-  margin-top: 56px;
+  padding: 32px 0 0;
+  margin-top: 32px;
   border-top: 1px solid var(--line);
 }
 
@@ -69,6 +68,14 @@
   width: 40px;
   height: 4px;
   background-color: var(--orange);
+}
+
+.h2Accent {
+  color: var(--orange);
+}
+
+.h2Accent::after {
+  background-color: var(--ink);
 }
 
 .sectionLead {
@@ -225,37 +232,20 @@
 /* ─── Документы ──────────────────────────────────────────── */
 .docsGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin: 32px 0 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
-}
-
-/* нечётное количество документов — последний занимает всю строку */
-.docsGrid > li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 .docCard {
   display: flex;
   align-items: flex-start;
   gap: 18px;
-  height: 100%;
-  padding: 20px 22px;
-  background-color: #fff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  padding: 12px 0;
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease,
-    transform 0.25s ease;
-}
-
-.docCard:hover {
-  border-color: var(--orange);
-  box-shadow: 0 12px 28px rgba(58, 69, 88, 0.09);
-  transform: translateY(-2px);
 }
 
 .docCard:focus-visible {
@@ -265,8 +255,8 @@
 
 .docIcon {
   flex: none;
-  width: 34px;
-  margin-top: 2px;
+  width: 30px;
+  margin-top: 3px;
 }
 
 .docName {
@@ -543,6 +533,16 @@
 .faqOrdered li {
   list-style-type: decimal;
   padding-left: 4px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--muted);
+}
+
+.faqNote {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
 }
 
 .faqOrdered li::marker {
@@ -593,7 +593,7 @@
   border-top: 1px dashed var(--line);
   font-size: 12px;
   line-height: 18px;
-  color: var(--muted);
+  color: var(--blue);
 }
 
 .faqCard > * + .faqFooter {
@@ -633,6 +633,7 @@
 
   .docsGrid {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
   }
 
   .hotline {

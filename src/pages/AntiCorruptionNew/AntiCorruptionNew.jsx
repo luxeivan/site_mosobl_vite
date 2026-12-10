@@ -176,7 +176,9 @@ export default function AntiCorruptionNew() {
 
           <section className={styles.section}>
             <header className={styles.sectionHead}>
-              <h2 className={styles.h2}>Мы против коррупции</h2>
+              <h2 className={`${styles.h2} ${styles.h2Accent}`}>
+                Мы против коррупции
+              </h2>
               <p className={styles.sectionLead}>
                 Сообщите, если Вам стало известно о нарушениях или угрозах
                 безопасности АО «Мособлэнерго»:
@@ -317,6 +319,10 @@ export default function AntiCorruptionNew() {
                           <li key={item}>{item}</li>
                         ))}
                       </ul>
+                    )}
+
+                    {card.note && (
+                      <p className={styles.faqNote}>{card.note}</p>
                     )}
 
                     {card.penalties && (
