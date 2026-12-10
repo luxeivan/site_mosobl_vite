@@ -25,7 +25,7 @@ const universities = [
   {
     name: "ФГБОУ ВО «Национальный исследовательский университет «Московский энергетический институт»",
     logo: univer1,
-    link: "http://mpei.ru",
+    link: "https://mpei.ru",
     description: "Ведущий технический университет в области энергетики.",
   },
   {
@@ -46,7 +46,7 @@ const universities = [
   {
     name: "ГБПОУ МО «Воскресенский колледж»",
     logo: univer5,
-    link: "http://xn--b1aecfrgavb2a.xn--p1ai/",
+    link: "https://xn--b1aecfrgavb2a.xn--p1ai/",
     description:
       "Предлагает программы среднего профессионального образования в различных сферах.",
   },
@@ -177,6 +177,7 @@ export default function Universities() {
                     type="primary"
                     href={uni.link}
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="hh-button"
                     style={{ padding: "10px 24px" }}
                   >

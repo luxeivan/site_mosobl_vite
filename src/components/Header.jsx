@@ -947,7 +947,7 @@ export default function Header() {
                               <div className="creditRating__link-area">
                                 <a
                                   href="https://uslugi.mosreg.ru/services/20809?step=110530&target=66979&applicant=15267"
-                                  target="_blank"
+                                  target="_blank" rel="noopener noreferrer"
                                   className="creditRating__link block-btn"
                                 >
                                   Перейти на «ВсеСети»
@@ -965,7 +965,7 @@ export default function Header() {
                               <div className="creditRating__link-area">
                                 <a
                                   href="https://mosoblenergo.ru/back/uploads/123_b62382d23f.pdf"
-                                  target="_blank"
+                                  target="_blank" rel="noopener noreferrer"
                                   className="creditRating__link block-btn"
                                 >
                                   Посмотреть

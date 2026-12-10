@@ -77,7 +77,7 @@ export default function SpecialProjects() {
             <a
               href="https://sport.mosoblenergo.ru"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={styles.sportBannerLink}
             >
               ЛЕТНИЕ СПОРТИВНО-ТРЕНИРОВОЧНЫЕ

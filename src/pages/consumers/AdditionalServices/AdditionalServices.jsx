@@ -320,7 +320,7 @@ const AdditionalServices = () => {
               <div style={{ textAlign: "center" }}>
                 <a
                   href="https://uslugi.mosreg.ru/services/20809?step=110530&target=66979&applicant=15267"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                   className="creditRating__link block-btn"
                 >
                   Перейти на "ВсеСети"

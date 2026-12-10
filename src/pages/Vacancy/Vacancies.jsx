@@ -190,7 +190,7 @@ export default function Vacancies() {
               >
                 <a
                   href="https://energyinstitute.ru"
-                  // rel="noopener noreferrer"
+                  rel="noopener noreferrer"
                   target="_blank"
                   className="open-map__button"
                   style={{ maxWidth: "200px", color: "white", lineHeight: 1.5 }}
@@ -200,7 +200,7 @@ export default function Vacancies() {
                 </a>
                 <a
                   href="https://mcoq.ru"
-                  // rel="noopener noreferrer"
+                  rel="noopener noreferrer"
                   target="_blank"
                   className="open-map__button"
                   style={{ maxWidth: "200px", color: "white", lineHeight: 1.5 }}

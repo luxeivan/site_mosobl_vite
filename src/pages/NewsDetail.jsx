@@ -113,7 +113,7 @@ export default function NewsDetail() {
                     allowFullScreen
                   />
                 ) : (
-                  <a href={item.videoUrl} className={styles.videoLink} target="_blank" rel="noreferrer">
+                  <a href={item.videoUrl} className={styles.videoLink} target="_blank" rel="noopener noreferrer">
                     Открыть видео
                   </a>
                 )

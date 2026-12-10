@@ -551,7 +551,7 @@ export default function TCProcedureCarrying() {
             <p>
               в остальных случаях, Заявитель сможет забрать готовые
               документы&nbsp;<a href="https://portal.mosoblenergo.ru/contacts">в&nbsp;</a>
-              <a href="http://mrsk-cp.ru/for_consumers/consumer_service/consumer_service_office/">
+              <a href="https://mrsk-cp.ru/for_consumers/consumer_service/consumer_service_office/">
                 Центрах
               </a>
               <a href="https://portal.mosoblenergo.ru/contacts">

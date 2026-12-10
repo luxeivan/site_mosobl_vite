@@ -202,7 +202,7 @@ console.log(disconnects);
                   type="button"
                   className="planned-notification__link"
                   href="https://t.me/Mosoblenergo24_bot"
-                  target="_blank" rel="noreferrer"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   Перейти в Telegram
                 </a>
@@ -219,7 +219,7 @@ console.log(disconnects);
                   type="button"
                   className="planned-notification__link"
                   href="https://max.ru/mosoblenergo24"
-                  target="_blank" rel="noreferrer"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   Перейти в MAX
                 </a>

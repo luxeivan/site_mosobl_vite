@@ -293,7 +293,7 @@ function SocialBlock() {
       </div>
       <div className={styles.socialLinks}>
         {SOCIAL_LINKS.map((link) => (
-          <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className={styles.socialLink}>
+          <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
             <span className={styles.socialIconWrap}>
               <img src={link.icon} alt="" className={styles.socialIcon} />
             </span>
@@ -534,7 +534,7 @@ export default function News2() {
           />
         ) : (
           videoItem?.videoUrl && (
-            <a href={videoItem.videoUrl} className={styles.videoLink} target="_blank" rel="noreferrer">
+            <a href={videoItem.videoUrl} className={styles.videoLink} target="_blank" rel="noopener noreferrer">
               Открыть видео
             </a>
           )
