@@ -144,7 +144,7 @@ export default React.memo(function ChargingStations() {
                 <Flex gap={10} wrap="wrap">
                   <Image.PreviewGroup>
 
-                    {instalApp.map((item) => <Flex vertical align="center">
+                    {instalApp.map((item, index) => <Flex key={index} vertical align="center">
                       <Image src={item.img} width={200} />
                       <div style={{ width: 200 }}>
                         <Typography.Text>{item.text}</Typography.Text>
@@ -157,7 +157,7 @@ export default React.memo(function ChargingStations() {
                 <Typography.Title level={4}>Этапы процесса зарядки электромобиля</Typography.Title>
                 <Flex gap={10} wrap="wrap">
                   <Image.PreviewGroup>
-                    {useApp.map((item) => <Flex vertical align="center">
+                    {useApp.map((item, index) => <Flex key={index} vertical align="center">
                       <Image src={item.img} width={200} height={400} preview={{
                         title: "Посмотреть"
                       }} />

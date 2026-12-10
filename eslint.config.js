@@ -7,6 +7,15 @@ import react from 'eslint-plugin-react'
 export default [
   { ignores: ['dist'] },
   {
+    // конфиги и e2e-тесты выполняются в Node, а не в браузере
+    files: ['playwright.config.js', 'tests/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      globals: globals.node,
+      parserOptions: { sourceType: 'module' },
+    },
+  },
+  {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 2020,

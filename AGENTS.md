@@ -153,14 +153,16 @@ HTTP-запросы — только через `src/api/client.js`: `api` / `st
   `document.dispatchEvent` в `useEffect`. Не удалять этот эффект.
 - `process.env.REACT_APP_*` в Vite **не работает** (обращение даёт `undefined`). Для новых переменных —
   `import.meta.env.VITE_*` и запись в `src/config.js` + `.env.example`.
-- `src/index.js.old`, `pages/Blank.jsx`, `pages/Reviews.jsx`, `pages/News.jsx`, `pages/consumers/Territory.jsx`,
-  `pages/consumers/AdditionalServices.jsx` — не подключены к роутам; удалять только по отдельной задаче.
-- `react-scripts: ^0.0.0` в зависимостях — заглушка после миграции, не использовать.
-- `src/img` — 109 МБ ассетов с хеш-именами и кириллицей в путях; не переименовывать и не «оптимизировать»
+- Мёртвый код почищен (P2-8): CRA-наследие (`index.js.old`, `reportWebVitals`), старые дубли страниц
+  (`pages/consumers/AdditionalServices.jsx` на 5 900 строк, `pages/News.jsx`), Redux. Если файл нигде
+  не импортируется — это повод удалить его, а не «оставить на всякий случай».
+- `src/img` — ~49 МБ ассетов с хеш-именами и кириллицей в путях; не переименовывать и не «оптимизировать»
   без явного запроса (сломаются ссылки и git-история).
 - Иконки для `/anti-corruption` сгенерированы (прозрачный PNG, палитра #E37021/#3A4558) и лежат в
-  `src/img/anticorruption/`; размеры выровнены, папка `agentDialog/` — рабочая (игнорируется).
-- `dist/`, `node_modules/`, `.playwright-cli/`, `agentDialog/` — локальные артефакты, в git не попадают.
+  `src/img/anticorruption/`; размеры выровнены.
+- `dist/`, `node_modules/`, `.playwright-cli/`, `agentDialog/`, `test-results/`, `playwright-report/` —
+  локальные артефакты, в git не попадают (см. `.gitignore`).
+- `console.log` в коде не оставлять: ошибки в `catch` — `console.error`, отладочные дампы удалять.
 
 ## Правила работы
 
