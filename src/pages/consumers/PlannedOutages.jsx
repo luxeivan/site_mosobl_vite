@@ -2,8 +2,7 @@ import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import Disconnect from "../../components/Disconnect/Disconnect";
 import TopImage from "../../components/TopImage";
-import telegramQR from "../../img/planned/YQR.svg";
-import maxQR from "../../img/planned/maxQR.svg";
+import QrCode from "../../components/QrCode/QrCode";
 import alarm from "../../img/planned/alarm_alert_bell.svg";
 import './PlannedOutages.css';
 import { externalApi } from "../../api/client";
@@ -192,12 +191,10 @@ export default function PlannedOutages() {
             </div>
             <div className="planned-notification__area">
               <div className="planned-notification__link-area">
-                <img
-                  src={telegramQR}
-                  alt="QR-код: подписаться на уведомления в Telegram"
+                <QrCode
+                  value="https://t.me/Mosoblenergo24_bot"
+                  label="QR-код: подписаться на уведомления в Telegram"
                   className="planned-notification__qr"
-                  loading="lazy"
-                  decoding="async"
                 />
                 <a
                   type="button"
@@ -211,12 +208,10 @@ export default function PlannedOutages() {
             </div>
             <div className="planned-notification__area">
               <div className="planned-notification__link-area">
-                <img
-                  src={maxQR}
-                  alt="QR-код: подписаться на уведомления в MAX"
+                <QrCode
+                  value="https://max.ru/mosoblenergo24"
+                  label="QR-код: подписаться на уведомления в MAX"
                   className="planned-notification__qr"
-                  loading="lazy"
-                  decoding="async"
                 />
                 <a
                   type="button"

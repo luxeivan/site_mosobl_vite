@@ -64,7 +64,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import vacan_img from "../../img/d21248be80705e7a80efdf5efde73cc5.jpg";
-import qr_rabota_ru from "../../img/QR_HH.png";
+import QrCode from "../../components/QrCode/QrCode";
 import { Link } from "react-router-dom";
 
 export default function Vacancies() {
@@ -110,7 +110,11 @@ export default function Vacancies() {
                 </a>
               </div>
             </div>
-            <img className="vacancies__img" src={qr_rabota_ru} alt="QR-код: вакансии АО «Мособлэнерго» на портале «Работа России»" loading="lazy" decoding="async" width={1776} height={1776}/>
+            <QrCode
+              value="https://hh.ru/employer/221874"
+              label="QR-код: вакансии АО «Мособлэнерго» на hh.ru"
+              className="vacancies__img"
+            />
           </div>
           <div className="vacancies-main__item main-info">
             <h2 className="vacancies-main__title branch-post__caption">

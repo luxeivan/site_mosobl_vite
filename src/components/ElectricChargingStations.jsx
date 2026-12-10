@@ -10,7 +10,7 @@ import chargingIco22 from "../img/Chargingico22.png";
 import chargingIco150 from "../img/Chargingico150.png";
 import chargingIco200 from "../img/Chargingico200.png";
 import chargingIco_dis from "../img/Chargingico_dis.png";
-import qrpunkte from "../img/charging/qr.png";
+import QrCode from "./QrCode/QrCode";
 import punkte from "../img/charging/b8a82179-eef4-4056-b198-0521b8e9f91d.jpg";
 
 import { utils, writeFileXLSX } from "xlsx";
@@ -308,7 +308,11 @@ export default React.memo(function ElectricChargingStations() {
         </div>
         <div className="qr-punkte-comp__qr-area">
           <div className="qr-punkte-comp__qr">
-            <img src={qrpunkte} alt="QR-код: скачать приложение PUNKT E" className="qr-punkte-comp__img" loading="lazy" decoding="async" width={1584} height={1584}/>
+            <QrCode
+              value="https://punkt-e.ru/app"
+              label="QR-код: скачать приложение PUNKT E"
+              className="qr-punkte-comp__img"
+            />
             <a
               // type="button"
               className="qr-punkte-comp__link"
