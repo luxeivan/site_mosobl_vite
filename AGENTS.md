@@ -29,9 +29,9 @@ npm run preview  # локальный просмотр сборки
 npm run lint     # eslint 9, плоский конфиг
 ```
 
-Тестов нет. **Линт сейчас красный (≈123 error / 16 warning) — это унаследованный baseline.**
+Тестов нет. **Линт сейчас красный (≈118 error) — это унаследованный baseline.**
 Правило: не увеличивать число ошибок; править чужой код под линт только по задаче.
-`.env` в репозитории нет и быть не должно.
+`.env` в репозитории нет и быть не должно; шаблон — `.env.example` (закоммичен).
 
 ## Точка входа и сквозная обвязка
 
@@ -91,13 +91,21 @@ public/              favicon, manifest.json, robots.txt, 20years/pages/
 
 ## Данные и внешние сервисы
 
-Все адреса — в `src/config.js` (`addressServer`, `chargingAddressServer`). Менять только осознанно.
+Все адреса — в `src/config.js`: `addressServer` (Strapi), `chargingAddressServer` (ЭЗС) и `endpoints`
+(плановые/аварийные отключения, счётчик абонентов, вебхук ИИ-помощника). Значения читаются из
+`import.meta.env.VITE_*` с продовым фолбэком; список переменных — в `.env.example`.
+Менять адреса только в `config.js`, не в компонентах.
+
+HTTP-запросы — только через `src/api/client.js`: `api` / `strapiGet` (Strapi: `baseURL`, таймаут 15 с,
+2 ретрая на GET) и `externalApi` / `externalGet` (внешние сервисы), `getErrorMessage` — текст ошибки
+для интерфейса. `fetch`/`axios` в компонентах не использовать (исключение — стриминг ответа в
+`RobotAssistant.jsx`).
 
 - **Strapi CMS**: `https://mosoblenergo.ru/back/api/*` (`filialies`, `news`, `information-disclosures`,
   `investorams`, `main-page-menus`, `proizvodstvennye-programmies`, …), файлы — `${addressServer}/uploads/...`.
   Формат — Strapi: `data[].attributes`, `populate[...]`, пагинация `pagination[page]`.
 - **Отключения (JTN)**: `https://jtv.mosoblenergo.ru/services/site/planned-outages` и `.../emergency-outages`
-  (переопределяются `VITE_JTN_PLANNED_OUTAGES_URL` / `VITE_JTN_EMERGENCY_OUTAGES_URL`).
+  (`endpoints.jtnPlannedOutages` / `endpoints.jtnEmergencyOutages`).
 - **Зарядные станции / PlugMe**: `https://nopowersupply.mosoblenergo.ru/station/api/...` (+ `@strapi/client`),
   `https://plugme.ru/oauth2/token` и `https://plugme.ru/api/v1/charge_point/list`.
 - **Робот-ассистент**: webhook n8n `https://n8n.mosoblenergo.ru/webhook/...` (POST, потоковый ответ).
@@ -126,8 +134,8 @@ public/              favicon, manifest.json, robots.txt, 20years/pages/
 - `public/index.html` — шаблон CRA: там `%PUBLIC_URL%/logo192.png` (в Vite не подставляется),
   старый `manifest.json`, а виджеты госуслуг инициализируются по событию `rendered`,
   которое `App.jsx` рассылает через `document.dispatchEvent` в `useEffect`. Не удалять этот эффект.
-- `process.env.REACT_APP_*` в Vite **не работает** (в `Plugme.jsx` и `ElectricChargingStations.jsx`
-  превращается в `undefined`). Для новых переменных — `import.meta.env.VITE_*` (см. URL отключений).
+- `process.env.REACT_APP_*` в Vite **не работает** (обращение даёт `undefined`). Для новых переменных —
+  `import.meta.env.VITE_*` и запись в `src/config.js` + `.env.example`.
 - `src/index.js.old`, `pages/Blank.jsx`, `pages/Reviews.jsx`, `pages/News.jsx`, `pages/consumers/Territory.jsx`,
   `pages/consumers/AdditionalServices.jsx` — не подключены к роутам; удалять только по отдельной задаче.
 - `react-scripts: ^0.0.0` в зависимостях — заглушка после миграции, не использовать.

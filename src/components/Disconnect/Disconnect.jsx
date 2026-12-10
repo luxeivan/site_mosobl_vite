@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import dayjs from "dayjs";
 import { externalApi } from "../../api/client";
+import { endpoints } from "../../config";
 import { DatePicker, ConfigProvider } from "antd";
 import locale from "antd/es/locale/ru_RU";
 // import DatePicker from "react-date-picker";
@@ -22,8 +23,7 @@ export default function Disconnect() {
   const plannedDaysCacheRef = useRef(new globalThis.Map());
 
 
-  const plannedOutagesUrl =
-    import.meta.env.VITE_JTN_PLANNED_OUTAGES_URL || "https://jtv.mosoblenergo.ru/services/site/planned-outages";
+  const plannedOutagesUrl = endpoints.jtnPlannedOutages;
 
   useEffect(() => {
     let isCancelled = false;

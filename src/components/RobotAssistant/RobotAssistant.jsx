@@ -5,6 +5,7 @@ import { CloseOutlined, SendOutlined } from '@ant-design/icons';
 import styles from './RobotAssistant.module.css';
 import robotPng from '../../img/assistant.png'
 import MarkDownText from '../MarkDownText/MarkDownText';
+import { endpoints } from '../../config';
 
 const { Text } = Typography;
 const { TextArea } = Input;
@@ -34,7 +35,7 @@ const getOrCreateSessionId = () => {
 // -----------------------------------------
 
 const API_CONFIG = {
-  baseUrl: 'https://n8n.mosoblenergo.ru/webhook/dcb1d216-fd9b-4bf7-828f-ddc58290803d',
+  baseUrl: endpoints.robotWebhook,
 };
 
 // Компонент плавающей кнопки с роботом

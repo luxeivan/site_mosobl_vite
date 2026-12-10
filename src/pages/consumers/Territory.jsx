@@ -6,7 +6,7 @@ import { utils, writeFileXLSX } from "xlsx";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import img2fde80ac63c76cbc7aa002fb91d2bd94 from "../../img/2fde80ac63c76cbc7aa002fb91d2bd94.jpg";
-import axios from "axios";
+import { externalApi } from "../../api/client";
 import { Link } from "react-router-dom";
 
 export default function Territory() {
@@ -23,7 +23,7 @@ export default function Territory() {
   useEffect(() => {
     if (inputCity && inputCity.length > 2) {
       setLoading(true);
-      axios
+      externalApi
         .get(chargingAddressServer + `/api/allFilials?locality=${inputCity}`)
         .then((response) => {
           // console.log(response.data)
@@ -131,8 +131,8 @@ export default function Territory() {
   };
   const getXlsxFile = () => {
     setLoadingAllTerritory(true);
-    axios
-      .get("https://nopowersupply.mosoblenergo.ru/station/api/allFilials")
+    externalApi
+      .get(chargingAddressServer + "/api/allFilials")
       .then((data) => {
         //console.log(res.data)
         if (data.data) {

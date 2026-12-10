@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { DateTime } from "luxon";
 import { externalApi } from "../../api/client";
+import { endpoints } from "../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import DatePicker, { registerLocale } from "react-datepicker";
@@ -16,8 +17,7 @@ export default function SecretDisconnect() {
     DateTime.now().plus({ days: 1 }).toJSDate()
   );
 
-  const plannedOutagesUrl =
-    import.meta.env.VITE_JTN_PLANNED_OUTAGES_URL ||  "https://jtv.mosoblenergo.ru/services/site/planned-outages" ;
+  const plannedOutagesUrl = endpoints.jtnPlannedOutages;
 
   useEffect(() => {
     const selectedDateISO = DateTime.fromJSDate(selectedDate).toFormat(

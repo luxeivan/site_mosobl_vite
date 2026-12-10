@@ -8,10 +8,9 @@ import maxQR from "../../img/planned/maxQR.svg";
 import alarm from "../../img/planned/alarm_alert_bell.svg";
 import './PlannedOutages.css';
 import { externalApi } from "../../api/client";
+import { endpoints } from "../../config";
 
-const emergencyOutagesUrl =
-  import.meta.env.VITE_JTN_EMERGENCY_OUTAGES_URL ||
-  "https://jtv.mosoblenergo.ru/services/site/emergency-outages";
+const emergencyOutagesUrl = endpoints.jtnEmergencyOutages;
 
 const COLLAPSED_ADDRESS_LIMIT = 260;
 
@@ -25,7 +24,7 @@ export default function PlannedOutages() {
       .then(res => setDisconnects(res.data.data))
       .catch(err => console.log(err));
 
-    externalApi.get('https://subscribers.mosoblenergo.ru/api/countSubscriber')
+    externalApi.get(endpoints.subscribersCount)
       .then(res => setCountSubscriber(res.data.count))
       .catch(err => console.log(err));
   }, []);
