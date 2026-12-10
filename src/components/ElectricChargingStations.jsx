@@ -1,4 +1,4 @@
-import axios from "axios";
+import { externalApi } from "../api/client";
 import React, { useCallback } from "react";
 import { useState } from "react";
 import { useEffect } from "react";
@@ -13,7 +13,7 @@ import qrpunkte from "../img/charging/qr.png";
 import punkte from "../img/charging/b8a82179-eef4-4056-b198-0521b8e9f91d.jpg";
 
 import { utils, writeFileXLSX } from "xlsx";
-import { Button, Flex, Result } from "antd";
+import { Button, Flex } from "antd";
 
 const iconImageSize = [130 / 4, 221 / 4];
 let tempArray = [];
@@ -53,7 +53,7 @@ export default React.memo(function ElectricChargingStations() {
   //     });
   // }
   async function getAllStation(page = 1) {
-    await axios
+    await externalApi
       .get(
         `${chargingAddressServer}/api/ezses?populate=*&pagination[page]=${page}&pagination[pageSize]=100`
       )
@@ -192,10 +192,6 @@ export default React.memo(function ElectricChargingStations() {
   return (
     <>
       {/* <h2>Карта электрических зарядных станций</h2> */}
-      <Result
-        title="Управление сетью электрозарядных станций АО «Мособлэнерго» осуществляет оператор «PUNKT E»"
-        subTitle="Для запуска зарядки нужна регистрация в мобильном приложении оператора. Круглосуточная техническая поддержка: +7 (800) 222-37-00."
-      />
 
       <Flex wrap="wrap" justify="center" align="center" gap={10} style={{ marginBottom: 20 }}>
         <div className="qr-punkte-comp__text-area">

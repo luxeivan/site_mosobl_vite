@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useParams } from "react-router-dom";
 import { Spin, Typography, Flex } from "antd";
-import axios from "axios";
 import TopImage from "../../components/TopImage";
 import MarkDownText from "../../components/MarkDownText/MarkDownText";
 import { ColumnsPhotoAlbum } from "react-photo-album";
@@ -17,8 +16,8 @@ import {
 } from "yet-another-react-lightbox/plugins";
 import "yet-another-react-lightbox/styles.css";
 import styles from "./EventDetails.module.css";
-
 import { addressServer } from "../../config";
+import { api } from "../../api/client";
 
 const { Paragraph } = Typography;
 
@@ -37,7 +36,7 @@ export default function EventDetails() {
   useEffect(() => {
     const fetchEvent = async () => {
       try {
-        const response = await axios.get(
+        const response = await api.get(
           `${addressServer}/api/speczialnye-proekties/${id}?populate=*`
         );
         const eventItem = response.data.data;

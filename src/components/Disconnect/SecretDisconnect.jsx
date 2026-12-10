@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { DateTime } from "luxon";
-import axios from "axios";
+import { externalApi } from "../../api/client";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import DatePicker, { registerLocale } from "react-datepicker";
@@ -24,7 +24,7 @@ export default function SecretDisconnect() {
       "yyyy-MM-dd"
     );
 
-    axios
+    externalApi
       .get(plannedOutagesUrl, {
         params: {
           date: selectedDateISO,

@@ -7,13 +7,13 @@ import imgfile178scaled from "../img/file_178-scaled.jpg";
 import TopImage from "../components/TopImage";
 import FeedbackForm from "../components/FeedbackForm/FeedbackForm";
 import { Divider, Descriptions, List, Typography, Card, Flex } from "antd";
-import { addressServer } from "../config";
+import { strapiGet } from "../api/client";
 
 export default function Contact() {
   // const [contact, setContact] = useState({});
 
   // useEffect(() => {
-  //   fetch(`${addressServer}/api/contact`)
+  //   strapiGet(`/api/contact`)
   //     .then((response) => {
   //       return response.json();
   //     })
@@ -25,10 +25,7 @@ export default function Contact() {
   // }, []);
   const [filials, setFilials] = useState([]);
   useEffect(() => {
-    fetch(`${addressServer}/api/filialies/?fields[0]=name&fields[1]=email`)
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/filialies/?fields[0]=name&fields[1]=email`)
       .then((data) => {
         console.log("data", data.data)
         setFilials(data.data.map(item => ({

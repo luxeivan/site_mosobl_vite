@@ -3,15 +3,13 @@ import { motion } from "framer-motion";
 import TopImage from '../../../components/TopImage';
 import img2fde80ac63c76cbc7aa002fb91d2bd94 from "../../../img/2fde80ac63c76cbc7aa002fb91d2bd94.jpg";
 import { Button, Descriptions, Flex, Input, Modal, Table, Typography } from 'antd';
-import { addressServer } from "../../../config";
 import { chargingAddressServer } from "../../../config";
 import { strapi } from '@strapi/client';
 import { YMaps, Map, Placemark, ZoomControl } from "@pbe/react-yandex-maps";
 import debounce from "lodash/debounce";
-
 import styles from "./TerritoryOfService.module.css"
-import axios from 'axios';
 import { Link } from 'react-router';
+import { api } from "../../../api/client";
 
 // const iconImageSize = [130 / 4, 221 / 4];
 const client = strapi({ baseURL: `${chargingAddressServer}/api` });
@@ -68,7 +66,7 @@ export default function TerritoryOfService() {
             const currTerritory = await getTerritories.findOne(id, {
                 populate: "filial"
             })
-            const filials = await axios.get(`${addressServer}/api/filialies`)
+            const filials = await api.get("/api/filialies")
             // currTerritory.filial.data.attributes.name
             // console.log("filials", filials.data.data);
             // console.log("currTerritory", currTerritory.data.attributes.filial.data.attributes.name);
@@ -89,7 +87,7 @@ export default function TerritoryOfService() {
     const fetchTerritories = async (cityDistrict = false, locality = false, street = false, pagination) => {
         try {
             setLoading(true)
-            // const res = await axios.get(`https://nopowersupply.mosoblenergo.ru/station/api/territories?pagination[page]=${pagination.current}&pagination[pageSize]=${pagination.pageSize}`)
+            // const res = await api.get(`https://nopowersupply.mosoblenergo.ru/station/api/territories?pagination[page]=${pagination.current}&pagination[pageSize]=${pagination.pageSize}`)
             const getTerritories = client.collection('territories')
             const arrTerritories = await getTerritories.find({
                 sort: 'cityDistrict',

@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import axios from "axios";
 import dayjs from "dayjs";
 import "dayjs/locale/ru";
 import { ConfigProvider, DatePicker, Modal, Spin } from "antd";
@@ -18,6 +17,7 @@ import okIcon from "../img/7ad387832d629a52c87195d9cb795e3c.svg";
 import telegramIcon from "../img/639bae9c47ff56a3f33bc8f8b49a4e9b.svg";
 import maxIcon from "../img/max_white.svg";
 import styles from "./News.module.css";
+import { api, externalGet } from "../api/client";
 
 export const NEWS_SECTIONS = [
   { key: "news", title: "Новости" },
@@ -110,7 +110,7 @@ async function fetchNews() {
   let hasNext = true;
 
   while (hasNext) {
-    const response = await axios.get(
+    const response = await api.get(
       `${addressServer}/api/news?populate=*&sort=date:desc&pagination[page]=${page}&pagination[pageSize]=${PAGE_SIZE}`
     );
     const rows = response.data?.data;
@@ -129,13 +129,24 @@ async function fetchNews() {
 
 async function fetchRutubeMeta(videoId) {
   const rutubeUrl = `https://rutube.ru/video/${videoId}/`;
-  const response = await fetch(`https://rutube.ru/api/oembed/?url=${encodeURIComponent(rutubeUrl)}`);
-  if (!response.ok) throw new Error(`Rutube meta ${response.status}`);
-  const data = await response.json();
-  return {
-    title: data?.title || "",
-    image: data?.thumbnail_url || getRutubeThumbnailUrl(videoId),
+  const fallback = {
+    title: "",
+    image: getRutubeThumbnailUrl(videoId),
   };
+
+  try {
+    const data = await externalGet(
+      `https://rutube.ru/api/oembed/?url=${encodeURIComponent(rutubeUrl)}`
+    );
+
+    return {
+      title: data?.title || "",
+      image: data?.thumbnail_url || fallback.image,
+    };
+  } catch (error) {
+    // Rutube API не отдаёт CORS-заголовки — используем превью по id видео
+    return fallback;
+  }
 }
 
 function getSortedItems(rows) {

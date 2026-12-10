@@ -2,12 +2,11 @@ import React, { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Card, Flex, Spin, Typography, Divider } from "antd";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import TopImage from "../../components/TopImage";
 import img5d1dda82e3641ae19df5a51619ffb49c from "../../img/5d1dda82e3641ae19df5a51619ffb49c.jpg";
 import styles from "./SpecialProjects.module.css";
-
 import { addressServer } from "../../config";
+import { api } from "../../api/client";
 
 export default function SpecialProjects() {
   const [events, setEvents] = useState([]);
@@ -17,7 +16,7 @@ export default function SpecialProjects() {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const response = await axios.get(
+        const response = await api.get(
           `${addressServer}/api/speczialnye-proekties?populate=*&pagination[pageSize]=100`
         );
 
@@ -155,7 +154,7 @@ export default function SpecialProjects() {
 // import { motion } from "framer-motion";
 // import { Card, Flex, Spin, Typography } from "antd";
 // import { useNavigate } from "react-router-dom";
-// import axios from "axios";
+// 
 // import TopImage from "../../components/TopImage";
 // import img5d1dda82e3641ae19df5a51619ffb49c from "../../img/5d1dda82e3641ae19df5a51619ffb49c.jpg";
 // import styles from "./SpecialProjects.module.css";
@@ -173,7 +172,7 @@ export default function SpecialProjects() {
 //   useEffect(() => {
 //     const fetchEvents = async () => {
 //       try {
-//         const response = await axios.get(
+//         const response = await api.get(
 //           `${addressServer}/api/speczialnye-proekties?populate=*`
 //         );
 //         const eventData = response.data.data.map((event) => ({

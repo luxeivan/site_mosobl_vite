@@ -3,7 +3,8 @@ import GrowthСhart from "./GrowthСhart";
 import { Typography, Flex, Card, Button } from "antd";
 import { Link } from "react-router-dom";
 import { addressServer } from "../../../config";
-import axios from "axios";
+import { api } from "../../../api/client";
+
 
 const { Title } = Typography;
 
@@ -13,7 +14,7 @@ export default function PracticePart() {
   useEffect(() => {
     const fetchPracticeText = async () => {
       try {
-        const response = await axios.get(
+        const response = await api.get(
           `${addressServer}/api/moya-kareras/?populate=*`
         );
   
@@ -43,7 +44,7 @@ export default function PracticePart() {
   // useEffect(() => {
   //   const fetchPracticeText = async () => {
   //     try {
-  //       const response = await axios.get(
+  //       const response = await api.get(
   //         `${addressServer}/api/moya-kareras/?populate=*`
   //       );
   //       // const fetchedText =

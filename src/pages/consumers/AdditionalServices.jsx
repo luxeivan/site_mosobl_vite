@@ -5,6 +5,7 @@ import { addressServer } from "../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import img4c2c362e8d8fa557788c556795d32fae from "../../img/4c2c362e8d8fa557788c556795d32fae.jpg";
+import { strapiGet } from "../../api/client";
 
 export default function AdditionalServices() {
   const [services, setServices] = useState([]);
@@ -12,10 +13,7 @@ export default function AdditionalServices() {
 
   useEffect(() => {
     setIsLoading(true);
-    fetch(`${addressServer}/api/dopolnitelnye-servisies`)
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/dopolnitelnye-servisies`)
       .then((data) => {
         setIsLoading(false);
         setServices(data.data);

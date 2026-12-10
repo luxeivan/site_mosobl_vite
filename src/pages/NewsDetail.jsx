@@ -7,13 +7,12 @@ import "react-photo-album/columns.css";
 import Lightbox from "yet-another-react-lightbox";
 import { Counter, Download, Fullscreen, Slideshow, Zoom } from "yet-another-react-lightbox/plugins";
 import "yet-another-react-lightbox/styles.css";
-import axios from "axios";
 import TopImage from "../components/TopImage";
 import MarkDownText from "../components/MarkDownText/MarkDownText";
-import { addressServer } from "../config";
 import { demoItems, normalizeNewsItem } from "./News2";
 import heroImage from "../img/5d1dda82e3641ae19df5a51619ffb49c.jpg";
 import styles from "./News.module.css";
+import { api } from "../api/client";
 
 const { Paragraph } = Typography;
 
@@ -32,7 +31,7 @@ async function fetchNewsItem(id) {
 
   for (const endpoint of candidates) {
     try {
-      const response = await axios.get(`${addressServer}${endpoint}`);
+      const response = await api.get(endpoint);
       if (response.data?.data) return normalizeNewsItem(response.data.data);
     } catch {
     }

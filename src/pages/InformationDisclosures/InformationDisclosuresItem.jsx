@@ -8,9 +8,9 @@ import rar from "../../img/rar.svg";
 import xls from "../../img/xls.svg";
 import jpg from "../../img/jpg.svg";
 import { motion } from "framer-motion";
-
 import TopImage from "../../components/TopImage";
 import imgf4f40bee4b8a3fb6f95707a4da41d873 from "../../img/f4f40bee4b8a3fb6f95707a4da41d873.jpg";
+import { strapiGet } from "../../api/client";
 
 const type = {
   pdf,
@@ -48,12 +48,7 @@ export default function InformationDisclosuresItem() {
   const [copy, setCopy] = useState({});
 
   useEffect(() => {
-    fetch(
-      `${addressServer}/api/information-disclosures/${params.id}?populate[0]=groupInfo&populate[1]=groupInfo.list_files&populate[2]=groupInfo.list_files.file`
-    )
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/information-disclosures/${params.id}?populate[0]=groupInfo&populate[1]=groupInfo.list_files&populate[2]=groupInfo.list_files.file`)
       .then((data) => {
         // console.log("ПРОВЕРКА КАКИЕ ДАННЫЕ ПРИХОДЯТ", data.data);
         setinformationDisclosureItem(data.data);

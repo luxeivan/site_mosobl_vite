@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Typography, Collapse, Table, Button, Result } from "antd";
-import axios from "axios";
 import pdfIcon from "../../../img/pdf.svg";
 import docxIcon from "../../../img/docx.svg";
 import { addressServer } from "../../../config";
@@ -10,6 +9,7 @@ import imgTop from "../../../img/4c2c362e8d8fa557788c556795d32fae.jpg";
 import styles from "./AdditionalServices.module.css";
 import MarkDownText from "../../../components/MarkDownText/MarkDownText";
 import { Link } from "react-router";
+import { api } from "../../../api/client";
 
 const { Paragraph } = Typography;
 
@@ -43,7 +43,7 @@ const AdditionalServices = () => {
 
     try {
       do {
-        const response = await axios.get(
+        const response = await api.get(
           `https://www.mosoblenergo.ru/back/api/prajs-dop-uslugs?populate=*&pagination[page]=${page}&pagination[pageSize]=${pageSize}`
         );
         const data = response.data.data;
@@ -65,7 +65,7 @@ const AdditionalServices = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response1 = await axios.get(
+        const response1 = await api.get(
           "https://www.mosoblenergo.ru/back/api/dopolnitelnye-uslugi?populate[0]=section&populate[1]=section.documents&populate[2]=price&populate[3]=section.sectionName"
         );
         const data1 = response1.data.data;

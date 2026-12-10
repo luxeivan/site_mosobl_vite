@@ -5,17 +5,13 @@ import { Link } from "react-router-dom";
 import TopImage from "../../components/TopImage";
 import img37550ba6c53ac1236dc634e6c4f22cc1 from "../../img/37550ba6c53ac1236dc634e6c4f22cc1.jpg";
 import { addressServer } from "../../config";
+import { strapiGet } from "../../api/client";
 
 export default function ProductionPrograms() {
   const [productionPrograms, setProductionPrograms] = useState([]);
 
   useEffect(() => {
-    fetch(
-      `${addressServer}/api/programma-povysheniya-nadyozhnosti-elektrosnabzheniyas?populate=*&pagination[pageSize]=100`
-    )
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/programma-povysheniya-nadyozhnosti-elektrosnabzheniyas?populate=*&pagination[pageSize]=100`)
       .then((data) => {
         console.log(data);
         setProductionPrograms(

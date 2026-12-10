@@ -3,6 +3,7 @@ import { addressServer } from "../../config";
 import pdf from "../../img/pdf.svg";
 import TopImage from "../../components/TopImage";
 import imgfile178scaled from "../../img/file_178-scaled.jpg";
+import { strapiGet } from "../../api/client";
 
 const type = {
   pdf,
@@ -14,8 +15,7 @@ export default function TCRates() {
 
   useEffect(() => {
     setIsLoading(true);
-    fetch(`${addressServer}/api/tp-tarify-na-tp?populate=*`)
-      .then((response) => response.json())
+    strapiGet(`/api/tp-tarify-na-tp?populate=*`)
       .then((data) => {
         setIsLoading(false);
         setDocuments(data.data);

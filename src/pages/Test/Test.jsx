@@ -23,13 +23,13 @@ import { addressServer } from "../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import imgb04877a3110d6b586d064fc3a2853c70 from "../../img/b04877a3110d6b586d064fc3a2853c70.jpg";
-
 import pdfIcon from "../../img/pdf.svg";
 import docIcon from "../../img/doc.svg";
 import docxIcon from "../../img/docx.svg";
 import xlsIcon from "../../img/xls.svg";
 import jpgIcon from "../../img/jpg.svg";
 import rarIcon from "../../img/rar.svg";
+import { strapiGet } from "../../api/client";
 
 const { Sider, Content } = Layout;
 const { Search } = Input;
@@ -106,10 +106,7 @@ export default function InformationDisclosureTest() {
   const [catDrawer, setCatDrawer] = useState(false);
 
   useEffect(() => {
-    fetch(
-      `${addressServer}/api/information-disclosures?populate[0]=groupInfo&populate[1]=groupInfo.list_files&populate[2]=groupInfo.list_files.file`
-    )
-      .then((r) => r.json())
+    strapiGet(`/api/information-disclosures?populate[0]=groupInfo&populate[1]=groupInfo.list_files&populate[2]=groupInfo.list_files.file`)
       .then((json) => {
         const flat = (json.data || []).map((i) =>
           i.attributes ? { id: i.id, ...i.attributes } : i

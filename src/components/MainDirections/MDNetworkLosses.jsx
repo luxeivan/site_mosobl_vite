@@ -7,6 +7,7 @@ import rar from "../../img/rar.svg";
 import xls from "../../img/xls.svg";
 import xlsx from "../../img/xlsx.svg";
 import rtf from "../../img/rtf.svg";
+import { strapiGet } from "../../api/client";
 const type = {
   pdf,
   doc,
@@ -23,12 +24,7 @@ export default function MDNetworkLosses() {
 
   useEffect(() => {
     setIsLoading(true);
-    fetch(
-      `${addressServer}/api/meropriyatiya-po-snizheniyu-poter-v-setyahs?populate=*`
-    )
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/meropriyatiya-po-snizheniyu-poter-v-setyahs?populate=*`)
       .then((data) => {
         setIsLoading(false);
         setFiles(data.data);

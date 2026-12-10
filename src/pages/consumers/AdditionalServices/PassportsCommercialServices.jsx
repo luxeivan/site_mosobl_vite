@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import TopImage from "../../../components/TopImage";
 import img7705c92ee469adb3142aa609f3e9e15a from "../../../img/7705c92ee469adb3142aa609f3e9e15a.jpg";
 import { addressServer } from "../../../config";
-import axios from "axios";
 import pdf from "../../../img/pdf.svg";
 import doc from "../../../img/doc.svg";
 import docx from "../../../img/docx.svg";
@@ -11,6 +10,7 @@ import rar from "../../../img/rar.svg";
 import xls from "../../../img/xls.svg";
 import rtf from "../../../img/rtf.svg";
 import Container1600 from "../../../components/Container1600";
+import { api } from "../../../api/client";
 const type = {
     pdf,
     doc,
@@ -23,7 +23,7 @@ const type = {
 export default function PassportsCommercialServices() {
     const [passports, setPassports] = useState()
     useEffect(() => {
-        axios.get(`${addressServer}/api/dopservis-pasporta?populate=files`)
+        api.get("/api/dopservis-pasporta?populate=files")
             .then(res => {
 
                 if (res.data.data) {

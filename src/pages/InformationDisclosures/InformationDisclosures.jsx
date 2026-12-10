@@ -1,20 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { addressServer } from "../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import imgb04877a3110d6b586d064fc3a2853c70 from "../../img/b04877a3110d6b586d064fc3a2853c70.jpg";
+import { strapiGet } from "../../api/client";
 
 export default function InformationDisclosures() {
   const [informationDisclosures, setInformationDisclosures] = useState([]);
 
   useEffect(() => {
-    fetch(
-      `${addressServer}/api/information-disclosures?populate[0]=groupInfo&populate[1]=groupInfo.list_files&populate[2]=groupInfo.list_files.file`
-    )
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/information-disclosures?populate[0]=groupInfo&populate[1]=groupInfo.list_files&populate[2]=groupInfo.list_files.file`)
       .then((data) =>
         setInformationDisclosures(data.data.sort((a, b) => a.sort - b.sort))
       )

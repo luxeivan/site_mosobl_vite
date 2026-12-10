@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { strapiGet } from "../../api/client";
 import { addressServer } from "../../config";
 import pdfIcon from "../../img/pdf.svg";
 import xlsIcon from "../../img/xls.svg";
@@ -8,12 +8,9 @@ export default function TCAboutApplications() {
   const [files, setFiles] = useState([]);
 
   useEffect(() => {
-    axios
-      .get(
-        `${addressServer}/api/teh-pris-o-zayavkah-i-ispolnenii?populate=files`
-      )
-      .then((response) => {
-        const fetchedFiles = response.data.data.files?.map((file) => ({
+    strapiGet("/api/teh-pris-o-zayavkah-i-ispolnenii?populate=files")
+      .then((data) => {
+        const fetchedFiles = data.data.files?.map((file) => ({
             ...file,
             icon:
               file.ext === ".pdf"

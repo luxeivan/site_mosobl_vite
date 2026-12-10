@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { addressServer } from "../../../config";
 import { motion } from "framer-motion";
-
 import TopImage from "../../../components/TopImage";
 import imgb04877a3110d6b586d064fc3a2853c70 from "../../../img/b04877a3110d6b586d064fc3a2853c70.jpg";
 import pdf from "../../../img/pdf.svg";
@@ -10,6 +9,7 @@ import docx from "../../../img/docx.svg";
 import rar from "../../../img/rar.svg";
 import xls from "../../../img/xls.svg";
 import jpg from "../../../img/jpg.svg";
+import { strapiGet } from "../../../api/client";
 
 const type = {
   pdf,
@@ -24,8 +24,7 @@ export default function CompanyRatings() {
   const [ratings, setRatings] = useState([]);
 
   useEffect(() => {
-    fetch(`${addressServer}/api/rejtingi-kompaniis?populate=files`)
-      .then((response) => response.json())
+    strapiGet(`/api/rejtingi-kompaniis?populate=files`)
       .then((data) => {
         const sortedData = data.data.sort(
           (a, b) => a.sort - b.sort

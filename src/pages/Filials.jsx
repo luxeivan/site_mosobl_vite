@@ -5,6 +5,7 @@ import { addressServer } from "../config";
 import { motion } from "framer-motion";
 import TopImage from "../components/TopImage";
 import loading from "../img/loading.png";
+import { strapiGet } from "../api/client";
 const mapState = {
   center: [55.76, 37.64],
   zoom: 8,
@@ -29,12 +30,7 @@ export default function Filials() {
 
   useEffect(() => {
     setIsLoading(true);
-    fetch(
-      `${addressServer}/api/filialies?populate=proizvodstvennye_otdeleniyas`
-    )
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/filialies?populate=proizvodstvennye_otdeleniyas`)
       .then((data) => {
         setIsLoading(false);
         setFilials(data.data);

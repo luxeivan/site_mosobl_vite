@@ -12,7 +12,7 @@ import HTMLFlipBook from "react-pageflip";
 
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
-import axios from "axios";
+import { strapiGet } from "../../api/client";
 
 const { Title, Paragraph, Link } = Typography;
 const { useBreakpoint } = Grid;
@@ -28,10 +28,9 @@ export default function TwentyYears() {
 
   // Загружаем страницы книги из single-type Book
   useEffect(() => {
-    axios
-      .get(`${addressServer}/api/twentyyear?populate=Book`)
-      .then((res) => {
-        const mediaArray = res.data.data.Book || [];
+    strapiGet("/api/twentyyear?populate=Book")
+      .then((data) => {
+        const mediaArray = data.data.Book || [];
         const mapped = mediaArray.map((file) => ({
           src: `${addressServer}${file.url}`,
         }));
@@ -44,12 +43,11 @@ export default function TwentyYears() {
 
   // Загружаем архивные фотографии филиалов
   useEffect(() => {
-    axios
-      .get(
-        `${addressServer}/api/twentyyear?populate[0]=filial&populate[1]=filial.photos`
-      )
-      .then((res) => {
-        setPhotos(res.data.data.filial || []);
+    strapiGet(
+      "/api/twentyyear?populate[0]=filial&populate[1]=filial.photos"
+    )
+      .then((data) => {
+        setPhotos(data.data.filial || []);
       })
       .catch((err) => {
         console.error("Error loading filial photos:", err);

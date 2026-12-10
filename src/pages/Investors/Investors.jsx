@@ -1,17 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { addressServer } from "../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import img4c2c362e8d8fa557788c556795d32fae from "../../img/photo_5343684875758200971_y.jpg";
 import logointerfax from "../../img/logointerfax.png";
+import { strapiGet } from "../../api/client";
 
 export default function Investors() {
   const [investorSections, setInvestorSections] = useState([]);
 
   useEffect(() => {
-    fetch(`${addressServer}/api/investorams?populate=*`)
-      .then((response) => response.json())
+    strapiGet(`/api/investorams?populate=*`)
       .then((data) => {
        
         setInvestorSections(
@@ -113,8 +112,8 @@ export default function Investors() {
 //   const [investorSections, setInvestorSections] = useState([]);
 
 //   useEffect(() => {
-//     fetch(`${addressServer}/api/investorams?populate=*`)
-//       .then((response) => response.json())
+//     strapiGet(`/api/investorams?populate=*`)
+//
 //       .then((data) => {
 //         console.log("Проверка связи", data);
 //         setInvestorSections(

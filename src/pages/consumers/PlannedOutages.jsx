@@ -6,8 +6,8 @@ import { DateTime } from "luxon";
 import telegramQR from "../../img/planned/YQR.svg";
 import maxQR from "../../img/planned/maxQR.svg";
 import alarm from "../../img/planned/alarm_alert_bell.svg";
-import axios from "axios";
 import './PlannedOutages.css';
+import { externalApi } from "../../api/client";
 
 const emergencyOutagesUrl =
   import.meta.env.VITE_JTN_EMERGENCY_OUTAGES_URL ||
@@ -21,11 +21,11 @@ export default function PlannedOutages() {
   const [expandedAddresses, setExpandedAddresses] = useState({});
 
   useEffect(() => {
-    axios.get(emergencyOutagesUrl)
+    externalApi.get(emergencyOutagesUrl)
       .then(res => setDisconnects(res.data.data))
       .catch(err => console.log(err));
 
-    axios.get('https://subscribers.mosoblenergo.ru/api/countSubscriber')
+    externalApi.get('https://subscribers.mosoblenergo.ru/api/countSubscriber')
       .then(res => setCountSubscriber(res.data.count))
       .catch(err => console.log(err));
   }, []);

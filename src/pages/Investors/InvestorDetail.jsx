@@ -5,13 +5,13 @@ import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import MarkDownText from "../../components/MarkDownText/MarkDownText";
 import img4c2c362e8d8fa557788c556795d32fae from "../../img/photo_5343684875758200971_y.jpg";
-
 import pdf from "../../img/pdf.svg";
 import doc from "../../img/doc.svg";
 import docx from "../../img/docx.svg";
 import rar from "../../img/rar.svg";
 import xls from "../../img/xls.svg";
 import jpg from "../../img/jpg.svg";
+import { strapiGet } from "../../api/client";
 
 const type = {
   pdf,
@@ -182,10 +182,7 @@ export default function InvestorDetail() {
   const [section, setSection] = useState(null);
 
   useEffect(() => {
-    fetch(
-      `${addressServer}/api/investorams/${params.id}?populate[groupInfo][populate][files_sort][populate]=files`
-    )
-      .then((response) => response.json())
+    strapiGet(`/api/investorams/${params.id}?populate[groupInfo][populate][files_sort][populate]=files`)
       .then((data) => {
         setSection(data.data);
       })
@@ -274,7 +271,7 @@ export default function InvestorDetail() {
 //     fetch(
 //       `${addressServer}/api/investorams/${params.id}?populate[groupInfo][populate][files_sort][populate]=files`
 //     )
-//       .then((response) => response.json())
+//
 //       .then((data) => {
 //         console.log("Полученные данные:", data);
 //         setSection(data.data);
@@ -394,7 +391,7 @@ export default function InvestorDetail() {
 //     fetch(
 //       `${addressServer}/api/investorams/${params.id}?populate[groupInfo][populate][files_sort][populate]=files`
 //     )
-//       .then((response) => response.json())
+//
 //       .then((data) => {
 //         console.log("Полученные данные:", data);
 //         setSection(data.data);

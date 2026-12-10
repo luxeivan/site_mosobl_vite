@@ -6,6 +6,7 @@ import docx from "../../img/docx.svg";
 import rar from "../../img/rar.svg";
 import xls from "../../img/xls.svg";
 import rtf from "../../img/rtf.svg";
+import { strapiGet } from "../../api/client";
 const type = {
   pdf,
   doc,
@@ -21,10 +22,7 @@ export default function TCStandartForms() {
 
   useEffect(() => {
     setIsLoading(true);
-    fetch(`${addressServer}/api/tipovye-formy-dokumentovs?populate=*`)
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/tipovye-formy-dokumentovs?populate=*`)
       .then((data) => {
         setIsLoading(false);
         setForms(data.data);

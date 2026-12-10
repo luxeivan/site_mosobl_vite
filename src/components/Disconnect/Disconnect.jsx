@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import dayjs from "dayjs";
-import axios from "axios";
+import { externalApi } from "../../api/client";
 import { DatePicker, ConfigProvider } from "antd";
 import locale from "antd/es/locale/ru_RU";
 // import DatePicker from "react-date-picker";
@@ -46,7 +46,7 @@ export default function Disconnect() {
     setIsLoading(true);
     setListDisconnect();
 
-    axios
+    externalApi
       .get(plannedOutagesUrl, {
         params: { date: selectedDate, ...(isPast ? { includeHistory: "true" } : {}) },
       })
@@ -98,7 +98,7 @@ export default function Disconnect() {
       };
     }
 
-    axios
+    externalApi
       .get(`${plannedOutagesUrl}/days`, {
         params: { month: selectedMonth, ...(isPastMonth ? { includeHistory: "true" } : {}) },
       })

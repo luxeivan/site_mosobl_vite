@@ -5,6 +5,7 @@ import { addressServer } from "../config";
 import man from "../img/man.svg";
 import { motion } from 'framer-motion'
 import TopImage from "../components/TopImage";
+import { strapiGet } from "../api/client";
 const mapState = { center: [55.76, 37.64], zoom: 8, behaviors: ["disable('scrollZoom')", "drag"] };
 export default function Filial() {
   const [filial, setFilial] = useState({});
@@ -12,10 +13,7 @@ export default function Filial() {
   // console.log(params);
 
   useEffect(() => {
-    fetch(`${addressServer}/api/filialies/${params.id}?populate[0]=proizvodstvennye_otdeleniyas&populate[1]=kontakties&populate[2]=proizvodstvennye_otdeleniyas.kontakties&populate[3]=work_schedule&populate[4]=proizvodstvennye_otdeleniyas.work_schedule`)
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/filialies/${params.id}?populate[0]=proizvodstvennye_otdeleniyas&populate[1]=kontakties&populate[2]=proizvodstvennye_otdeleniyas.kontakties&populate[3]=work_schedule&populate[4]=proizvodstvennye_otdeleniyas.work_schedule`)
       .then((data) => {
         // console.log("data",data)
         setFilial(data.data)

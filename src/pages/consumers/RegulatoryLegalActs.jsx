@@ -9,6 +9,7 @@ import rar from "../../img/rar.svg";
 import xls from "../../img/xls.svg";
 import rtf from "../../img/rtf.svg";
 import img0ee8b84173f27d6237b20317168e863e from "../../img/0ee8b84173f27d6237b20317168e863e.jpg";
+import { strapiGet } from "../../api/client";
 const type = {
   pdf,
   doc,
@@ -24,10 +25,7 @@ export default function RegulatoryLegalActs() {
 
   useEffect(() => {
     setIsLoading(true);
-    fetch(`${addressServer}/api/normativnye-pravovye-akty?populate=*`)
-      .then((response) => {
-        return response.json();
-      })
+    strapiGet(`/api/normativnye-pravovye-akty?populate=*`)
       .then((data) => {
         setIsLoading(false);
         setActs(data.data);
