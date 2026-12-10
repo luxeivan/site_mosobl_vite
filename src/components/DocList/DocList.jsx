@@ -42,7 +42,8 @@ function fileIcon(ext) {
 export function DocLine({ href, name, ext, size, download = true, onOpen }) {
   if (!href) return null;
   const extension = fileExt({ ext, name, url: href });
-  const meta = [extension.toUpperCase(), formatFileSize(size)].filter(Boolean).join(" · ");
+  // формат уже написан на самой иконке, поэтому в подписи только размер
+  const meta = formatFileSize(size);
   const isExternal = /^https?:\/\//i.test(href);
 
   return (
@@ -55,11 +56,15 @@ export function DocLine({ href, name, ext, size, download = true, onOpen }) {
       onClick={onOpen}
     >
       <span className={styles.icon}>
-        {/* иконка формата декоративная: формат продублирован текстом справа */}
+        {/* формат нарисован на самой иконке — словами он не дублируется, но для
+            скринридера добавляем скрытую подпись (см. .visually-hidden) */}
         <img src={fileIcon(extension)} alt="" loading="lazy" decoding="async" />
       </span>
       <span className={styles.text}>
-        <span className={styles.name}>{name}</span>
+        <span className={styles.name}>
+          {extension && <span className="visually-hidden">{extension.toUpperCase()}, </span>}
+          {name}
+        </span>
         {meta && <span className={styles.info}>{meta}</span>}
       </span>
     </a>
