@@ -3,16 +3,32 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Реквизиты компании. Интернет-приемная. Горячая линия «Мособлэнерго». По вопросам аварийных отключений и качеству электроэнергии. +7 (495) 99-500-99." />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0061aa" />
+
+    <!-- Метаданные по умолчанию. Для каждого маршрута их переопределяет RouteMeta (src/components/RouteMeta) -->
+    <title>АО «Мособлэнерго» — официальный сайт</title>
+    <meta
+      name="description"
+      content="Официальный сайт АО «Мособлэнерго»: передача и распределение электроэнергии в Московской области, технологическое присоединение, отключения, тарифы и документы."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mosoblenergo.ru/" />
+
+    <meta property="og:site_name" content="АО «Мособлэнерго»" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="АО «Мособлэнерго» — официальный сайт" />
+    <meta
+      property="og:description"
+      content="Передача и распределение электроэнергии в Московской области, технологическое присоединение, отключения и документы."
+    />
+    <meta property="og:url" content="https://mosoblenergo.ru/" />
+    <meta property="og:image" content="https://mosoblenergo.ru/favicon-32x32.png" />
+
+    <link rel="apple-touch-icon" href="/favicon-32x32.png" />
+    <link rel="manifest" href="/manifest.json" />
     <style>
       #js-show-iframe-wrapper {
         position: relative;
@@ -217,30 +233,10 @@
         justify-content: center;
       }
     </style>
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>АО «Мособлэнерго» - официальный сайт</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
       (function (m, e, t, r, i, k, a) {

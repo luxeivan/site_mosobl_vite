@@ -6,6 +6,7 @@ import man from "../img/man.svg";
 import { motion } from 'framer-motion'
 import TopImage from "../components/TopImage";
 import { strapiGet } from "../api/client";
+import { setPageTitle } from "../seo/meta";
 const mapState = { center: [55.76, 37.64], zoom: 8, behaviors: ["disable('scrollZoom')", "drag"] };
 export default function Filial() {
   const [filial, setFilial] = useState({});
@@ -22,7 +23,12 @@ export default function Filial() {
         console.log(err);
         setFilial({});
       });
-  }, []);
+  }, [params.id]);
+
+  // Заголовок вкладки — по названию филиала
+  useEffect(() => {
+    setPageTitle(filial?.name);
+  }, [filial?.name]);
   const handlerRowUp = (event) => {
     document.querySelectorAll(".accordion-row");
     event.currentTarget

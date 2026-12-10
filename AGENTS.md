@@ -129,11 +129,22 @@ HTTP-запросы — только через `src/api/client.js`: `api` / `st
 - Вёрстка должна оставаться рабочей на мобильных: Header рисует отдельное мобильное меню
   (второй проход по `mainMenu` в том же файле).
 
+## SEO
+
+- `src/seo/meta.js` — карта «маршрут → title/description/canonical» для всех страниц, плюс
+  `canonicalAliases` (дубли-адреса вроде `/news2` → `/news`) и `setPageTitle(title)` для карточек.
+- `src/components/RouteMeta/RouteMeta.jsx` подключён в `App.jsx` внутри `BrowserRouter`; на каждой
+  смене пути обновляет `document.title`, `meta[name=description]`, `robots`, `og:*` и `link[rel=canonical]`.
+- Новый раздел: добавить запись в `routesMeta` **и** адрес в `public/sitemap.xml`; служебные страницы —
+  с `noindex: true` + `Disallow` в `public/robots.txt`.
+- Карточки (новость, филиал, проект) уточняют title через `setPageTitle()` после загрузки данных из CMS.
+- `index.html` (корень) — единственный HTML-шаблон: там метаданные по умолчанию, og-теги, `manifest.json`
+  и стили виджетов госуслуг. `%PUBLIC_URL%` в Vite **не работает** — пути только абсолютные (`/favicon-32x32.png`).
+
 ## Наследие CRA и известные ловушки
 
-- `public/index.html` — шаблон CRA: там `%PUBLIC_URL%/logo192.png` (в Vite не подставляется),
-  старый `manifest.json`, а виджеты госуслуг инициализируются по событию `rendered`,
-  которое `App.jsx` рассылает через `document.dispatchEvent` в `useEffect`. Не удалять этот эффект.
+- Виджеты госуслуг инициализируются по событию `rendered`, которое `App.jsx` рассылает через
+  `document.dispatchEvent` в `useEffect`. Не удалять этот эффект.
 - `process.env.REACT_APP_*` в Vite **не работает** (обращение даёт `undefined`). Для новых переменных —
   `import.meta.env.VITE_*` и запись в `src/config.js` + `.env.example`.
 - `src/index.js.old`, `pages/Blank.jsx`, `pages/Reviews.jsx`, `pages/News.jsx`, `pages/consumers/Territory.jsx`,

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Карта сайта. Только канонические адреса из меню: дубли-алиасы не включаются
+  (/news2, /territoryOfService, /consumer/planovye-raboty/planovye-otklyucheniya),
+  служебные страницы тоже (/secret, /secrethr, /test, /anti-corruption — у них noindex).
+  При добавлении раздела в меню — добавить адрес и сюда.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mosoblenergo.ru/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+
+  <!-- О компании -->
+  <url><loc>https://mosoblenergo.ru/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mosoblenergo.ru/mission</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/goals</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/mainDirection</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosoblenergo.ru/requisites</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/certs</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mosoblenergo.ru/consolidationOfElectric</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/informationOnBonds</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/creditRating</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/antiCorruption</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/20years</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+
+  <!-- Инвесторам и раскрытие информации -->
+  <url><loc>https://mosoblenergo.ru/investors</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosoblenergo.ru/informationDisclosures</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mosoblenergo.ru/informationDisclosures/companyratings</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/informationDisclosures/companyratings/expert</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+
+  <!-- Потребителям -->
+  <url><loc>https://mosoblenergo.ru/consumers</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mosoblenergo.ru/technologicalConnection</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mosoblenergo.ru/electricityAccounting</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mosoblenergo.ru/customerService</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mosoblenergo.ru/additionalServices</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosoblenergo.ru/servicePassports</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/passportscommercialservices</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/regulatoryLegalActs</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/plannedOutages</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mosoblenergo.ru/territory</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosoblenergo.ru/chargingStations</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mosoblenergo.ru/gardeners</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mosoblenergo.ru/saleOfItems</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mosoblenergo.ru/attentionFraud</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mosoblenergo.ru/productionPrograms</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mosoblenergo.ru/productionPrograms2024</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://mosoblenergo.ru/productionPrograms2025</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+
+  <!-- Новости и проекты -->
+  <url><loc>https://mosoblenergo.ru/news</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mosoblenergo.ru/specialProjects</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <!-- Кадры и СМИ -->
+  <url><loc>https://mosoblenergo.ru/mycareer</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mosoblenergo.ru/universities</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://mosoblenergo.ru/contactForMedia</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+
+  <!-- Контакты и филиалы -->
+  <url><loc>https://mosoblenergo.ru/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mosoblenergo.ru/filials</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>

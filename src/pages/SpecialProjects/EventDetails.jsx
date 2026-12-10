@@ -19,6 +19,7 @@ import styles from "./EventDetails.module.css";
 import { addressServer } from "../../config";
 import { api } from "../../api/client";
 
+import { setPageTitle } from "../../seo/meta";
 const { Paragraph } = Typography;
 
 
@@ -58,6 +59,7 @@ export default function EventDetails() {
 
 
         setEvent(eventData);
+        setPageTitle(eventData.title);
       } catch (error) {
         console.error("Ошибка при загрузке данных:", error);
       } finally {

@@ -2,16 +2,16 @@
   "short_name": "АО «Мособлэнерго»",
   "name": "АО «Мособлэнерго» - официальный сайт",
   "icons": [
-   
     {
       "src": "favicon-32x32.png",
       "type": "image/png",
       "sizes": "32x32"
     }
-    
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#0061aa",
+  "background_color": "#ffffff",
+  "lang": "ru",
+  "description": "Официальный сайт АО «Мособлэнерго»"
 }

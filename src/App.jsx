@@ -3,6 +3,7 @@ import "./css/App.css";
 import "./css/Custom.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import RouteMeta from "./components/RouteMeta/RouteMeta";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Main from "./pages/Main";
 import Contact from "./pages/Contact";
@@ -74,6 +75,7 @@ function App() {
 
         <Cookie />
         <BrowserRouter>
+          <RouteMeta />
           <Header />
           <Routes>
             <Route path="/" element={<Main />} />

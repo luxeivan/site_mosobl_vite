@@ -14,6 +14,7 @@ import heroImage from "../img/5d1dda82e3641ae19df5a51619ffb49c.jpg";
 import styles from "./News.module.css";
 import { api } from "../api/client";
 
+import { setPageTitle } from "../seo/meta";
 const { Paragraph } = Typography;
 
 function getRutubeEmbedUrl(url) {
@@ -59,6 +60,12 @@ export default function NewsDetail() {
     };
   }, [id]);
 
+  // Заголовок вкладки — по названию новости (RouteMeta даёт общий «Новость»)
+  useEffect(() => {
+    if (!item) return;
+    setPageTitle(item.title || (item.section === "photos" ? "Фотобанк" : null));
+  }, [item]);
+
   const photos = useMemo(() => {
     const rows = item?.photos?.length ? item.photos : item?.image ? [item.image] : [];
     return rows.map((src) => ({ src, width: 1200, height: 800 }));
@@ -80,6 +87,7 @@ export default function NewsDetail() {
   }
 
   const pageTitle = item.title || (item.section === "photos" ? "Фотобанк" : "Новости компании");
+
   const videoEmbedUrl = getRutubeEmbedUrl(item.videoUrl);
 
   return (
