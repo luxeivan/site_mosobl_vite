@@ -47,7 +47,7 @@ export default function TCNormativeDocuments() {
             key={index}
           >
             <div className="doc-line__wrap-icon">
-              <img src={link} alt="icon link" />
+              <img src={link} alt="icon link" loading="lazy" decoding="async"/>
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">{item.name}</span>

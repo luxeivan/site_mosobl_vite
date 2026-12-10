@@ -18,10 +18,10 @@ const getIconByExtension = (ext) => {
   const extension = ext.replace(".", "").toLowerCase();
   switch (extension) {
     case "pdf":
-      return <img src={pdfIcon} alt="PDF" className={styles.icon} />;
+      return <img src={pdfIcon} alt="PDF" className={styles.icon} loading="lazy" decoding="async"/>;
     case "doc":
     case "docx":
-      return <img src={docxIcon} alt="DOCX" className={styles.icon} />;
+      return <img src={docxIcon} alt="DOCX" className={styles.icon} loading="lazy" decoding="async"/>;
     default:
       return null;
   }
@@ -360,6 +360,8 @@ const AdditionalServices = () => {
               src="https://itdconsulting.com/wp-content/uploads/2024/10/itd-consulting-backup-acronis-vds-vps-ciberseguridad-microsoft-365-active-directory-uopdating.webp"
               alt="Обновление раздела"
               style={{ width: 120, margin: "0 auto", display: "block" }}
+              loading="lazy"
+              decoding="async"
             />
           }
           title="Раздел временно обновляется"

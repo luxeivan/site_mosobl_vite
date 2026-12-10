@@ -60,7 +60,7 @@ function DocumentLink({ fileData }) {
       onClick={(event) => event.stopPropagation()}
     >
       <div className="doc-line__wrap-icon">
-        <img src={type[ext] || pdf} alt={`icon ${ext || "file"}`} />
+        <img src={type[ext] || pdf} alt={`icon ${ext || "file"}`} loading="lazy" decoding="async"/>
       </div>
       <div className="doc-line__wrap-text">
         <span className="doc-line__name">{fileData.name}</span>

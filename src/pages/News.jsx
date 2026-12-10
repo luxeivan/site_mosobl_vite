@@ -32,7 +32,7 @@ export default function News() {
       <div className="page-grid__content" id="content">
         {/* <div className="creditRating-area">
           <div className="creditRating">
-            <img className="creditRating__img" src={creditRating} alt="logo" />
+            <img className="creditRating__img" src={creditRating} alt="logo" loading="lazy" decoding="async"/>
             <div className="creditRating__desc">
               <h3 className="creditRating__title">АО «Мособлэнерго» присвоен кредитный рейтинг АА+ «Стабильный»</h3>
               <p className="creditRating__text">
@@ -56,7 +56,7 @@ export default function News() {
             {actual.map((item, index) => (
               <li key={index}>
                 <p style={{ display: "flex", alignItems: "center" }}>
-                  {/* <img src={checkIcon} style={{ marginRight: "10px" }} /> */}
+                  {/* <img src={checkIcon} style={{ marginRight: "10px" }} loading="lazy" decoding="async"/> */}
                   <a href={item}>{item}</a>{" "}
                 </p>{" "}
               </li>
@@ -67,7 +67,7 @@ export default function News() {
             {off.map((item, index) => (
               <li key={index}>
                 <p style={{ display: "flex", alignItems: "center" }}>
-                  {/* <img src={checkIcon} style={{ marginRight: "10px" }} /> */}
+                  {/* <img src={checkIcon} style={{ marginRight: "10px" }} loading="lazy" decoding="async"/> */}
                   <a href={item}>{item}</a>{" "}
                 </p>{" "}
               </li>
@@ -78,7 +78,7 @@ export default function News() {
           <div className="planned-notification__area planned-notification__area_col">
             <div className="planned-notification__title-area">
               {/* eslint-disable-next-line jsx-a11y/alt-text */}
-              <img src={alarm} className="planned-notification__picture" />
+              <img src={alarm} className="planned-notification__picture" loading="lazy" decoding="async"/>
               <h3 className="planned-notification__title">
                 Уведомления о возможных плановых отключениях в Telegram по
                 указанному адресу
@@ -112,6 +112,8 @@ export default function News() {
                 src={telegramQR}
                 alt="qr"
                 className="planned-notification__qr"
+                loading="lazy"
+                decoding="async"
               />
               <a
                 type="button"

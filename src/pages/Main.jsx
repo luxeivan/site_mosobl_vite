@@ -42,11 +42,13 @@ export default function Main() {
             zIndex: 10,
             pointerEvents: "none",
           }}
+          loading="lazy"
+          decoding="async"
         /> */}
 
         <div className="items-wrap">
           <div className="items marquee">
-            <img className="" src={sun} />
+            <img className="" src={sun} loading="lazy" decoding="async"/>
 
             <span className="marquee__text">
               Внимание! Для предотвращения угроз информационной безопасности АО
@@ -56,7 +58,7 @@ export default function Main() {
             </span>
           </div>
           <div aria-hidden="true" className="items marquee">
-            <img className="" src={sun} />
+            <img className="" src={sun} loading="lazy" decoding="async"/>
             <span className="marquee__text">
               Внимание! Для предотвращения угроз информационной безопасности АО
               «Мособлэнерго» осуществляет блокировку доставки и приема писем от
@@ -142,6 +144,8 @@ export default function Main() {
                           <img
                             src={addressServer + item.image.url}
                             alt="ПЛАНОВЫЕ ОТКЛЮЧЕНИЯ"
+                            loading="lazy"
+                            decoding="async"
                           />
                         </picture>
                         <div className="post-block__wrap-img">
@@ -149,6 +153,8 @@ export default function Main() {
                             className="post-block__img"
                             src={addressServer + item.pic.url}
                             alt="icon"
+                            loading="lazy"
+                            decoding="async"
                           />
                         </div>
                         <div className="post-block__wrap-text">
@@ -190,6 +196,8 @@ export default function Main() {
                           <img
                             src={addressServer + item.image.url}
                             alt="ПЛАНОВЫЕ ОТКЛЮЧЕНИЯ"
+                            loading="lazy"
+                            decoding="async"
                           />
                         </picture>
                         <div className="post-block__wrap-img">
@@ -197,6 +205,8 @@ export default function Main() {
                             className="post-block__img"
                             src={addressServer + item.pic.url}
                             alt="icon"
+                            loading="lazy"
+                            decoding="async"
                           />
                         </div>
                         <div className="post-block__wrap-text">

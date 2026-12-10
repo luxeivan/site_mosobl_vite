@@ -233,6 +233,8 @@ export default function TCRates() {
                         <img
                           src={type[item.ext.slice(1)]}
                           alt={`icon ${item.ext.slice(1)}`}
+                          loading="lazy"
+                          decoding="async"
                         />
                       </div>
                       <div className="doc-line__wrap-text">
@@ -447,7 +449,7 @@ export default function TCRates() {
 //           target="_blank"
 //         >
 //           <div className="doc-line__wrap-icon">
-//             <img src={pdf} alt="icon pdf" />
+//             <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
 //           </div>
 //           <div className="doc-line__wrap-text">
 //             <span className="doc-line__name">
@@ -476,7 +478,7 @@ export default function TCRates() {
 //           target="_blank"
 //         >
 //           <div className="doc-line__wrap-icon">
-//             <img src={pdf} alt="icon pdf" />
+//             <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
 //           </div>
 //           <div className="doc-line__wrap-text">
 //             <span className="doc-line__name">
@@ -499,7 +501,7 @@ export default function TCRates() {
 //           target="_blank"
 //         >
 //           <div className="doc-line__wrap-icon">
-//             <img src={pdf} alt="icon pdf" />
+//             <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
 //           </div>
 //           <div className="doc-line__wrap-text">
 //             <span className="doc-line__name">

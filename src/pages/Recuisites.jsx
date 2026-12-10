@@ -23,7 +23,7 @@ export default function Recuisites() {
         <div class="contacts-block">
           <div class="contacts-row">
             <div class="contacts-row__wrap-icon">
-              <img class="contacts-row__icon" src={mapImg} alt="address" />
+              <img class="contacts-row__icon" src={mapImg} alt="address" loading="lazy" decoding="async"/>
             </div>
             <div class="contacts-row__wrap-text">
               <span class="contacts-row__caption">
@@ -37,7 +37,7 @@ export default function Recuisites() {
           </div>
           <div class="contacts-row">
             <div class="contacts-row__wrap-icon">
-              <img class="contacts-row__icon" src={emailImg} alt="mail" />
+              <img class="contacts-row__icon" src={emailImg} alt="mail" loading="lazy" decoding="async"/>
             </div>
             <div class="contacts-row__wrap-text">
               <span class="contacts-row__caption">
@@ -53,7 +53,7 @@ export default function Recuisites() {
           </div>
           <div class="contacts-row">
             <div class="contacts-row__wrap-icon">
-              <img class="contacts-row__icon" src={telImg} alt="phone" />
+              <img class="contacts-row__icon" src={telImg} alt="phone" loading="lazy" decoding="async"/>
             </div>
             <div class="contacts-row__wrap-text">
               <span class="contacts-row__caption">Наш телефон:</span>

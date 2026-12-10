@@ -67,6 +67,8 @@ export default function CompanyRatings() {
                     alt={`icon ${rating.files[0].ext.slice(
                       1
                     )}`}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="doc-line__wrap-text">

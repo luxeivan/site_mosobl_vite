@@ -62,6 +62,8 @@ export default function MDReservedPower() {
                           <img
                             src={type[item.ext.slice(1)]}
                             alt={`icon ${item.ext.slice(1)}`}
+                            loading="lazy"
+                            decoding="async"
                           />
                         </div>
                         <div className="doc-line__wrap-text">

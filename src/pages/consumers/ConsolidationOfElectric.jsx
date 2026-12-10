@@ -446,7 +446,7 @@ export default function ConsolidationOfElectric() {
                     <div className="positions-post">
                       <div className="positions-post__up">
                         <div className="positions-post__wrap-image">
-                          <img src={woman} alt="Woman" title="" />
+                          <img src={woman} alt="Woman" title="" loading="lazy" decoding="async"/>
                         </div>
                       </div>
                       <div className="positions-post__down">
@@ -470,7 +470,7 @@ export default function ConsolidationOfElectric() {
                     <div className="positions-post">
                       <div className="positions-post__up">
                         <div className="positions-post__wrap-image">
-                          <img src={woman} alt="Woman" title="" />
+                          <img src={woman} alt="Woman" title="" loading="lazy" decoding="async"/>
                         </div>
                       </div>
                       <div className="positions-post__down">

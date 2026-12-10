@@ -15,7 +15,7 @@ export default function TCInformationAboutConnection() {
           target="_blank"
         >
           <div className="doc-line__wrap-icon">
-            <img src={pdf} alt="icon pdf" />
+            <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
           </div>
           <div className="doc-line__wrap-text">
             <span className="doc-line__name">
@@ -50,7 +50,7 @@ export default function TCInformationAboutConnection() {
 //           target="_blank"
 //         >
 //           <div className="doc-line__wrap-icon">
-//             <img src={pdf} alt="icon pdf" />
+//             <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
 //           </div>
 //           <div className="doc-line__wrap-text">
 //             <span className="doc-line__name">

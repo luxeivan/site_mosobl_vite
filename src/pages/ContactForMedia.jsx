@@ -14,7 +14,7 @@ export default function ContactForMedia() {
       <div className="page-grid__content" id="content">
       <div class="contacts-row">
         <div class="contacts-row__wrap-icon">
-          <img class="contacts-row__icon" src={mapImg} alt="icon" />
+          <img class="contacts-row__icon" src={mapImg} alt="icon" loading="lazy" decoding="async"/>
         </div>
         <div class="contacts-row__wrap-text">
           <span class="contacts-row__caption">Почтовый адрес:</span>
@@ -23,7 +23,7 @@ export default function ContactForMedia() {
       </div>
       <div class="contacts-row">
         <div class="contacts-row__wrap-icon">
-          <img class="contacts-row__icon" src={telImg} alt="icon" />
+          <img class="contacts-row__icon" src={telImg} alt="icon" loading="lazy" decoding="async"/>
         </div>
         <div class="contacts-row__wrap-text">
           <span class="contacts-row__caption">Наш телефон:</span>

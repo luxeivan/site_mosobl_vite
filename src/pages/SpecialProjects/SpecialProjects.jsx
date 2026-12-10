@@ -122,7 +122,7 @@ export default function SpecialProjects() {
                       className={styles.card}
                       cover={
                         <div className={styles.cover}>
-                          <img alt={event.title} src={event.image} />
+                          <img alt={event.title} src={event.image} loading="lazy" decoding="async"/>
                         </div>
                       }
                       onClick={() => navigate(event.link)}
@@ -224,7 +224,7 @@ export default function SpecialProjects() {
 //                 className={styles.card}
 //                 cover={
 //                   <div className={styles.cover}>
-//                     <img alt={event.title} src={event.image} />
+//                     <img alt={event.title} src={event.image} loading="lazy" decoding="async"/>
 //                   </div>
 //                 }
 //                 onClick={() => navigate(event.link)}

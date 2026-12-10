@@ -65,9 +65,9 @@ export default function TwentyYears() {
 
       {/* Шапка */}
       <Flex justify="space-between" align="center" className={styles.flex}>
-        <img src={back} className={`${styles.img} ${styles.reverse}`} alt="" />
-        <img src={logo} className={styles.logo} alt="20 лет МосОблЭнерго" />
-        <img src={back} className={styles.img} alt="" />
+        <img src={back} className={`${styles.img} ${styles.reverse}`} alt="" loading="lazy" decoding="async"/>
+        <img src={logo} className={styles.logo} alt="20 лет МосОблЭнерго" loading="lazy" decoding="async"/>
+        <img src={back} className={styles.img} alt="" loading="lazy" decoding="async"/>
         <div className={styles.line}>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -160,6 +160,8 @@ export default function TwentyYears() {
                       src={slide.src}
                       alt={`Страница ${i + 1}`}
                       className={styles.pageImg}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 ))}
@@ -207,6 +209,8 @@ export default function TwentyYears() {
                       setLbOpen(true);
                     }}
                     className={styles.galleryImg}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <p>{name.replace(/\.(jpe?g|png)$/i, "")}</p>
                 </figure>

@@ -17,6 +17,8 @@ export default function GosuslugiBanner() {
                 "https://pos.gosuslugi.ru/bin/banner-fluid/gosuslugi-logo.svg"
               }
               alt="Госуслуги"
+              loading="lazy"
+              decoding="async"
             />
             <div className="bf-2__slogan">Решаем вместе</div>
           </div>

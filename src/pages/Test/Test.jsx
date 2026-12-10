@@ -42,23 +42,23 @@ const highlightColor = "#E37021";
 const iconByType = (ext) => {
   switch ((ext || "").toLowerCase()) {
     case "pdf":
-      return <img src={pdfIcon} alt="pdf" style={{ width: 24 }} />;
+      return <img src={pdfIcon} alt="pdf" style={{ width: 24 }} loading="lazy" decoding="async"/>;
     case "doc":
-      return <img src={docIcon} alt="doc" style={{ width: 24 }} />;
+      return <img src={docIcon} alt="doc" style={{ width: 24 }} loading="lazy" decoding="async"/>;
     case "docx":
-      return <img src={docxIcon} alt="docx" style={{ width: 24 }} />;
+      return <img src={docxIcon} alt="docx" style={{ width: 24 }} loading="lazy" decoding="async"/>;
     case "xls":
     case "xlsx":
-      return <img src={xlsIcon} alt="xls" style={{ width: 24 }} />;
+      return <img src={xlsIcon} alt="xls" style={{ width: 24 }} loading="lazy" decoding="async"/>;
     case "jpg":
     case "jpeg":
     case "png":
-      return <img src={jpgIcon} alt="img" style={{ width: 24 }} />;
+      return <img src={jpgIcon} alt="img" style={{ width: 24 }} loading="lazy" decoding="async"/>;
     case "rar":
-      return <img src={rarIcon} alt="rar" style={{ width: 24 }} />;
+      return <img src={rarIcon} alt="rar" style={{ width: 24 }} loading="lazy" decoding="async"/>;
     default:
       return (
-        <img src={pdfIcon} alt="file" style={{ width: 24, opacity: 0.4 }} />
+        <img src={pdfIcon} alt="file" style={{ width: 24, opacity: 0.4 }} loading="lazy" decoding="async"/>
       );
   }
 };

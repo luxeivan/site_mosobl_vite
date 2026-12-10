@@ -97,6 +97,8 @@ export default function VacanciesTwo() {
                   src={IMG_PILL}
                   alt="Успешные выпускники"
                   className={styles.pillImage}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </Col>
@@ -106,6 +108,8 @@ export default function VacanciesTwo() {
                 src={IMG_MEN}
                 alt="Карьерный рост"
                 className={styles.menImage}
+                loading="lazy"
+                decoding="async"
               />
             </Col>
           </Row>
@@ -127,6 +131,8 @@ export default function VacanciesTwo() {
                       alt={prof.title}
                       src={prof.img}
                       className={styles.profImage}
+                      loading="lazy"
+                      decoding="async"
                     />
                   }
                   className={styles.profCard}

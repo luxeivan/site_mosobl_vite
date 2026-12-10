@@ -129,7 +129,7 @@ export default function NewsDetail() {
 
               {photos.length === 1 && (
                 <button type="button" className={styles.detailImageButton} onClick={() => setIndex(0)}>
-                  <img src={photos[0].src} alt={item.title || "Новость"} className={styles.detailImage} />
+                  <img src={photos[0].src} alt={item.title || "Новость"} className={styles.detailImage} loading="lazy" decoding="async"/>
                 </button>
               )}
 

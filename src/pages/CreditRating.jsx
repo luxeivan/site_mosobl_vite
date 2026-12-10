@@ -22,6 +22,8 @@ export default function CreditRating() {
             className="page-creditRating__img"
             src={creditRating}
             alt="logo"
+            loading="lazy"
+            decoding="async"
           />
           <div className="page-creditRating__desc">
             <h2>
@@ -72,7 +74,7 @@ export default function CreditRating() {
         {/* <div class="row-docs-age">
         <a class="doc-line" href={`${addressServer}/uploads/b0bfad9761462fc15e13c0a467d3222a_compressed_16d27663a4.pdf?updated_at=2022-10-28T11:38:17.350Z`} download="" rel="noopener noreferrer" target="_blank" >
           <div class="doc-line__wrap-icon">
-            <img src={pdf} alt="icon pdf" />
+            <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
           </div>
           <div class="doc-line__wrap-text">
             <span class="doc-line__name">Сертификат соответствия по ГОСТ Р ИСО 9001-2015</span>
@@ -82,7 +84,7 @@ export default function CreditRating() {
 
         <a class="doc-line" href={`${addressServer}/uploads/6c361f0b60af4fb806c890d0f972112d_compressed_be901966f5.pdf?updated_at=2022-10-28T11:38:17.248Z`} download="" rel="noopener noreferrer" target="_blank" >
           <div class="doc-line__wrap-icon">
-            <img src={pdf} alt="icon pdf" />
+            <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
           </div>
           <div class="doc-line__wrap-text">
             <span class="doc-line__name">Cертификационный аудит систем экологического менеджмента на соответствие требованиям ГОСТ Р ИСО 14001-2016 «Системы экологического менеджмента. Требования и руководство по применению»</span>

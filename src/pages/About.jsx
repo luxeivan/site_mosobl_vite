@@ -63,7 +63,7 @@ export default function About() {
             {mainDirection.map((item, index) => (
               <li key={index}>
                 <p style={{ display: "flex", alignItems: "center" }}>
-                  {/* <img src={checkIcon} style={{ marginRight: "10px" }} /> */}
+                  {/* <img src={checkIcon} style={{ marginRight: "10px" }} loading="lazy" decoding="async"/> */}
                   {item}
                 </p>
               </li>
@@ -80,7 +80,7 @@ export default function About() {
             target="_blank"
           >
             <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" />
+              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">
@@ -100,7 +100,7 @@ export default function About() {
             target="_blank"
           >
             <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" />
+              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">

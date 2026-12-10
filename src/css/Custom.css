@@ -1421,3 +1421,31 @@ th {
     width: 100%;
   }
 }
+
+/* --- Заглушка при загрузке страницы (React.lazy) ------------------------- */
+.route-fallback {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 120px 20px 80px;
+  color: #767d8b;
+  font-size: 14px;
+}
+
+.route-fallback__spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #d8dade;
+  border-top-color: #e37021;
+  animation: route-fallback-spin 0.8s linear infinite;
+}
+
+@keyframes route-fallback-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

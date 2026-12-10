@@ -27,7 +27,7 @@ export default function SaleOfItems() {
             target="_blank"
           >
             <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon xlsx" />
+              <img src={pdf} alt="icon xlsx" loading="lazy" decoding="async"/>
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">

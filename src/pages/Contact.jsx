@@ -59,6 +59,8 @@ export default function Contact() {
                   className="contact-information__icon"
                   src={telImg}
                   alt="icon"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="contact-information__text">
                   Горячая линия «Мособлэнерго»:
@@ -74,6 +76,8 @@ export default function Contact() {
                   className="contact-information__icon"
                   src={telImg}
                   alt="icon"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="contact-information__text">
                   Справки по письмам:
@@ -89,6 +93,8 @@ export default function Contact() {
                   className="contact-information__icon"
                   src={emailImg}
                   alt="icon"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="contact-information__text">
                   По общим вопросам:
@@ -107,6 +113,8 @@ export default function Contact() {
                   className="contact-information__icon"
                   src={emailImg}
                   alt="icon"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="contact-information__text">
                   Дополнительные услуги электронный адрес:
@@ -124,7 +132,7 @@ export default function Contact() {
             <div className="contact-information__grid-text">
               <div className="contacts-row">
                 <div className="contacts-row__wrap-icon">
-                  <img className="contacts-row__icon" src={mapImg} alt="icon" />
+                  <img className="contacts-row__icon" src={mapImg} alt="icon" loading="lazy" decoding="async"/>
                 </div>
                 <div className="contacts-row__wrap-text">
                   <span className="contacts-row__caption">
@@ -138,7 +146,7 @@ export default function Contact() {
               </div>
               <div className="contacts-row">
                 <div className="contacts-row__wrap-icon">
-                  <img className="contacts-row__icon" src={mapImg} alt="icon" />
+                  <img className="contacts-row__icon" src={mapImg} alt="icon" loading="lazy" decoding="async"/>
                 </div>
                 <div className="contacts-row__wrap-text">
                   <span className="contacts-row__caption">

@@ -68,7 +68,7 @@ export default function RegulatoryLegalActs() {
                     target="_blank"
                   >
                     <div className="doc-line__wrap-icon">
-                      <img src={type[item.ext.slice(1)]} alt={`icon ${item.ext.slice(1)}`} />
+                      <img src={type[item.ext.slice(1)]} alt={`icon ${item.ext.slice(1)}`} loading="lazy" decoding="async"/>
                     </div>
                     <div className="doc-line__wrap-text">
                       <span className="doc-line__name">{item.name}</span>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { DateTime } from "luxon";
 import { externalApi } from "../../api/client";
+import dayjs from "../../utils/date";
 import { endpoints } from "../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
@@ -14,15 +14,13 @@ registerLocale("ru", ru);
 export default function SecretDisconnect() {
   const [disconnects, setDisconnects] = useState([]);
   const [selectedDate, setSelectedDate] = useState(
-    DateTime.now().plus({ days: 1 }).toJSDate()
+    dayjs().add(1, "day").toDate()
   );
 
   const plannedOutagesUrl = endpoints.jtnPlannedOutages;
 
   useEffect(() => {
-    const selectedDateISO = DateTime.fromJSDate(selectedDate).toFormat(
-      "yyyy-MM-dd"
-    );
+    const selectedDateISO = dayjs(selectedDate).format("YYYY-MM-DD");
 
     externalApi
       .get(plannedOutagesUrl, {
@@ -61,19 +59,17 @@ export default function SecretDisconnect() {
 
           const comment = item.attributes.comment || "Без комментария";
 
-          const begin = DateTime.fromISO(item.attributes.begin).toFormat(
-            "dd.MM.yyyy (HH:mm"
+          const begin = dayjs(item.attributes.begin).format(
+            "DD.MM.YYYY (HH:mm"
           );
 
-          const end = DateTime.fromISO(item.attributes.end).toFormat("HH:mm");
+          const end = dayjs(item.attributes.end).format("HH:mm");
 
-          const addedAt = DateTime.fromISO(item.attributes.updatedAt).toFormat(
-            "dd.MM.yyyy HH:mm"
+          const addedAt = dayjs(item.attributes.updatedAt).format(
+            "DD.MM.YYYY HH:mm"
           );
 
-          const addedAtTimestamp = DateTime.fromISO(
-            item.attributes.updatedAt
-          ).toMillis(); // Конвертируем время обновления в таймстамп
+          const addedAtTimestamp = dayjs(item.attributes.updatedAt).valueOf(); // время обновления в таймстамп
 
           const formattedDisconnect = {
             text: `${begin}-${end}) г. о. ${city}, ${streets}.${comment}`,
@@ -113,9 +109,7 @@ export default function SecretDisconnect() {
   };
 
   const isToday = (timestamp) => {
-    const today = DateTime.now().startOf("day");
-    const date = DateTime.fromMillis(timestamp).startOf("day");
-    return today.equals(date);
+    return dayjs().isSame(dayjs(timestamp), "day");
   };
 
   return (
@@ -153,11 +147,9 @@ export default function SecretDisconnect() {
               }}
             >
               <h2>
-                {`В городском округе ${city} ${DateTime.fromJSDate(
-                  selectedDate
-                ).toFormat("d MMMM", {
-                  locale: "ru",
-                })} возможны плановые отключения электроэнергии`}
+                {`В городском округе ${city} ${dayjs(selectedDate).format(
+                  "D MMMM"
+                )} возможны плановые отключения электроэнергии`}
               </h2>
 
               <p>{prefix}</p>
@@ -196,11 +188,9 @@ export default function SecretDisconnect() {
               <button
                 className={styles.button}
                 onClick={() => {
-                  let text = `В городском округе ${city} ${DateTime.fromJSDate(
-                    selectedDate
-                  ).toFormat("d MMMM", {
-                    locale: "ru",
-                  })} возможны плановые отключения электроэнергии\r\n\r\n`;
+                  let text = `В городском округе ${city} ${dayjs(selectedDate).format(
+                    "D MMMM"
+                  )} возможны плановые отключения электроэнергии\r\n\r\n`;
 
                   text = text + prefix + "\r\n\r\n";
 
@@ -237,7 +227,7 @@ export default function SecretDisconnect() {
 // export default function SecretDisconnect() {
 //   const [disconnects, setDisconnects] = useState([]);
 //   const [selectedDate, setSelectedDate] = useState(
-//     DateTime.now().plus({ days: 1 }).toJSDate()
+//     dayjs().add(1, "day").toDate()
 //   );
 
 //   useEffect(() => {
@@ -315,7 +305,7 @@ export default function SecretDisconnect() {
 //           const begin = DateTime.fromISO(item.attributes.begin).toFormat(
 //             "dd.MM.yyyy (HH:mm"
 //           );
-//           const end = DateTime.fromISO(item.attributes.end).toFormat("HH:mm");
+//           const end = dayjs(item.attributes.end).format("HH:mm");
 //           const addedAt = DateTime.fromISO(item.attributes.updatedAt).toFormat(
 //             "dd.MM.yyyy HH:mm"
 //           );

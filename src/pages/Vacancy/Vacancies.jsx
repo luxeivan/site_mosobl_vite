@@ -110,7 +110,7 @@ export default function Vacancies() {
                 </a>
               </div>
             </div>
-            <img className="vacancies__img" src={qr_rabota_ru} />
+            <img className="vacancies__img" src={qr_rabota_ru} loading="lazy" decoding="async"/>
           </div>
           <div className="vacancies-main__item main-info">
             <h2 className="vacancies-main__title branch-post__caption">

@@ -2,13 +2,13 @@ import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import Disconnect from "../../components/Disconnect/Disconnect";
 import TopImage from "../../components/TopImage";
-import { DateTime } from "luxon";
 import telegramQR from "../../img/planned/YQR.svg";
 import maxQR from "../../img/planned/maxQR.svg";
 import alarm from "../../img/planned/alarm_alert_bell.svg";
 import './PlannedOutages.css';
 import { externalApi } from "../../api/client";
 import { endpoints } from "../../config";
+import dayjs from "../../utils/date";
 
 const emergencyOutagesUrl = endpoints.jtnEmergencyOutages;
 
@@ -144,7 +144,7 @@ console.log(disconnects);
                           item.attributes.addressDisconnected
                         )}
                       </td>
-                      <td style={{ textAlign: "center", padding: "10px" }}>{DateTime.fromISO(item.attributes.dateDisconnected).toLocaleString(DateTime.DATETIME_SHORT)}</td>
+                      <td style={{ textAlign: "center", padding: "10px" }}>{dayjs(item.attributes.dateDisconnected).format("DD.MM.YYYY, HH:mm")}</td>
                       <td style={{ textAlign: "center", padding: "10px" }}>{item.attributes.durationSolution}</td>
                     </tr>
                   )}
@@ -160,7 +160,7 @@ console.log(disconnects);
           <div className="planned-notification">
             <div className="planned-notification__area planned-notification__area_col">
               <div className="planned-notification__title-area">
-                <img src={alarm} className="planned-notification__picture" />
+                <img src={alarm} className="planned-notification__picture" loading="lazy" decoding="async"/>
                 <h3 className="planned-notification__title">
                   Уведомления в Telegram о возможных плановых отключениях по
                   указанному адресу
@@ -197,6 +197,8 @@ console.log(disconnects);
                   src={telegramQR}
                   alt="qr"
                   className="planned-notification__qr"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <a
                   type="button"
@@ -214,6 +216,8 @@ console.log(disconnects);
                   src={maxQR}
                   alt="qr"
                   className="planned-notification__qr"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <a
                   type="button"

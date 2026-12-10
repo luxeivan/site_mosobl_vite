@@ -196,7 +196,7 @@ export default React.memo(function ElectricChargingStations() {
       <Flex wrap="wrap" justify="center" align="center" gap={10} style={{ marginBottom: 20 }}>
         <div className="qr-punkte-comp__text-area">
           <div className="qr-punkte-comp__title-area">
-            <img src={punkte} alt="текст" />
+            <img src={punkte} alt="текст" loading="lazy" decoding="async"/>
             <h3 style={{ textTransform: "inherit" }}>
               PUNKT E
             </h3>
@@ -212,7 +212,7 @@ export default React.memo(function ElectricChargingStations() {
         </div>
         <div className="qr-punkte-comp__qr-area">
           <div className="qr-punkte-comp__qr">
-            <img src={qrpunkte} alt="Playmarket" className="qr-punkte-comp__img" />
+            <img src={qrpunkte} alt="Playmarket" className="qr-punkte-comp__img" loading="lazy" decoding="async"/>
             <a
               // type="button"
               className="qr-punkte-comp__link"
@@ -255,7 +255,7 @@ export default React.memo(function ElectricChargingStations() {
                 style={{ display: "flex", alignItems: "center" }}
               >
                 <h4 style={{ marginBottom: "0" }}>- 3,5 кВт: </h4>
-                <img style={{ width: `25px` }} src={chargingIco} alt="текст" />
+                <img style={{ width: `25px` }} src={chargingIco} alt="текст" loading="lazy" decoding="async"/>
               </label>
             </div>
             <div
@@ -284,6 +284,8 @@ export default React.memo(function ElectricChargingStations() {
                   style={{ width: `25px` }}
                   src={chargingIco22}
                   alt="текст"
+                  loading="lazy"
+                  decoding="async"
                 />
               </label>
             </div>
@@ -313,6 +315,8 @@ export default React.memo(function ElectricChargingStations() {
                   style={{ width: `25px` }}
                   src={chargingIco150}
                   alt="текст"
+                  loading="lazy"
+                  decoding="async"
                 />
               </label>
             </div>
@@ -342,6 +346,8 @@ export default React.memo(function ElectricChargingStations() {
                   style={{ width: `25px` }}
                   src={chargingIco200}
                   alt="текст"
+                  loading="lazy"
+                  decoding="async"
                 />
               </label>
             </div>
@@ -371,6 +377,8 @@ export default React.memo(function ElectricChargingStations() {
                   style={{ width: `25px` }}
                   src={chargingIco_dis}
                   alt="текст"
+                  loading="lazy"
+                  decoding="async"
                 />
               </label>
             </div>

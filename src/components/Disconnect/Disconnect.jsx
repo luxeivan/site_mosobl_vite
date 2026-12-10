@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { DateTime } from "luxon";
-import dayjs from "dayjs";
+import dayjs from "../../utils/date";
 import { externalApi } from "../../api/client";
 import { endpoints } from "../../config";
 import { DatePicker, ConfigProvider } from "antd";
@@ -135,14 +134,9 @@ export default function Disconnect() {
   };
 
   const formatLocalDateTime = (value) => {
-    const date = DateTime.fromISO(value || "");
-    if (!date.isValid) return "";
-    const local = date.toLocal().c;
-    const dd = local.day < 10 ? "0" + local.day : local.day;
-    const mm = local.month < 10 ? "0" + local.month : local.month;
-    const hh = local.hour < 10 ? "0" + local.hour : local.hour;
-    const min = local.minute < 10 ? "0" + local.minute : local.minute;
-    return `${dd}.${mm}.${local.year} ${hh}:${min}`;
+    const date = dayjs(value || "");
+    if (!date.isValid()) return "";
+    return date.format("DD.MM.YYYY HH:mm");
   };
 
   const plannedDaysSet = new Set(plannedDays);

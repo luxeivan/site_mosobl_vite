@@ -29,7 +29,7 @@ export default function Certs() {
             target="_blank"
           >
             <div class="doc-line__wrap-icon">
-              <img src={jpg} alt="icon jpg" />
+              <img src={jpg} alt="icon jpg" loading="lazy" decoding="async"/>
             </div>
             <div class="doc-line__wrap-text">
               <span class="doc-line__name">
@@ -46,7 +46,7 @@ export default function Certs() {
             target="_blank"
           >
             <div class="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" />
+              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
             </div>
             <div class="doc-line__wrap-text">
               <span class="doc-line__name">
@@ -64,7 +64,7 @@ export default function Certs() {
             target="_blank"
           >
             <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" />
+              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">

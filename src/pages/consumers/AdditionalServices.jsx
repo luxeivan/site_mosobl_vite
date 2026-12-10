@@ -5035,7 +5035,7 @@ export default function AdditionalServices() {
                     target="_blank"
                   >
                     <div className="doc-line__wrap-icon">
-                      <img src={pdf} alt="icon pdf" />
+                      <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
                     </div>
                     <div className="doc-line__wrap-text">
                       <span className="doc-line__name">
@@ -5053,7 +5053,7 @@ export default function AdditionalServices() {
                     target="_blank"
                   >
                     <div className="doc-line__wrap-icon">
-                      <img src={pdf} alt="icon pdf" />
+                      <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
                     </div>
                     <div className="doc-line__wrap-text">
                       <span className="doc-line__name">
@@ -5071,7 +5071,7 @@ export default function AdditionalServices() {
                     target="_blank"
                   >
                     <div className="doc-line__wrap-icon">
-                      <img src={pdf} alt="icon pdf" />
+                      <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
                     </div>
                     <div className="doc-line__wrap-text">
                       <span className="doc-line__name">
@@ -5090,7 +5090,7 @@ export default function AdditionalServices() {
                     target="_blank"
                   >
                     <div className="doc-line__wrap-icon">
-                      <img src={pdf} alt="icon pdf" />
+                      <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
                     </div>
                     <div className="doc-line__wrap-text">
                       <span className="doc-line__name">
@@ -5108,7 +5108,7 @@ export default function AdditionalServices() {
                     target="_blank"
                   >
                     <div className="doc-line__wrap-icon">
-                      <img src={pdf} alt="icon pdf" />
+                      <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
                     </div>
                     <div className="doc-line__wrap-text">
                       <span className="doc-line__name">
@@ -5140,7 +5140,7 @@ export default function AdditionalServices() {
                           target="_blank"
                         >
                           <div className="doc-line__wrap-icon">
-                            <img src={docx} alt="icon docx" />
+                            <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
                           </div>
                           <div className="doc-line__wrap-text">
                             <span className="doc-line__name">
@@ -5237,7 +5237,7 @@ export default function AdditionalServices() {
                           target="_blank"
                         >
                           <div className="doc-line__wrap-icon">
-                            <img src={docx} alt="icon docx" />
+                            <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
                           </div>
                           <div className="doc-line__wrap-text">
                             <span className="doc-line__name">
@@ -5917,7 +5917,7 @@ export default function AdditionalServices() {
             target="_blank"
           >
             <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" />
+              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">

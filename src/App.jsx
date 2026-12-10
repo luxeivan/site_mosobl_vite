@@ -6,62 +6,71 @@ import Footer from "./components/Footer";
 import RouteMeta from "./components/RouteMeta/RouteMeta";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Main from "./pages/Main";
-import Contact from "./pages/Contact";
-import InformationDisclosures from "./pages/InformationDisclosures/InformationDisclosures";
-import InformationDisclosuresItem from "./pages/InformationDisclosures/InformationDisclosuresItem";
-import Filials from "./pages/Filials";
-import Filial from "./pages/Filial";
-import About from "./pages/About";
-import History from "./pages/History";
-import Goals from "./pages/Goals";
-import MainDirections from "./pages/MainDirections";
-import Recuisites from "./pages/Recuisites";
-import AntiCorruption from "./pages/AntiCorruption";
-import AntiCorruptionNew from "./pages/AntiCorruptionNew/AntiCorruptionNew";
-import Certs from "./pages/Certs/Certs";
-import Gardeners from "./pages/Gardeners";
-import ContactForMedia from "./pages/ContactForMedia";
-import News from "./pages/News";
-import News2 from "./pages/News2";
-import NewsDetail from "./pages/NewsDetail";
-import Consumers from "./pages/Consumers";
-import Territory from "./pages/consumers/Territory";
-import AdditionalServices from "./pages/consumers/AdditionalServices/AdditionalServices";
-import ServicePassports from "./pages/consumers/ServicePassports";
 import Page404 from "./pages/Page404";
-import TechnologicalConnection from "./pages/consumers/TechnologicalConnection";
-import ElectricityAccounting from "./pages/consumers/ElectricityAccounting";
-import PlannedOutages from "./pages/consumers/PlannedOutages";
-import CustomerService from "./pages/consumers/CustomerService";
-import RegulatoryLegalActs from "./pages/consumers/RegulatoryLegalActs";
-import ConsolidationOfElectric from "./pages/consumers/ConsolidationOfElectric";
-import ChargingStations from "./pages/consumers/ChargingStations";
-import SaleOfItems from "./pages/consumers/SaleOfItems";
-import AttentionFraud from "./pages/consumers/AttentionFraud";
-import { useEffect } from "react";
-import CreditRating from "./pages/CreditRating";
-import ProductionPrograms from "./pages/consumers/ProductionPrograms";
-import ProductionPrograms2024 from "./pages/consumers/ProductionPrograms2024";
-import SpecialProjects from "./pages/SpecialProjects/SpecialProjects";
+import { lazy, Suspense, useEffect } from "react";
 import GosuslugiBanner from "./components/GosuslugiBanner";
-import SecretDisconnect from "./components/Disconnect/SecretDisconnect";
-import EventDetails from "./pages/SpecialProjects/EventDetails";
-import InformationOnBonds from "./pages/InformationOnBonds";
-import Vacancies from "./pages/Vacancy/Vacancies";
-import Investors from "./pages/Investors/Investors";
-import InvestorDetail from "./pages/Investors/InvestorDetail";
-import CompanyRatings from "./pages/InformationDisclosures/CompanyRatings/CompanyRatings";
-import CompanyRatingsExpert from "./pages/InformationDisclosures/CompanyRatings/CompanyRatingsExpert";
-import Universities from "./pages/Vacancy/Practice/Universities";
-import VacanciesTwo from "./pages/Vacancy/VacanciesTwo";
-import ProductionPrograms2025 from "./pages/consumers/ProductionPrograms2025";
-import Test from "./pages/Test/Test";
-import TwentyYears from "./pages/TwentyYears/TwentyYears";
-import TerritoryOfService from "./pages/consumers/TerritoryOfService/TerritoryOfService";
-import PassportsCommercialServices from "./pages/consumers/AdditionalServices/PassportsCommercialServices";
 import Cookie from "./components/Cookie";
-import { CookiesProvider, useCookies } from 'react-cookie'
-import RobotAssistant from "./components/RobotAssistant/RobotAssistant";
+import { CookiesProvider } from 'react-cookie'
+
+// Страницы грузятся по требованию: каждая — отдельный чанк
+const Contact = lazy(() => import("./pages/Contact"));
+const InformationDisclosuresItem = lazy(() => import("./pages/InformationDisclosures/InformationDisclosuresItem"));
+const Filials = lazy(() => import("./pages/Filials"));
+const Filial = lazy(() => import("./pages/Filial"));
+const About = lazy(() => import("./pages/About"));
+const History = lazy(() => import("./pages/History"));
+const Goals = lazy(() => import("./pages/Goals"));
+const MainDirections = lazy(() => import("./pages/MainDirections"));
+const Recuisites = lazy(() => import("./pages/Recuisites"));
+const AntiCorruption = lazy(() => import("./pages/AntiCorruption"));
+const AntiCorruptionNew = lazy(() => import("./pages/AntiCorruptionNew/AntiCorruptionNew"));
+const Certs = lazy(() => import("./pages/Certs/Certs"));
+const Gardeners = lazy(() => import("./pages/Gardeners"));
+const ContactForMedia = lazy(() => import("./pages/ContactForMedia"));
+const News2 = lazy(() => import("./pages/News2"));
+const NewsDetail = lazy(() => import("./pages/NewsDetail"));
+const Consumers = lazy(() => import("./pages/Consumers"));
+const AdditionalServices = lazy(() => import("./pages/consumers/AdditionalServices/AdditionalServices"));
+const ServicePassports = lazy(() => import("./pages/consumers/ServicePassports"));
+const TechnologicalConnection = lazy(() => import("./pages/consumers/TechnologicalConnection"));
+const ElectricityAccounting = lazy(() => import("./pages/consumers/ElectricityAccounting"));
+const PlannedOutages = lazy(() => import("./pages/consumers/PlannedOutages"));
+const CustomerService = lazy(() => import("./pages/consumers/CustomerService"));
+const RegulatoryLegalActs = lazy(() => import("./pages/consumers/RegulatoryLegalActs"));
+const ConsolidationOfElectric = lazy(() => import("./pages/consumers/ConsolidationOfElectric"));
+const ChargingStations = lazy(() => import("./pages/consumers/ChargingStations"));
+const SaleOfItems = lazy(() => import("./pages/consumers/SaleOfItems"));
+const AttentionFraud = lazy(() => import("./pages/consumers/AttentionFraud"));
+const CreditRating = lazy(() => import("./pages/CreditRating"));
+const ProductionPrograms = lazy(() => import("./pages/consumers/ProductionPrograms"));
+const ProductionPrograms2024 = lazy(() => import("./pages/consumers/ProductionPrograms2024"));
+const SpecialProjects = lazy(() => import("./pages/SpecialProjects/SpecialProjects"));
+const SecretDisconnect = lazy(() => import("./components/Disconnect/SecretDisconnect"));
+const EventDetails = lazy(() => import("./pages/SpecialProjects/EventDetails"));
+const InformationOnBonds = lazy(() => import("./pages/InformationOnBonds"));
+const Vacancies = lazy(() => import("./pages/Vacancy/Vacancies"));
+const Investors = lazy(() => import("./pages/Investors/Investors"));
+const InvestorDetail = lazy(() => import("./pages/Investors/InvestorDetail"));
+const CompanyRatings = lazy(() => import("./pages/InformationDisclosures/CompanyRatings/CompanyRatings"));
+const CompanyRatingsExpert = lazy(() => import("./pages/InformationDisclosures/CompanyRatings/CompanyRatingsExpert"));
+const Universities = lazy(() => import("./pages/Vacancy/Practice/Universities"));
+const VacanciesTwo = lazy(() => import("./pages/Vacancy/VacanciesTwo"));
+const ProductionPrograms2025 = lazy(() => import("./pages/consumers/ProductionPrograms2025"));
+const Test = lazy(() => import("./pages/Test/Test"));
+const TwentyYears = lazy(() => import("./pages/TwentyYears/TwentyYears"));
+const TerritoryOfService = lazy(() => import("./pages/consumers/TerritoryOfService/TerritoryOfService"));
+const PassportsCommercialServices = lazy(() => import("./pages/consumers/AdditionalServices/PassportsCommercialServices"));
+const RobotAssistant = lazy(() => import("./components/RobotAssistant/RobotAssistant"));
+
+/** Заглушка на время загрузки чанка страницы. */
+function RouteFallback() {
+  return (
+    <div className="route-fallback" role="status" aria-live="polite">
+      <span className="route-fallback__spinner" />
+      <span className="route-fallback__text">Загрузка…</span>
+    </div>
+  );
+}
 
 function App() {
   useEffect(() => {
@@ -77,7 +86,8 @@ function App() {
         <BrowserRouter>
           <RouteMeta />
           <Header />
-          <Routes>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
             <Route path="/" element={<Main />} />
             <Route path="/contact" element={<Contact />} />
             <Route
@@ -174,7 +184,8 @@ function App() {
             <Route path="/20years" element={<TwentyYears />} />
             <Route path="/universities" element={<Universities />} />
             <Route path="/*" element={<Page404 />} />
-          </Routes>
+            </Routes>
+          </Suspense>
           <RobotAssistant/>
           <GosuslugiBanner />
           <Footer />

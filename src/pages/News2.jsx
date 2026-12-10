@@ -295,7 +295,7 @@ function SocialBlock() {
         {SOCIAL_LINKS.map((link) => (
           <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
             <span className={styles.socialIconWrap}>
-              <img src={link.icon} alt="" className={styles.socialIcon} />
+              <img src={link.icon} alt="" className={styles.socialIcon} loading="lazy" decoding="async"/>
             </span>
             <span>{link.title}</span>
           </a>

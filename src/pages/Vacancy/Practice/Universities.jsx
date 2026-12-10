@@ -174,6 +174,8 @@ export default function Universities() {
                     src={uni.logo}
                     alt={uni.name}
                     style={{ maxHeight: 200, objectFit: "contain" }}
+                    loading="lazy"
+                    decoding="async"
                   />
                 }
               >

@@ -12,7 +12,7 @@ export default function MDMain() {
               <picture>
                 <source srcSet={transferEnergy} type="image/webp" />
                 <source srcSet={transferEnergy} type="image/png" />
-                <img className="positions-post__img" src={transferEnergy} alt="Передача электроэнергии" title="Передача электроэнергии" />
+                <img className="positions-post__img" src={transferEnergy} alt="Передача электроэнергии" title="Передача электроэнергии" loading="lazy" decoding="async"/>
               </picture>
             </div>
             <div className="block-info__wrap-text">
@@ -24,7 +24,7 @@ export default function MDMain() {
               <picture>
                 <source srcSet={repairs} type="image/webp" />
                 <source srcSet={repairs} type="image/png" />
-                <img className="positions-post__img" src={repairs} alt="Передача электроэнергии" title="Передача электроэнергии" />
+                <img className="positions-post__img" src={repairs} alt="Передача электроэнергии" title="Передача электроэнергии" loading="lazy" decoding="async"/>
               </picture>
             </div>
             <div className="block-info__wrap-text">
@@ -42,7 +42,7 @@ export default function MDMain() {
               <picture>
                 <source srcSet={connection} type="image/webp" />
                 <source srcSet={connection} type="image/png" />
-                <img className="positions-post__img" src={connection} alt="Передача электроэнергии" title="Передача электроэнергии" />
+                <img className="positions-post__img" src={connection} alt="Передача электроэнергии" title="Передача электроэнергии" loading="lazy" decoding="async"/>
               </picture>
             </div>
             <div className="block-info__wrap-text">

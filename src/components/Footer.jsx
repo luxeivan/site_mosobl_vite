@@ -50,6 +50,8 @@ export default function Footer() {
                 className="sm-icon"
                 src={imgd207b8fbfd66032909fbe79073f45685}
                 alt="icon"
+                loading="lazy"
+                decoding="async"
               />
               <span className="sm-text">
                 Горячая линия «Мособлэнерго» По вопросам аварийных отключений и
@@ -68,6 +70,8 @@ export default function Footer() {
                 className="sm-icon"
                 src={imgd207b8fbfd66032909fbe79073f45685}
                 alt="icon"
+                loading="lazy"
+                decoding="async"
               />
               <span className="sm-text">
                 Технологическое присоединение Консультации по вопросам
@@ -154,6 +158,8 @@ export default function Footer() {
                   className="footer-link-kompany__logo"
                   src={gerb}
                   alt="Герб"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <a
                   className="footer-link-kompany__link"
@@ -190,6 +196,8 @@ export default function Footer() {
                         className="social__icon"
                         src={img34512673ce61b0db299f7e2405ac60e9}
                         alt="Вконтакте"
+                        loading="lazy"
+                        decoding="async"
                       />
                     </a>
                   </li>
@@ -205,6 +213,8 @@ export default function Footer() {
                         className="social__icon"
                         src={img7ad387832d629a52c87195d9cb795e3c}
                         alt="Одноклассники"
+                        loading="lazy"
+                        decoding="async"
                       />
                     </a>
                   </li>
@@ -220,6 +230,8 @@ export default function Footer() {
                         className="social__icon"
                         src={img639bae9c47ff56a3f33bc8f8b49a4e9b}
                         alt="Telegram"
+                        loading="lazy"
+                        decoding="async"
                       />
                     </a>
                   </li>
@@ -235,6 +247,8 @@ export default function Footer() {
                         className="social-list__icon"
                         src={max_white}
                         alt="Max"
+                        loading="lazy"
+                        decoding="async"
                       />
                     </a>
                   </li>

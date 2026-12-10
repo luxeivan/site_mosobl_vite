@@ -137,7 +137,7 @@ function DocCard({ name, meta, href }) {
         rel="noopener noreferrer"
         target="_blank"
       >
-        <img className={styles.docIcon} src={pdfIcon} alt="" />
+        <img className={styles.docIcon} src={pdfIcon} alt="" loading="lazy" decoding="async"/>
         <span>
           <span className={styles.docName}>{name}</span>
           <span className={styles.docMeta}>{meta}</span>
@@ -209,7 +209,7 @@ export default function AntiCorruptionNew() {
                   конфиденциальность гарантируем.
                 </p>
                 <a className={styles.hotlineEmail} href={`mailto:${EMAIL}`}>
-                  <img src={iconMail} alt="" />
+                  <img src={iconMail} alt="" loading="lazy" decoding="async"/>
                   {EMAIL}
                 </a>
               </aside>
@@ -255,6 +255,8 @@ export default function AntiCorruptionNew() {
                         className={styles.topicIcon}
                         src={topic.icon}
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                       />
                       <span className={styles.topicTitle}>{topic.title}</span>
                     </li>
@@ -269,6 +271,8 @@ export default function AntiCorruptionNew() {
                         className={styles.contactIcon}
                         src={iconPhone}
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                       />
                       <span>
                         <span className={styles.contactLabel}>
@@ -287,6 +291,8 @@ export default function AntiCorruptionNew() {
                         className={styles.contactIcon}
                         src={iconMail}
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                       />
                       <span>
                         <span className={styles.contactLabel}>По e-mail</span>

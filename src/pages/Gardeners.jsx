@@ -31,7 +31,7 @@ export default function Gardeners() {
             <span class="vacancies-block__text">Найдите Вашу организацию в перечне</span>
             <a class="doc-line" href={`${addressServer}/uploads/076eb27750fed478b7a8027d4e2c38c8_4a72fa71c4.xlsx?updated_at=2022-10-28T11:51:48.697Z`} download="">
               <div class="doc-line__wrap-icon">
-                <img src={xlsx} alt="icon xlsx" />
+                <img src={xlsx} alt="icon xlsx" loading="lazy" decoding="async"/>
               </div>
               <div class="doc-line__wrap-text">
                 <span class="doc-line__name">Перечень некоммерческих объединений граждан</span>
@@ -49,7 +49,7 @@ export default function Gardeners() {
             <span class="vacancies-block__text">одновременное выполнение всех условий</span>
             <a class="doc-line" href={`${addressServer}/uploads/2930f690e9ab6f81b1fabf3b308302f1_236dba3260.docx?updated_at=2022-10-28T11:51:48.250Z`} download="">
               <div class="doc-line__wrap-icon">
-                <img src={docx} alt="icon docx" />
+                <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
               </div>
               <div class="doc-line__wrap-text">
                 <span class="doc-line__name">Условия передачи сетей</span>
@@ -67,7 +67,7 @@ export default function Gardeners() {
             <span class="vacancies-block__text">соберите максимальное количество документов из перечня</span>
             <a class="doc-line" href={`${addressServer}/uploads/37cb6a61075931ba8d7434571fbb78a6_e9167ca131.docx?updated_at=2022-10-28T11:51:48.052Z`} download="">
               <div class="doc-line__wrap-icon">
-                <img src={docx} alt="icon docx" />
+                <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
               </div>
               <div class="doc-line__wrap-text">
                 <span class="doc-line__name">Перечень документов</span>
@@ -85,7 +85,7 @@ export default function Gardeners() {
             <span class="vacancies-block__text">по прилагаемой форме с приложением документов</span>
             <a class="doc-line" href={`${addressServer}/uploads/9c1677d5da28d5ba207427f4ed69922c_27ef2d4556.docx?updated_at=2022-10-28T11:51:47.633Z`} download="">
               <div class="doc-line__wrap-icon">
-                <img src={docx} alt="icon docx" />
+                <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
               </div>
               <div class="doc-line__wrap-text">
                 <span class="doc-line__name">Форма обращения</span>
@@ -94,7 +94,7 @@ export default function Gardeners() {
             </a>
             <a class="doc-line" href={`${addressServer}/uploads/0fecad9bbfea32d99dab1d6a46d8a333_23f15aa0a4.docx?updated_at=2022-10-28T11:51:47.536Z`} download="">
               <div class="doc-line__wrap-icon">
-                <img src={docx} alt="icon docx" />
+                <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
               </div>
               <div class="doc-line__wrap-text">
                 <span class="doc-line__name">Способ представления документов</span>
@@ -123,7 +123,7 @@ export default function Gardeners() {
             </span>
             <a class="doc-line" href={`${addressServer}/uploads/58071ac9efcda88e2e523bd6dc10cd94_c37d3498f9.doc?updated_at=2022-10-28T11:51:48.481Z`} download="">
               <div class="doc-line__wrap-icon">
-                <img src={doc} alt="icon doc" />
+                <img src={doc} alt="icon doc" loading="lazy" decoding="async"/>
               </div>
               <div class="doc-line__wrap-text">
                 <span class="doc-line__name">Заключение договора.doc</span>
@@ -132,7 +132,7 @@ export default function Gardeners() {
             </a>
             <a class="doc-line" href={`${addressServer}/uploads/7c06e5a1b4f87fda9fda6ad439663c8a_776ab83838.docx?updated_at=2022-10-28T11:51:47.836Z`} download="">
               <div class="doc-line__wrap-icon">
-                <img src={docx} alt="icon docx" />
+                <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
               </div>
               <div class="doc-line__wrap-text">
                 <span class="doc-line__name">Мотивированный отказ</span>
@@ -148,7 +148,7 @@ export default function Gardeners() {
         {result.map((item,index)=>
             <li  key={index}>
             <p style={{ display: "flex", alignItems: "center" }}>
-              {/* <img src={checkIcon} style={{ marginRight: "10px" }} /> */}
+              {/* <img src={checkIcon} style={{ marginRight: "10px" }} loading="lazy" decoding="async"/> */}
               {item}
             </p>
           </li>)}

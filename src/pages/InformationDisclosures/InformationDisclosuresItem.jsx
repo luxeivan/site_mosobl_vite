@@ -142,6 +142,8 @@ export default function InformationDisclosuresItem() {
                                   <img
                                     src={type[item.type]}
                                     alt={`icon ${item.type}`}
+                                    loading="lazy"
+                                    decoding="async"
                                   />
                                 </div>
                                 <div className="doc-line__wrap-text">

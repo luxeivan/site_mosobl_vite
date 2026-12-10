@@ -384,7 +384,7 @@ export default function Territory() {
           </button>
           {/* <a className="doc-line" href={`${addressServer}/uploads/4327781bb104dac248633e279f302619_29561a75e9.xlsx?updated_at=2022-11-03T07:14:20.680Z`} download="" rel="noopener noreferrer" target="_blank" >
             <div className="doc-line__wrap-icon">
-              <img src={xlsxPic} alt="icon xlsx" />
+              <img src={xlsxPic} alt="icon xlsx" loading="lazy" decoding="async"/>
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">Перечень потребителей АО "Мособлэнерго"</span>

@@ -14,7 +14,7 @@ export default function TCPasportService() {
           target="_blank"
         >
           <div className="doc-line__wrap-icon">
-            <img src={docx} alt="icon docx" />
+            <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
           </div>
           <div className="doc-line__wrap-text">
             <span className="doc-line__name">Паспорт услуги до 150 кВт</span>
@@ -29,7 +29,7 @@ export default function TCPasportService() {
           target="_blank"
         >
           <div className="doc-line__wrap-icon">
-            <img src={docx} alt="icon docx" />
+            <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
           </div>
           <div className="doc-line__wrap-text">
             <span className="doc-line__name">
@@ -46,7 +46,7 @@ export default function TCPasportService() {
           target="_blank"
         >
           <div className="doc-line__wrap-icon">
-            <img src={docx} alt="icon docx" />
+            <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
           </div>
           <div className="doc-line__wrap-text">
             <span className="doc-line__name">Паспорт услуги свыше 670 кВт</span>
@@ -61,7 +61,7 @@ export default function TCPasportService() {
           target="_blank"
         >
           <div className="doc-line__wrap-icon">
-            <img src={docx} alt="icon docx" />
+            <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
           </div>
           <div className="doc-line__wrap-text">
             <span className="doc-line__name">
@@ -78,7 +78,7 @@ export default function TCPasportService() {
           target="_blank"
         >
           <div className="doc-line__wrap-icon">
-            <img src={docx} alt="icon docx" />
+            <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
           </div>
           <div className="doc-line__wrap-text">
             <span className="doc-line__name">
@@ -95,7 +95,7 @@ export default function TCPasportService() {
           target="_blank"
         >
           <div className="doc-line__wrap-icon">
-            <img src={docx} alt="icon docx" />
+            <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
           </div>
           <div className="doc-line__wrap-text">
             <span className="doc-line__name">Паспорт услуги временное ТП</span>
@@ -110,7 +110,7 @@ export default function TCPasportService() {
           target="_blank"
         >
           <div className="doc-line__wrap-icon">
-            <img src={docx} alt="icon docx" />
+            <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
           </div>
           <div className="doc-line__wrap-text">
             <span className="doc-line__name">

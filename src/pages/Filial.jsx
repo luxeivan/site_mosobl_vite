@@ -81,7 +81,7 @@ export default function Filial() {
                         <div className="positions-post__wrapper">
                           <div className="positions-post__up">
                             <div className="positions-post__wrap-image">
-                              <img src={man} alt="Man" title="" />
+                              <img src={man} alt="Man" title="" loading="lazy" decoding="async"/>
                             </div>
                           </div>
                           <div className="positions-post__down">

@@ -50,7 +50,7 @@ export default function TCAboutApplications() {
             target="_blank"
           >
             <div className="doc-line__wrap-icon">
-              {file.icon && <img src={file.icon} alt={`icon ${file.ext}`} />}
+              {file.icon && <img src={file.icon} alt={`icon ${file.ext}`} loading="lazy" decoding="async"/>}
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">{file.name}</span>

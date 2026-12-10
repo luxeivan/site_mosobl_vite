@@ -16,6 +16,8 @@ export default function TCMain() {
               <img
                 src={img39183659301ae48cbce79c02699311ba}
                 alt="Контакт-центр"
+                loading="lazy"
+                decoding="async"
               />
             </picture>
           </div>
@@ -57,6 +59,8 @@ export default function TCMain() {
               <img
                 src={imgc9aa4799530f04b8ca426ca7cbc50628}
                 alt="Портал потребителя"
+                loading="lazy"
+                decoding="async"
               />
             </picture>
           </div>
@@ -86,6 +90,8 @@ export default function TCMain() {
               <img
                 src={imgb1c9f93332b6312256a7f804cf1f0a27}
                 alt="Портал Государственных и муниципальных услуг Московской области"
+                loading="lazy"
+                decoding="async"
               />
             </picture>
           </div>
@@ -117,7 +123,7 @@ export default function TCMain() {
             target="_blank"
           >
             <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" />
+              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">

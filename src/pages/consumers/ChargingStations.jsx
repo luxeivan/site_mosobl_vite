@@ -171,7 +171,7 @@ export default React.memo(function ChargingStations() {
             </div>
           </ConfigProvider>
           {/* <p style={{ textAlign: "center" }}>
-              <img alt="быстрый способ зарядить автомобиль" src={`${addressServer}/uploads/24b2a02a593a04f610f047315a9c21f0_2c1a9efef7.jpg?updated_at=2022-11-14T11:45:15.654Z`} title="Слайд1.jpg" />
+              <img alt="быстрый способ зарядить автомобиль" src={`${addressServer}/uploads/24b2a02a593a04f610f047315a9c21f0_2c1a9efef7.jpg?updated_at=2022-11-14T11:45:15.654Z`} title="Слайд1.jpg" loading="lazy" decoding="async"/>
               </p> */}
           {/* <div className="charging-app">
             <div className="charging-app__item">
@@ -183,6 +183,8 @@ export default React.memo(function ChargingStations() {
                   "/uploads/1_Registracziya_718f4f32c4.png?updated_at=2023-07-31T06:34:10.423Z"
                 }
                 alt="1. Регистрация"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="charging-app__item">
@@ -194,6 +196,8 @@ export default React.memo(function ChargingStations() {
                   "/uploads/2_Vybor_stanczii_114ea0584e.png?updated_at=2023-07-31T06:34:11.965Z"
                 }
                 alt="2. Выбор станции"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="charging-app__item">
@@ -205,6 +209,8 @@ export default React.memo(function ChargingStations() {
                   "/uploads/3_Privyazka_karty_f3ea621b1f.png?updated_at=2023-07-31T06:34:10.679Z"
                 }
                 alt="3. Привязка карты"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="charging-app__item">
@@ -216,6 +222,8 @@ export default React.memo(function ChargingStations() {
                   "/uploads/4_Zaryadka_3c5ec28cf2.png?updated_at=2023-07-31T06:34:11.999Z"
                 }
                 alt="4. Зарядка"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="charging-app__item">
@@ -227,6 +235,8 @@ export default React.memo(function ChargingStations() {
                   "/uploads/5_Uvedomleniya_79d3dfb7d1.png?updated_at=2023-07-31T06:34:12.115Z"
                 }
                 alt="5. Уведомления"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="charging-app__item">
@@ -238,6 +248,8 @@ export default React.memo(function ChargingStations() {
                   "/uploads/6_Informacziya_o_stanczii_47927d3aa1.png?updated_at=2023-07-31T06:34:12.261Z"
                 }
                 alt="6. Информация"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="charging-app__item">
@@ -249,6 +261,8 @@ export default React.memo(function ChargingStations() {
                   "/uploads/7_Vybor_rezhima_zaryadki_736cfe9034.png?updated_at=2023-07-31T06:34:11.662Z"
                 }
                 alt="7. Режим зарядки"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="charging-app__item">
@@ -260,6 +274,8 @@ export default React.memo(function ChargingStations() {
                   "/uploads/8_Menyu_a78731c4eb.png?updated_at=2023-07-31T06:34:12.044Z"
                 }
                 alt="8. Меню"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div> */}
@@ -271,6 +287,8 @@ export default React.memo(function ChargingStations() {
               style={{ display: "inline", maxWidth: "100%" }}
               alt="Фотографии ЭЗС установленные в «Умных опорах» мощностью 3,5 кВт.jpg"
               src={`${addressServer}/uploads/0f0e752c1bfd77fadde51f5442e9f82e_bb9c8150a5.jpg?updated_at=2022-11-14T11:45:14.960Z`}
+              loading="lazy"
+              decoding="async"
             />
           </p>
           <h3 className="charging__title">
@@ -281,6 +299,8 @@ export default React.memo(function ChargingStations() {
               style={{ display: "inline", maxWidth: "100%" }}
               alt="Фотографии отдельностоящих ЭЗС 3,5 кВт.jpg"
               src={`${addressServer}/uploads/7fec8b6dd87ab98a2c9daaaef4d71c94_73156842c3.jpg?updated_at=2022-11-14T11:45:15.167Z`}
+              loading="lazy"
+              decoding="async"
             />
           </p>
           <h3 className="charging__title">
@@ -291,6 +311,8 @@ export default React.memo(function ChargingStations() {
               style={{ display: "inline", maxWidth: "100%" }}
               alt="Фотографии отдельностоящих ЭЗС 22 кВт.jpg"
               src={`${addressServer}/uploads/85efa49946a258785d2db9365a2f0805_ac74800947.jpg?updated_at=2022-11-14T11:45:15.345Z`}
+              loading="lazy"
+              decoding="async"
             />
           </p>
         </div>
@@ -303,7 +325,7 @@ export default React.memo(function ChargingStations() {
             target="_blank"
           >
             <div className="doc-line__wrap-icon">
-              <img src={docx} alt="icon docx" />
+              <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
             </div>
             <div className="doc-line__wrap-text">
               <span className="doc-line__name">Часто задаваемые вопросы</span>
