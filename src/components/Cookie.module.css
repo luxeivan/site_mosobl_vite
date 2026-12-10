@@ -1,0 +1,76 @@
+/* Плашка согласия на cookie: низкая, по левому нижнему краю, не перекрывает
+   основное действие на мобильном. */
+.banner {
+  position: fixed;
+  z-index: 500;
+  left: 20px;
+  bottom: 20px;
+  max-width: 420px;
+  padding: 18px 20px;
+  background: var(--color-brand);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(var(--color-ink-rgb), 0.24);
+}
+
+.text {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.accept,
+.decline {
+  padding: 10px 18px;
+  font-size: 14px;
+  line-height: 20px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.accept {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.accept:hover {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+/* «Отклонить» — не менее заметная цель, но не конкурирует с согласием */
+.decline {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  font-weight: 400;
+}
+
+.decline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+    padding: 14px 16px;
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+}
