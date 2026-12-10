@@ -2,10 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import dayjs from "../../utils/date";
 import { externalApi } from "../../api/client";
 import { endpoints } from "../../config";
-import { DatePicker, ConfigProvider } from "antd";
-import locale from "antd/es/locale/ru_RU";
-// import DatePicker from "react-date-picker";
-import "react-date-picker/dist/DatePicker.css";
+import { DatePicker } from "antd";
 import { handleActivationKey } from "../../utils/accordion";
 
 // Временно отключено по задаче 2026-08-11: карта плановых и кнопки "Показать на карте".
@@ -169,7 +166,6 @@ export default function Disconnect() {
   return (
     <div className="disconnect">
       <span style={{ fontWeight: 700 }}>Дата отключений: </span>
-      <ConfigProvider locale={locale}>
         <DatePicker
           onChange={(value) => {
             const nextDate = value || dayjs();
@@ -186,7 +182,6 @@ export default function Disconnect() {
           format={"DD.MM.YYYY"}
           cellRender={renderCalendarCell}
         />
-      </ConfigProvider>
 
       {/* Большая карта плановых отключений временно отключена (задача 2026-08-11).
           При включении делать на src/components/Map/MapView — Яндекс.Карты убраны с сайта. */}

@@ -94,8 +94,9 @@ public/              favicon, manifest.json, robots.txt, 20years/pages/
 Страницы подключаются через `React.lazy` + `Suspense` (`src/App.jsx`) — каждая в своём чанке.
 Новую страницу добавлять так же; тяжёлые виджеты (карты, таблицы) не импортировать в общие компоненты.
 
-Даты — только через `src/utils/date.js` (настроенный `dayjs`), `luxon`/`date-fns` не использовать
-(`date-fns` остался только для локали `react-datepicker` в `SecretDisconnect`).
+Даты — только через `src/utils/date.js` (настроенный `dayjs`, локаль `ru`). `luxon`, `date-fns`,
+`react-datepicker`, `react-date-picker` из проекта удалены — не возвращать. Выбор даты — `antd DatePicker`
+(работает с `dayjs`-значениями, локаль задана глобально).
 
 Все адреса — в `src/config.js`: `addressServer` (Strapi), `chargingAddressServer` (ЭЗС) и `endpoints`
 (плановые/аварийные отключения, счётчик абонентов, вебхук ИИ-помощника). Значения читаются из
@@ -146,6 +147,29 @@ HTTP-запросы — только через `src/api/client.js`: `api` / `st
   его гасить через `outline: none`.
 - Проверка: `agentDialog/check-a11y.mjs` (рабочий скрипт, в git не попадает) — skip-link, `main`,
   Enter/Space на бургере/аккордеонах/подвале, `aria-expanded`, `scope` у `th`, контраст.
+
+## antd: что берём, что нет
+
+Официальная политика (согласована с заказчиком): **antd — слой поведения, а не конструктор вёрстки.**
+Оформление (цвета, шрифты, отступы, вид карточек и списков) — свои CSS-модули на токенах бренда.
+
+| Слой | antd | свои CSS-модули |
+|---|---|---|
+| Поведение: фокус-трап, клавиатура, валидация, пагинация, сортировка, загрузка файлов | ✅ | ❌ |
+| Оформление: цвета, шрифты, радиусы, отступы, «вид» блока | ❌ (только токены) | ✅ |
+
+**Берём:** `Modal`, `Drawer`, `Form` + поля, `Table`, `Select`, `DatePicker`, `Upload`, `Segmented`, `Tabs`,
+`Collapse`, `Checkbox/Radio/Switch`, `Tooltip/Popconfirm`, `message/notification`, `Spin`, `Pagination`,
+`ConfigProvider` + `theme`.
+
+**Не берём в новом коде:** `Typography` (→ `<p>`/`<h2>` + класс), `Flex`/`Space`/`Row`/`Col` (→ CSS в модуле),
+`Card` (→ свой `.card`), `Image` (→ `<img>`), `List` (→ своя разметка), `Grid.useBreakpoint` (→ медиа-запросы).
+
+Уже написанное на `Typography`/`Flex` не переписываем — трогаем только если рядом правим.
+
+`ConfigProvider` **один** — в `src/main.jsx`, локаль и токены в `src/theme/antd.js`. Свои `ConfigProvider`
+в страницах не добавлять (раньше их было три с локалью — новые `DatePicker` без обёртки показывали
+английские месяцы).
 
 ## Стили и UI
 

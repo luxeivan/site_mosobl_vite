@@ -15,17 +15,7 @@ import img8 from "../../img/charging/8.png";
 import img9 from "../../img/charging/9.png";
 import img10 from "../../img/charging/10.png";
 import ElectricChargingStations from "../../components/ElectricChargingStations";
-import { ConfigProvider, Flex, Image, Typography } from "antd";
-import ruRU from 'antd/locale/ru_RU';
-
-// Создаём копию русского языка и меняем нужное поле
-const customLocale = {
-  ...ruRU,
-  Image: {
-    ...ruRU.Image,
-    preview: 'Посмотреть', // Заменяем стандартную подпись
-  },
-};
+import { Flex, Image, Typography } from "antd";
 
 const instalApp = [
   {
@@ -133,8 +123,6 @@ export default React.memo(function ChargingStations() {
           <div>
             <br />
           </div>
-          <ConfigProvider locale={customLocale}>
-
             <div>
               <h3 className="charging__title">
                 Удобное приложение для пользователей PUNKT E
@@ -169,7 +157,6 @@ export default React.memo(function ChargingStations() {
                 </Flex>
               </div>
             </div>
-          </ConfigProvider>
           {/* <p style={{ textAlign: "center" }}>
               <img alt="быстрый способ зарядить автомобиль" src={`${addressServer}/uploads/24b2a02a593a04f610f047315a9c21f0_2c1a9efef7.jpg?updated_at=2022-11-14T11:45:15.654Z`} title="Слайд1.jpg" loading="lazy" decoding="async"/>
               </p> */}

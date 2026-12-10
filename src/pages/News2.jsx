@@ -2,9 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import dayjs from "dayjs";
-import "dayjs/locale/ru";
-import { ConfigProvider, DatePicker, Modal, Spin } from "antd";
-import locale from "antd/es/locale/ru_RU";
+import { DatePicker, Modal, Spin } from "antd";
 import { LeftOutlined, PlayCircleFilled, RightOutlined } from "@ant-design/icons";
 import Lightbox from "yet-another-react-lightbox";
 import { Counter, Download, Fullscreen, Slideshow, Zoom } from "yet-another-react-lightbox/plugins";
@@ -462,7 +460,6 @@ export default function News2() {
               variant="poster"
               minItemsForArrows={4}
               action={
-                <ConfigProvider locale={locale}>
                   <DatePicker
                     className={styles.newsCalendar}
                     value={selectedNewsDate}
@@ -480,7 +477,6 @@ export default function News2() {
                     format="DD.MM.YYYY"
                     placeholder="Дата публикации"
                   />
-                </ConfigProvider>
               }
             />
             {selectedNewsDate && !visibleNewsItems.length && (
