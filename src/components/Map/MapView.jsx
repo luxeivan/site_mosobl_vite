@@ -209,9 +209,21 @@ export default function MapView({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return undefined;
 
+    // Балун: содержимое + кнопка закрытия
     const popupElement = document.createElement("div");
     popupElement.className = styles.popup;
-    popupContentRef.current = popupElement;
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = styles.popupClose;
+    closeButton.setAttribute("aria-label", "Закрыть");
+    closeButton.innerHTML = "&times;";
+
+    const popupContent = document.createElement("div");
+    popupContent.className = styles.popupContent;
+
+    popupElement.append(closeButton, popupContent);
+    popupContentRef.current = popupContent;
 
     const popup = new Overlay({
       element: popupElement,
@@ -221,6 +233,7 @@ export default function MapView({
       stopEvent: true,
     });
     popupRef.current = popup;
+    closeButton.addEventListener("click", () => popup.setPosition(undefined));
 
     // view задаём отдельно: при дублировании модулей ol (dev-оптимизация Vite)
     // проверка `instanceof View` внутри Map не срабатывает
@@ -314,6 +327,11 @@ export default function MapView({
       window.__olMaps = [...(window.__olMaps || []).filter(Boolean), map];
     }
 
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") popup.setPosition(undefined);
+    };
+    document.addEventListener("keydown", onKeyDown);
+
     // Колесо над картой не должно прокручивать страницу. OpenLayers гасит событие
     // только когда зум реально меняется (на границах minZoom/maxZoom — уже нет),
     // поэтому гасим сами.
@@ -323,6 +341,7 @@ export default function MapView({
 
     return () => {
       container.removeEventListener("wheel", stopWheel);
+      document.removeEventListener("keydown", onKeyDown);
       map.setTarget(undefined);
       map.dispose();
       mapRef.current = null;
