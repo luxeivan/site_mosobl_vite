@@ -3075,8 +3075,9 @@ button {
 }
 
 .first-screen-inner__container {
-  min-height: 648px;
-  padding: 170px 0;
+  /* высота картинки-хедера: заголовок + воздух, но не «пол экрана» */
+  min-height: 440px;
+  padding: 130px 0 80px;
   display: -webkit-box;
   display: -webkit-flex;
   display: -moz-box;
@@ -3100,19 +3101,19 @@ button {
 
 @media (max-width: 1500px) {
   .first-screen-inner__container {
-    min-height: 536px;
+    min-height: 400px;
   }
 }
 
 @media (max-width: 1100px) {
   .first-screen-inner__container {
-    min-height: 480px;
+    min-height: 360px;
   }
 }
 
 @media (max-width: 1023px) {
   .first-screen-inner__container {
-    min-height: 400px;
+    min-height: 320px;
   }
 }
 
@@ -10282,8 +10283,8 @@ button {
   }
 
   .first-screen-inner__container {
-    min-height: 536px;
-    padding: 160px 0 90px;
+    min-height: 400px;
+    padding: 130px 0 70px;
   }
 
   .page-grid__sidebar {
@@ -10444,7 +10445,7 @@ button {
   }
 
   .first-screen-inner__container {
-    min-height: 480px;
+    min-height: 340px;
   }
 
   .title-page {
@@ -11356,8 +11357,8 @@ button {
   }
 
   .first-screen-inner__container {
-    min-height: 400px;
-    padding: 100px 0 60px;
+    min-height: 330px;
+    padding: 110px 0 60px;
   }
 
   .block-info {
