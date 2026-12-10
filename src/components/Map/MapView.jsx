@@ -75,23 +75,88 @@ const labelStyle = (text, color = "#e37021") =>
     }),
   });
 
-/** Цвет кластера — самый частый цвет маркеров внутри. */
-const dominantColor = (members) => {
+/** Иконки кластеров держим в кэше: одна и та же композиция не перерисовывается. */
+const clusterIcons = {};
+const CLUSTER_ICON_SIZE = 40;
+
+/** Состав кластера: сколько точек каждого цвета. */
+const clusterComposition = (members) => {
   // имя Map занято классом карты OpenLayers — считаем обычным объектом
   const counts = {};
   members.forEach((member) => {
     const color = (member.get("marker") || {}).color;
     if (color) counts[color] = (counts[color] || 0) + 1;
   });
-  let color = "#e37021";
-  let max = 0;
-  Object.entries(counts).forEach(([value, count]) => {
-    if (count > max) {
-      max = count;
-      color = value;
+  return counts;
+};
+
+const pieSlice = (cx, cy, radius, from, to) => {
+  const large = to - from > Math.PI ? 1 : 0;
+  const x1 = cx + radius * Math.cos(from);
+  const y1 = cy + radius * Math.sin(from);
+  const x2 = cx + radius * Math.cos(to);
+  const y2 = cy + radius * Math.sin(to);
+  return `M${cx} ${cy}L${x1.toFixed(2)} ${y1.toFixed(2)}A${radius} ${radius} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z`;
+};
+
+/** Кружок-диаграмма: сектора по мощностям, в центре — количество станций. */
+const buildClusterIcon = (counts, total) => {
+  const size = CLUSTER_ICON_SIZE;
+  const c = size / 2;
+  const r = c - 2;
+  const entries = Object.entries(counts);
+  const fontSize = total > 999 ? 9 : total > 99 ? 10 : 12;
+
+  let slices = "";
+  if (entries.length === 1) {
+    slices = `<circle cx="${c}" cy="${c}" r="${r}" fill="${entries[0][0]}"/>`;
+  } else {
+    let angle = -Math.PI / 2;
+    slices = entries
+      .map(([color, count]) => {
+        const next = angle + (count / total) * 2 * Math.PI;
+        const slice = `<path d="${pieSlice(c, c, r, angle, next)}" fill="${color}" stroke="#ffffff" stroke-width="0.7"/>`;
+        angle = next;
+        return slice;
+      })
+      .join("");
+  }
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      <circle cx="${c}" cy="${c}" r="${r}" fill="#ffffff"/>
+      ${slices}
+      <circle cx="${c}" cy="${c}" r="${r * 0.62}" fill="#ffffff"/>
+      <text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central"
+            font-family="Arial, Helvetica, sans-serif" font-size="${fontSize}"
+            font-weight="600" fill="#3a4558">${total}</text>
+    </svg>`;
+
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+};
+
+const clusterStyle = (members) => {
+  const total = members.length;
+  const counts = clusterComposition(members);
+  const signature = `${total}|${Object.entries(counts)
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([color, count]) => `${color}:${count}`)
+    .join(",")}`;
+
+  if (!clusterIcons[signature]) {
+    // кэш не должен расти бесконечно при зуме
+    if (Object.keys(clusterIcons).length > 400) {
+      Object.keys(clusterIcons).forEach((key) => delete clusterIcons[key]);
     }
+    clusterIcons[signature] = buildClusterIcon(counts, total);
+  }
+
+  return new Style({
+    image: new Icon({
+      src: clusterIcons[signature],
+      imgSize: [CLUSTER_ICON_SIZE, CLUSTER_ICON_SIZE],
+      anchor: [0.5, 0.5],
+    }),
   });
-  return color;
 };
 
 const markerStyle = (marker = {}) => {
@@ -105,20 +170,6 @@ const markerStyle = (marker = {}) => {
   if (marker.label) return labelStyle(marker.label, marker.labelColor);
   return iconStyle();
 };
-
-const clusterStyle = (size, color = "#e37021") =>
-  new Style({
-    image: new Circle({
-      radius: size > 99 ? 19 : 16,
-      fill: new Fill({ color }),
-      stroke: new Stroke({ color: "#ffffff", width: 2 }),
-    }),
-    text: new Text({
-      text: String(size),
-      fill: new Fill({ color: "#ffffff" }),
-      font: "600 13px Oswald, Arial, sans-serif",
-    }),
-  });
 
 /**
  * Карта на OpenLayers (подложка OpenStreetMap) — замена Яндекс.Карт.
@@ -371,7 +422,7 @@ export default function MapView({
       style: (feature) => {
         const members = feature.get("features");
         if (useCluster && members && members.length > 1) {
-          return clusterStyle(members.length, dominantColor(members));
+          return clusterStyle(members);
         }
         const base = members?.[0] || feature;
         return markerStyle(base.get("marker") || { icon: base.get("icon") });
