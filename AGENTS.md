@@ -91,6 +91,12 @@ public/              favicon, manifest.json, robots.txt, 20years/pages/
 
 ## Данные и внешние сервисы
 
+Страницы подключаются через `React.lazy` + `Suspense` (`src/App.jsx`) — каждая в своём чанке.
+Новую страницу добавлять так же; тяжёлые виджеты (карты, таблицы) не импортировать в общие компоненты.
+
+Даты — только через `src/utils/date.js` (настроенный `dayjs`), `luxon`/`date-fns` не использовать
+(`date-fns` остался только для локали `react-datepicker` в `SecretDisconnect`).
+
 Все адреса — в `src/config.js`: `addressServer` (Strapi), `chargingAddressServer` (ЭЗС) и `endpoints`
 (плановые/аварийные отключения, счётчик абонентов, вебхук ИИ-помощника). Значения читаются из
 `import.meta.env.VITE_*` с продовым фолбэком; список переменных — в `.env.example`.
