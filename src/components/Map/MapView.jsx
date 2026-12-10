@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "ol/ol.css";
 import Map from "ol/Map";
 import View from "ol/View";
@@ -11,6 +11,7 @@ import Feature from "ol/Feature";
 import Point from "ol/geom/Point";
 import Overlay from "ol/Overlay";
 import { fromLonLat } from "ol/proj";
+import { createEmpty, extend, isEmpty } from "ol/extent";
 import { Style, Icon, Circle, Fill, Stroke, Text } from "ol/style";
 import { defaults as defaultControls, Zoom } from "ol/control";
 import styles from "./MapView.module.css";
@@ -73,17 +74,36 @@ const labelStyle = (text, color = "#e37021") =>
     }),
   });
 
+/** Цвет кластера — самый частый цвет маркеров внутри. */
+const dominantColor = (members) => {
+  // имя Map занято классом карты OpenLayers — считаем обычным объектом
+  const counts = {};
+  members.forEach((member) => {
+    const color = (member.get("marker") || {}).color;
+    if (color) counts[color] = (counts[color] || 0) + 1;
+  });
+  let color = "#e37021";
+  let max = 0;
+  Object.entries(counts).forEach(([value, count]) => {
+    if (count > max) {
+      max = count;
+      color = value;
+    }
+  });
+  return color;
+};
+
 const markerStyle = (marker = {}) => {
   if (marker.icon) return iconStyle(marker.icon, marker.iconImgSize, marker.iconScale);
   if (marker.label) return labelStyle(marker.label, marker.labelColor);
   return iconStyle();
 };
 
-const clusterStyle = (size) =>
+const clusterStyle = (size, color = "#e37021") =>
   new Style({
     image: new Circle({
-      radius: 16,
-      fill: new Fill({ color: "rgba(227, 112, 33, 0.92)" }),
+      radius: size > 99 ? 19 : 16,
+      fill: new Fill({ color }),
       stroke: new Stroke({ color: "#ffffff", width: 2 }),
     }),
     text: new Text({
@@ -103,6 +123,7 @@ const clusterStyle = (size) =>
  *                             (+ `iconImgSize` и `iconScale`), `label` — текст на плашке
  *                             (+ `labelColor`)
  * @param {boolean}  cluster   объединять близкие маркеры в кластеры
+ * @param {number}   clusterMaxZoom до какого зума нужны кластеры (дальше — отдельные маркеры)
  * @param {boolean}  fitBounds показывать все маркеры в кадре
  * @param {number}   height    высота карты в px (по умолчанию — из CSS, 500)
  * @param {string}   className дополнительный класс
@@ -112,16 +133,19 @@ export default function MapView({
   zoom = 9,
   markers = [],
   cluster = false,
+  clusterMaxZoom = 15,
   fitBounds = true,
   tilesUrl = TILES_URL,
   height,
   className,
 }) {
+  const [zoomLevel, setZoomLevel] = useState(Math.round(zoom));
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const popupRef = useRef(null);
   const popupContentRef = useRef(null);
   const markerLayerRef = useRef(null);
+  const fitRef = useRef(null);
 
   // Инициализация — один раз
   useEffect(() => {
@@ -180,13 +204,25 @@ export default function MapView({
       }
       const members = feature.get("features");
       if (members && members.length > 1) {
-        // клик по кластеру — приближаемся к его точкам
+        // клик по кластеру — показываем все его точки в кадре
         const view = map.getView();
-        view.animate({
-          center: feature.getGeometry().getCoordinates(),
-          zoom: Math.min((view.getZoom() || 8) + 2, 16),
-          duration: 300,
+        const box = createEmpty();
+        members.forEach((member) => {
+          extend(box, member.getGeometry().getExtent());
         });
+        if (!isEmpty(box)) {
+          view.fit(box, {
+            padding: [80, 80, 80, 80],
+            maxZoom: 17,
+            duration: 300,
+          });
+        } else {
+          view.animate({
+            center: feature.getGeometry().getCoordinates(),
+            zoom: Math.min((view.getZoom() || 8) + 2, 17),
+            duration: 300,
+          });
+        }
         popup.setPosition(undefined);
         return;
       }
@@ -206,10 +242,25 @@ export default function MapView({
       map.getTargetElement().style.cursor = hit ? "pointer" : "";
     });
 
+    // следим за зумом: на близком расстоянии кластеры распадаются на маркеры
+    const onResolution = () => {
+      const next = Math.round(map.getView().getZoom());
+      setZoomLevel((prev) => (prev === next ? prev : next));
+    };
+    map.getView().on("change:resolution", onResolution);
+
     mapRef.current = map;
     if (import.meta.env.DEV) window.__olMap = map; // отладка карты в dev
 
+    // Колесо над картой не должно прокручивать страницу. OpenLayers гасит событие
+    // только когда зум реально меняется (на границах minZoom/maxZoom — уже нет),
+    // поэтому гасим сами.
+    const container = containerRef.current;
+    const stopWheel = (event) => event.preventDefault();
+    container.addEventListener("wheel", stopWheel, { passive: false });
+
     return () => {
+      container.removeEventListener("wheel", stopWheel);
       map.setTarget(undefined);
       mapRef.current = null;
       markerLayerRef.current = null;
@@ -217,12 +268,18 @@ export default function MapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Центр и зум
+  // Центр и зум — только когда реально поменялись значения пропсов
+  // (center часто передают литералом, иначе карта возвращалась бы к центру при каждом рендере)
+  const viewPropsRef = useRef({ lat: center[0], lon: center[1], zoom });
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    map.getView().setCenter(fromLonLat([center[1], center[0]]));
-    map.getView().setZoom(zoom);
+    const prev = viewPropsRef.current;
+    const next = { lat: center[0], lon: center[1], zoom };
+    if (prev.lat === next.lat && prev.lon === next.lon && prev.zoom === next.zoom) return;
+    viewPropsRef.current = next;
+    map.getView().setCenter(fromLonLat([next.lon, next.lat]));
+    map.getView().setZoom(next.zoom);
   }, [center, zoom]);
 
   // Маркеры
@@ -235,9 +292,39 @@ export default function MapView({
       markerLayerRef.current = null;
     }
 
-    const features = markers
+    const useClusterEarly = cluster && zoomLevel < clusterMaxZoom;
+
+    // Точки с одинаковыми координатами раскладываем по кругу, иначе на близком
+    // зуме несколько станций схлопываются в один маркер и вторую не выбрать
+    const prepared = markers
       .map((marker) => ({ marker, coords: toCoords(marker.coordinates) }))
-      .filter(({ coords }) => coords !== null)
+      .filter(({ coords }) => coords !== null);
+
+    if (!useClusterEarly) {
+      const resolution = map.getView().getResolution() || 1;
+      const radius = 26 * resolution;
+      const groups = {};
+      prepared.forEach((item) => {
+        const key = `${item.coords[0].toFixed(5)},${item.coords[1].toFixed(5)}`;
+        groups[key] = groups[key] || [];
+        groups[key].push(item);
+      });
+      Object.values(groups).forEach((group) => {
+        if (group.length < 2) return;
+        const step = (2 * Math.PI) / group.length;
+        group.forEach((item, index) => {
+          const angle = step * index - Math.PI / 2;
+          item.coords = [
+            item.coords[0] + (radius * Math.sin(angle)) / 111320,
+            item.coords[1] +
+              (radius * Math.cos(angle)) /
+                (111320 * Math.cos((item.coords[0] * Math.PI) / 180)),
+          ];
+        });
+      });
+    }
+
+    const features = prepared
       .map(({ marker, coords }) => {
         const feature = new Feature({
           geometry: new Point(fromLonLat([coords[1], coords[0]])),
@@ -256,8 +343,9 @@ export default function MapView({
 
     if (!features.length) return undefined;
 
+    const useCluster = useClusterEarly;
     const vectorSource = new VectorSource({ features });
-    const source = cluster
+    const source = useCluster
       ? new ClusterSource({ distance: 40, source: vectorSource })
       : vectorSource;
 
@@ -267,8 +355,8 @@ export default function MapView({
       declutter: markers.some((marker) => marker.label),
       style: (feature) => {
         const members = feature.get("features");
-        if (cluster && members && members.length > 1) {
-          return clusterStyle(members.length);
+        if (useCluster && members && members.length > 1) {
+          return clusterStyle(members.length, dominantColor(members));
         }
         const base = members?.[0] || feature;
         return markerStyle(base.get("marker") || { icon: base.get("icon") });
@@ -278,12 +366,18 @@ export default function MapView({
     map.addLayer(layer);
     markerLayerRef.current = layer;
 
+    // подгоняем кадр только при смене набора маркеров, иначе автоподгонка
+    // будет возвращать карту назад при каждом зуме колесом
     if (fitBounds && features.length > 1) {
-      map.getView().fit(vectorSource.getExtent(), {
-        padding: [60, 60, 60, 60],
-        maxZoom: 13,
-        duration: 0,
-      });
+      const signature = `${markers.length}:${markers[0]?.id}:${markers[markers.length - 1]?.id}`;
+      if (fitRef.current !== signature) {
+        fitRef.current = signature;
+        map.getView().fit(vectorSource.getExtent(), {
+          padding: [60, 60, 60, 60],
+          maxZoom: 13,
+          duration: 0,
+        });
+      }
     }
 
     return () => {
@@ -292,7 +386,7 @@ export default function MapView({
         markerLayerRef.current = null;
       }
     };
-  }, [markers, cluster, fitBounds]);
+  }, [markers, cluster, clusterMaxZoom, zoomLevel, fitBounds]);
 
   return (
     <div

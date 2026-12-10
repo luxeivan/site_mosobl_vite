@@ -3,6 +3,7 @@ import React, { useCallback } from "react";
 import { useState } from "react";
 import { useEffect } from "react";
 import MapView from "./Map/MapView";
+import mapStyles from "./ElectricChargingStations.module.css";
 import { chargingAddressServer } from "../config";
 import chargingIco from "../img/Chargingico.png";
 import chargingIco22 from "../img/Chargingico22.png";
@@ -13,7 +14,7 @@ import qrpunkte from "../img/charging/qr.png";
 import punkte from "../img/charging/b8a82179-eef4-4056-b198-0521b8e9f91d.jpg";
 
 import { utils, writeFileXLSX } from "xlsx";
-import { Button, Flex } from "antd";
+import { Button, Checkbox, Flex, Segmented } from "antd";
 
 const iconImageSize = [130, 221];
 const iconScale = 0.25;
@@ -25,6 +26,48 @@ const stationIcon = (attributes, statecode) => {
   if (attributes.power == 150) return chargingIco150;
   if (attributes.power == 200) return chargingIco200;
   return chargingIco;
+};
+
+/** Цвет маркера по мощности — совпадает с цветом иконки. */
+const powerColor = (attributes, statecode) => {
+  if (attributes.disabled || statecode !== "available") return "#888888";
+  if (attributes.power == 22) return "#0061aa";
+  if (attributes.power == 150) return "#da8440";
+  if (attributes.power == 200) return "#da404b";
+  return "#56da40";
+};
+
+/** Цвет точки в фильтре — тот же, что у иконки станции на карте. */
+const POWER_DOTS = {
+  "3.5": "#56da40",
+  22: "#0061aa",
+  150: "#da8440",
+  200: "#da404b",
+  off: "#888888",
+};
+
+const PowerLabel = ({ power, children }) => (
+  <span className={mapStyles.option}>
+    <span className={mapStyles.dot} style={{ background: POWER_DOTS[power] }} />
+    {children}
+  </span>
+);
+
+const POWER_OPTIONS = [
+  { label: "Все", value: "all" },
+  { label: <PowerLabel power="3.5">3,5 кВт</PowerLabel>, value: "3.5" },
+  { label: <PowerLabel power="22">22 кВт</PowerLabel>, value: "22" },
+  { label: <PowerLabel power="150">150 кВт</PowerLabel>, value: "150" },
+  { label: <PowerLabel power="200">200 кВт</PowerLabel>, value: "200" },
+];
+
+/** Подходит ли станция под выбранную мощность и доступность. */
+const matchFilter = (item, powerFilter, showUnavailable) => {
+  const attributes = item.attributes || {};
+  const available = item.statecode === "available" && !attributes.disabled;
+  if (!available && !showUnavailable) return false;
+  if (powerFilter === "all") return true;
+  return String(attributes.power) === powerFilter;
 };
 
 const UNAVAILABLE_NOTE =
@@ -64,13 +107,8 @@ export default React.memo(function ElectricChargingStations() {
   const [allStationForListCity, setAllStationForListCity] = useState([]);
   const [currentOpenRow, setCurrentOpenRow] = useState();
   const [copy, setCopy] = useState([]);
-  const [filter, setFilter] = useState({
-    power3_5: true,
-    power22: true,
-    power150: true,
-    power200: true,
-    unavailable: true,
-  });
+  const [powerFilter, setPowerFilter] = useState("all");
+  const [showUnavailable, setShowUnavailable] = useState(true);
   // function getStation(page = 1) {
   //   axios
   //     .get(
@@ -211,22 +249,6 @@ export default React.memo(function ElectricChargingStations() {
     setLoadingAllStation(false);
   };
 
-  const changePower3_5 = (event) => {
-    setFilter({ ...filter, power3_5: !filter.power3_5 });
-  };
-  const changePower22 = (event) => {
-    setFilter({ ...filter, power22: !filter.power22 });
-  };
-  const changePower150 = (event) => {
-    setFilter({ ...filter, power150: !filter.power150 });
-  };
-  const changePower200 = (event) => {
-    setFilter({ ...filter, power200: !filter.power200 });
-  };
-  const changeUnavailable = (event) => {
-    setFilter({ ...filter, unavailable: !filter.unavailable });
-  };
-
   return (
     <>
       {/* <h2>Карта электрических зарядных станций</h2> */}
@@ -267,167 +289,25 @@ export default React.memo(function ElectricChargingStations() {
 
       {listAllStationWithStatus.length > 0 ? (
         <>
-          <h3 style={{ marginBottom: "5px" }}>Отображать на карте:</h3>
-          <div
-            style={{ display: "flex", marginBottom: "-15px", flexWrap: "wrap" }}
-          >
-            <div
-              className="form-check"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                marginRight: "20px",
-              }}
+          <div className={mapStyles.filters}>
+            <Segmented
+              value={powerFilter}
+              onChange={setPowerFilter}
+              options={POWER_OPTIONS}
+              size="large"
+            />
+            <Checkbox
+              checked={showUnavailable}
+              onChange={(event) => setShowUnavailable(event.target.checked)}
             >
-              <input
-                className="form-check-input"
-                type="checkbox"
-                onChange={changePower3_5}
-                checked={filter.power3_5}
-                id="power3_5"
-                style={{ width: "20px", height: "20px", marginRight: "10px" }}
-              />
-              <label
-                className="form-check-label"
-                htmlFor="power3_5"
-                style={{ display: "flex", alignItems: "center" }}
-              >
-                <h4 style={{ marginBottom: "0" }}>- 3,5 кВт: </h4>
-                <img style={{ width: `25px` }} src={chargingIco} alt="текст" loading="lazy" decoding="async" width={130} height={221}/>
-              </label>
-            </div>
-            <div
-              className="form-check"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                marginRight: "20px",
-              }}
-            >
-              <input
-                className="form-check-input"
-                type="checkbox"
-                onChange={changePower22}
-                checked={filter.power22}
-                id="power22"
-                style={{ width: "20px", height: "20px", marginRight: "10px" }}
-              />
-              <label
-                className="form-check-label"
-                htmlFor="power22"
-                style={{ display: "flex", alignItems: "center" }}
-              >
-                <h4 style={{ marginBottom: "0" }}>- 22 кВт: </h4>
-                <img
-                  style={{ width: `25px` }}
-                  src={chargingIco22}
-                  alt="текст"
-                  loading="lazy"
-                  decoding="async"
-                  width={130}
-                  height={221}
+              <span className={mapStyles.option}>
+                <span
+                  className={mapStyles.dot}
+                  style={{ background: POWER_DOTS.off }}
                 />
-              </label>
-            </div>
-            <div
-              className="form-check"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                marginRight: "20px",
-              }}
-            >
-              <input
-                className="form-check-input"
-                type="checkbox"
-                onChange={changePower150}
-                checked={filter.power150}
-                id="power150"
-                style={{ width: "20px", height: "20px", marginRight: "10px" }}
-              />
-              <label
-                className="form-check-label"
-                htmlFor="power150"
-                style={{ display: "flex", alignItems: "center" }}
-              >
-                <h4 style={{ marginBottom: "0" }}>- 150 кВт: </h4>
-                <img
-                  style={{ width: `25px` }}
-                  src={chargingIco150}
-                  alt="текст"
-                  loading="lazy"
-                  decoding="async"
-                  width={130}
-                  height={221}
-                />
-              </label>
-            </div>
-            <div
-              className="form-check"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                marginRight: "20px",
-              }}
-            >
-              <input
-                className="form-check-input"
-                type="checkbox"
-                onChange={changePower200}
-                checked={filter.power200}
-                id="power200"
-                style={{ width: "20px", height: "20px", marginRight: "10px" }}
-              />
-              <label
-                className="form-check-label"
-                htmlFor="power200"
-                style={{ display: "flex", alignItems: "center" }}
-              >
-                <h4 style={{ marginBottom: "0" }}>- 200 кВт: </h4>
-                <img
-                  style={{ width: `25px` }}
-                  src={chargingIco200}
-                  alt="текст"
-                  loading="lazy"
-                  decoding="async"
-                  width={130}
-                  height={221}
-                />
-              </label>
-            </div>
-            <div
-              className="form-check"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                marginRight: "20px",
-              }}
-            >
-              <input
-                className="form-check-input"
-                type="checkbox"
-                onChange={changeUnavailable}
-                checked={filter.unavailable}
-                id="unavailable"
-                style={{ width: "20px", height: "20px", marginRight: "10px" }}
-              />
-              <label
-                className="form-check-label"
-                htmlFor="unavailable"
-                style={{ display: "flex", alignItems: "center" }}
-              >
-                <h4 style={{ marginBottom: "0" }}>- временно недоступна: </h4>
-                <img
-                  style={{ width: `25px` }}
-                  src={chargingIco_dis}
-                  alt="текст"
-                  loading="lazy"
-                  decoding="async"
-                  width={130}
-                  height={221}
-                />
-              </label>
-            </div>
+                Показывать недоступные
+              </span>
+            </Checkbox>
           </div>
           <MapView
             center={[55.754475, 37.621869]}
@@ -435,16 +315,7 @@ export default React.memo(function ElectricChargingStations() {
             cluster
             fitBounds={false}
             markers={listAllStationWithStatus
-              .filter((item) => {
-                if (item.statecode != "available" && !filter.unavailable)
-                  return false;
-                if (item.attributes.disabled && !filter.unavailable) return false;
-                if (item.attributes.power == 22 && filter.power22) return true;
-                if (item.attributes.power == 3.5 && filter.power3_5) return true;
-                if (item.attributes.power == 150 && filter.power150) return true;
-                if (item.attributes.power == 200 && filter.power200) return true;
-                return false;
-              })
+              .filter((item) => matchFilter(item, powerFilter, showUnavailable))
               .map((item) => ({
                 id: item.id,
                 coordinates: [
@@ -455,6 +326,7 @@ export default React.memo(function ElectricChargingStations() {
                 icon: stationIcon(item.attributes, item.statecode),
                 iconImgSize: iconImageSize,
                 iconScale,
+                color: powerColor(item.attributes, item.statecode),
                 popup: stationPopupAll(item.attributes, item.statecode),
               }))}
           />
@@ -634,6 +506,7 @@ export default React.memo(function ElectricChargingStations() {
                         icon: stationIcon(station.attributes, station.statecode),
                         iconImgSize: iconImageSize,
                         iconScale,
+                        color: powerColor(station.attributes, station.statecode),
                         popup: stationPopupBranch(
                           station.attributes,
                           station.statecode,
