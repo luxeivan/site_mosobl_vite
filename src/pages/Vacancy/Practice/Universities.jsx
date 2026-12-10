@@ -133,7 +133,14 @@ export default function Universities() {
     >
       <TopImage title={"Учебные заведения"} />
 
-      <div style={{ padding: 20 }}>
+      <div
+        style={{
+          width: "min(100%, 1600px)",
+          margin: "0 auto",
+          padding: "20px clamp(16px, 2.9vw, 46px)",
+          boxSizing: "border-box",
+        }}
+      >
         <Title
           level={1}
           style={{ textAlign: "center", marginBottom: 40 }}

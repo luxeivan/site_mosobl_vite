@@ -89,20 +89,23 @@ button {
   -ms-flex: 0 0 auto;
   flex: 0 0 auto;
   position: relative;
-  max-width: 94.2%;
+  /* Контент сайта — в колонке 1600px, отступы по краям сжимаются на узких экранах */
+  max-width: min(100%, 1600px);
+  padding-left: clamp(16px, 2.9vw, 46px);
+  padding-right: clamp(16px, 2.9vw, 46px);
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
   margin: 0 auto;
 }
 
-@media screen and (max-width: 1360px) {
-  .container {
-    max-width: 96.3%;
-  }
-}
-
-@media screen and (max-width: 1023px) {
-  .container {
-    max-width: 97%;
-  }
+/* Внутренние страницы без .container держат контент в .page-grid__content */
+.page-grid__content,
+.page-grid__wrapper {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .hiden {
