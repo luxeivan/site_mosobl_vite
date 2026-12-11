@@ -68,6 +68,32 @@ test.describe("страница контактов", () => {
     expect(clipboard).toBe(mail);
   });
 
+  test("модалка «Реквизиты»: группы, копирование, закрытие по Esc", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/contact", { waitUntil: "domcontentloaded" });
+
+    await page.getByRole("button", { name: "Реквизиты компании" }).click();
+    const dialog = page.getByRole("dialog", { name: "Реквизиты компании" });
+    await expect(dialog).toBeVisible();
+
+    // три группы: основные, банковские, для техприсоединения
+    await expect(dialog.getByRole("heading", { level: 3 })).toHaveCount(3);
+
+    // ИНН — значение и его копирование
+    const inn = dialog.locator("dl > div", { hasText: "ИНН" }).first();
+    await expect(inn.locator("dd")).toContainText("5032137342");
+    await inn.getByRole("button").click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "5032137342",
+    );
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  });
+
   test("CTA открывает форму обращения", async ({ page }) => {
     await page.goto("/contact", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Напишите нам" }).click();

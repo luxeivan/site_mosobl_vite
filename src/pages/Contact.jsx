@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Modal } from "antd";
 import telIcon from "../img/contacts-icon2.svg";
 import mailIcon from "../img/contacts-icon4.svg";
 import pinIcon from "../img/contacts-icon1.svg";
@@ -64,6 +65,57 @@ const ADDRESSES = [
   },
 ];
 
+/**
+ * Реквизиты — те же значения, что на странице `/requisites`
+ * (`pages/Recuisites.jsx`). При изменении править оба места.
+ */
+const REQUISITES = [
+  {
+    id: "company",
+    title: "Основные",
+    items: [
+      { label: "ИНН", value: "5032137342" },
+      { label: "КПП", value: "502401001" },
+      { label: "ОГРН", value: "1055006353478" },
+      { label: "ОКПО", value: "78100576" },
+      { label: "ОКТМО", value: "46628101" },
+      {
+        label: "Юридический адрес",
+        value:
+          "143421, Московская область, г.о. Красногорск, тер. Автодорога Балтия, км 26-й, д. 5 стр. 5/3, помещ. 2, ком. 1",
+      },
+      {
+        label: "Адрес для корреспонденции",
+        value:
+          "143421, Московская область, г.о. Красногорск, тер. Автодорога Балтия, км 26-й, д. 5 стр. 5/3, помещ. 2, ком. 1",
+      },
+    ],
+  },
+  {
+    id: "bank",
+    title: "Банковские реквизиты",
+    items: [
+      { label: "Расчётный счёт", value: "40702810492000006024" },
+      { label: "Банк", value: "Банк ГПБ (АО), г. Москва" },
+      { label: "Корреспондентский счёт", value: "30101810200000000823" },
+      { label: "БИК", value: "044525823" },
+    ],
+  },
+  {
+    id: "tp",
+    title: "Для департамента технологических присоединений",
+    items: [
+      { label: "Расчётный счёт", value: "40602810500760000043" },
+      {
+        label: "Банк",
+        value: "Филиал «Центральный» Банка ВТБ (ПАО), г. Москва",
+      },
+      { label: "Корреспондентский счёт", value: "30101810145250000411" },
+      { label: "БИК", value: "044525411" },
+    ],
+  },
+];
+
 const ROUTE_BASE = "https://2gis.ru/search/";
 
 function routeUrl(address) {
@@ -97,11 +149,7 @@ function CopyButton({ value, label }) {
         copied ? `${styles.copyButton} ${styles.copyButtonDone}` : styles.copyButton
       }
       onClick={handleCopy}
-      aria-label={
-        copied
-          ? `Адрес ${label} скопирован`
-          : `Скопировать адрес почты: ${label}`
-      }
+      aria-label={copied ? `Скопировано: ${label}` : `Скопировать: ${label}`}
     >
       <svg
         className={styles.copyIcon}
@@ -138,6 +186,7 @@ export default function Contact() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
+  const [requisitesOpen, setRequisitesOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -215,7 +264,16 @@ export default function Contact() {
 
         {/* --- Адреса --- */}
         <section className={styles.section} id="contact-addresses">
-          <h2 className={styles.sectionTitle}>Адреса</h2>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.sectionTitle}>Адреса</h2>
+            <button
+              type="button"
+              className={styles.requisitesButton}
+              onClick={() => setRequisitesOpen(true)}
+            >
+              Реквизиты компании
+            </button>
+          </div>
           <p className={styles.sectionNote}>
             Приём по предварительной записи. Схема проезда откроется на карте.
           </p>
@@ -294,7 +352,7 @@ export default function Contact() {
                       {item.email}
                     </a>
                   </div>
-                  <CopyButton value={item.email} label={item.name} />
+                  <CopyButton value={item.email} label={`адрес почты «${item.name}»`} />
                 </li>
               ))}
             </ul>
@@ -317,6 +375,39 @@ export default function Contact() {
           </div>
         </section>
       </div>
+
+      <Modal
+        open={requisitesOpen}
+        onCancel={() => setRequisitesOpen(false)}
+        title="Реквизиты компании"
+        footer={null}
+        width={720}
+        className={styles.requisitesModal}
+        centered
+      >
+        <p className={styles.modalNote}>
+          АО «Мособлэнерго». Значение копируется кнопкой рядом с реквизитом.
+        </p>
+        {REQUISITES.map((group) => (
+          <div className={styles.requisiteGroup} key={group.id}>
+            <h3 className={styles.requisiteGroupTitle}>{group.title}</h3>
+            <dl className={styles.requisiteList}>
+              {group.items.map((item) => (
+                <div className={styles.requisiteRow} key={item.label}>
+                  <dt className={styles.requisiteLabel}>{item.label}</dt>
+                  <dd className={styles.requisiteValue}>
+                    <span className={styles.requisiteText}>{item.value}</span>
+                    <CopyButton
+                      value={item.value}
+                      label={`${group.title}: ${item.label}`}
+                    />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </Modal>
     </motion.div>
   );
 }
