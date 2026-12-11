@@ -94,6 +94,12 @@ test.describe("страница контактов", () => {
     await expect(dialog).toBeHidden();
   });
 
+  test("старый адрес /requisites ведёт на /contact", async ({ page }) => {
+    await page.goto("/requisites", { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.locator("h1")).toHaveText("Контакты и реквизиты");
+  });
+
   test("CTA открывает форму обращения", async ({ page }) => {
     await page.goto("/contact", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Напишите нам" }).click();

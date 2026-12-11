@@ -17,7 +17,6 @@ export const PAGE_ROUTES = [
   "/mission",
   "/goals",
   "/mainDirection",
-  "/requisites",
   "/mycareer",
   "/antiCorruption",
   "/anti-corruption",

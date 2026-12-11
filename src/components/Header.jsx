@@ -714,16 +714,19 @@ export default function Header() {
                                   <span className="mob-menu-middle__caption">
                                     {item.mainTitle}
                                   </span>{" "}
-                                  <div className="mob-menu-middle__wrap-arrow">
-                                    <svg className="mob-menu-middle__arrow">
-                                      <path
-                                        d="M34.7143 9L39 5M39 5L34.7143 0.999999M39 5L1 5"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                      />
-                                    </svg>
-                                  </div>
+                                  {/* стрелка только у разделов с подменю */}
+                                  {item.submenu.length > 1 && (
+                                    <div className="mob-menu-middle__wrap-arrow">
+                                      <svg className="mob-menu-middle__arrow">
+                                        <path
+                                          d="M34.7143 9L39 5M39 5L34.7143 0.999999M39 5L1 5"
+                                          strokeWidth="2"
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                        />
+                                      </svg>
+                                    </div>
+                                  )}
                                 </div>
                               </div>
                               {item.submenu.length > 1 ? (

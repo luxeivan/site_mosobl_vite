@@ -140,17 +140,9 @@ export const mainMenu = [
     submenu: [],
   },
   {
+    // реквизиты переехали в модалку на странице контактов (/requisites — редирект)
     mainTitle: "Контакты",
-    link: "",
-    submenu: [
-      {
-        title: "Контактная информация",
-        link: "/contact",
-      },
-      {
-        title: "Реквизиты компании",
-        link: "/requisites",
-      },
-    ],
+    link: "/contact",
+    submenu: [],
   },
 ];

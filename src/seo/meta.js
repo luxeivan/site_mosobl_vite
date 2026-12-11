@@ -41,11 +41,6 @@ export const routesMeta = {
     description:
       "Передача электроэнергии, строительство и ремонт электросетей, технологическое присоединение — ключевые направления работы АО «Мособлэнерго».",
   },
-  "/requisites": {
-    title: `Реквизиты компании — ${SITE_NAME}`,
-    description:
-      "Реквизиты АО «Мособлэнерго»: ИНН, ОГРН, юридический адрес, банковские реквизиты и контакты для документов.",
-  },
   "/certs": {
     title: `Сертификаты и лицензии — ${SITE_NAME}`,
     description:
@@ -274,6 +269,8 @@ export const canonicalAliases = {
   "/news2/:id": "/news/:id",
   "/territoryOfService": "/territory",
   "/consumer/planovye-raboty/planovye-otklyucheniya": "/plannedOutages",
+  // реквизиты теперь в модалке на странице контактов
+  "/requisites": "/contact",
 };
 
 const normalize = (pathname) => {

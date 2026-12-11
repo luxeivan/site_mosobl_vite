@@ -5,7 +5,7 @@ import "./css/Custom.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import RouteMeta from "./components/RouteMeta/RouteMeta";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Main from "./pages/Main";
 import Page404 from "./pages/Page404";
 import { lazy, Suspense, useEffect } from "react";
@@ -23,7 +23,6 @@ const About = lazy(() => import("./pages/About"));
 const History = lazy(() => import("./pages/History"));
 const Goals = lazy(() => import("./pages/Goals"));
 const MainDirections = lazy(() => import("./pages/MainDirections"));
-const Recuisites = lazy(() => import("./pages/Recuisites"));
 const AntiCorruption = lazy(() => import("./pages/AntiCorruption"));
 const AntiCorruptionNew = lazy(() => import("./pages/AntiCorruptionNew/AntiCorruptionNew"));
 const Certs = lazy(() => import("./pages/Certs/Certs"));
@@ -122,7 +121,8 @@ function App() {
             <Route path="/mission" element={<History />} />
             <Route path="/goals" element={<Goals />} />
             <Route path="/mainDirection" element={<MainDirections />} />
-            <Route path="/requisites" element={<Recuisites />} />
+            {/* страница реквизитов убрана: они открываются модалкой на /contact */}
+            <Route path="/requisites" element={<Navigate to="/contact" replace />} />
             <Route path="/mycareer" element={<Vacancies />} />
             <Route path="/antiCorruption" element={<AntiCorruption />} />
             {/* Новая (скрытая) версия страницы, в меню не добавлена */}
