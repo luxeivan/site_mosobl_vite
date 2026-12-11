@@ -42,6 +42,20 @@ export default function ChatModal({
 }) {
   const isMobile = useIsMobile();
 
+  // antd закрывает окно по Esc, только когда фокус внутри него, а после клика по
+  // плавающей кнопке фокус остаётся на странице — Esc не срабатывал.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+      // открыт Popconfirm «Новый диалог» — пусть сначала закроется он
+      if (document.querySelector(".ant-popover:not(.ant-popover-hidden)")) return;
+      onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
   const hasHistory = useChatBot((s) => s.messages.some((m) => m.role === "user"));
   const isLoading = useChatBot((s) => s.isLoading);
 
