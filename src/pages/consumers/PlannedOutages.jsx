@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import Disconnect from "../../components/Disconnect/Disconnect";
 import TopImage from "../../components/TopImage";
+import heroPlannedOutages from "../../img/heroes/plannedOutages.webp";
 import AsyncState from "../../components/AsyncState/AsyncState";
 import QrCode from "../../components/QrCode/QrCode";
 import tableStyles from "../../components/DataTable/DataTable.module.css";
@@ -87,10 +88,7 @@ export default function PlannedOutages() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <TopImage
-        // image={img1327b1c06a19e1362c9d6bc894981c97}
-        title={"Плановые отключения"}
-      />
+      <TopImage image={heroPlannedOutages} title={"Плановые отключения"} />
       <div className="page-grid__content">
         <div
           className="text-area creditRating"

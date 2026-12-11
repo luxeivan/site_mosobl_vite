@@ -5,6 +5,7 @@ import { addressServer } from "../config";
 import man from "../img/man.svg";
 import { motion } from 'framer-motion'
 import TopImage from "../components/TopImage";
+import heroFilial from "../img/heroes/filial.webp";
 import { strapiGet } from "../api/client";
 import { setPageTitle } from "../seo/meta";
 import Accordion from "../components/Accordion/Accordion";
@@ -47,7 +48,7 @@ export default function Filial() {
   }, [filial?.name]);
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
-      <TopImage title={"Информация о компании"} />
+      <TopImage image={heroFilial} title={"Информация о компании"} />
       <div className="page-grid__content">
         {isLoading || loadError || !filial?.name ? (
           <AsyncState

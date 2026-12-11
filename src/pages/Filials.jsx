@@ -4,6 +4,7 @@ import MapView from "../components/Map/MapView";
 import { addressServer } from "../config";
 import { motion } from "framer-motion";
 import TopImage from "../components/TopImage";
+import heroFilials from "../img/heroes/filials.webp";
 import AsyncState from "../components/AsyncState/AsyncState";
 import { strapiGet } from "../api/client";
 const FILIAL_POINT_ICON = `${addressServer}/uploads/Point1_0971a3cd12.svg?updated_at=2022-10-26T13:39:22.952Z`;
@@ -59,7 +60,7 @@ export default function Filials() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <TopImage title={"Филиалы"} />
+      <TopImage image={heroFilials} title={"Филиалы"} />
       <div className="page-grid__content">
         <div className="branch-post">
           <h4 className="branch-post__caption">Аппарат управления</h4>

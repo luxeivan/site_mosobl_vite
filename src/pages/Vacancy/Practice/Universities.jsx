@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import TopImage from "../../../components/TopImage";
+import heroUniversities from "../../../img/heroes/universities.webp";
 import { Card, Typography, Row, Col, Button } from "antd";
 import styles from "./Universities.module.css";
 
@@ -131,7 +132,7 @@ export default function Universities() {
       transition={{ duration: 0.5 }}
       className={styles.pageContainer} // Добавим класс к обертке
     >
-      <TopImage title={"Учебные заведения"} />
+      <TopImage image={heroUniversities} title={"Учебные заведения"} />
 
       <div
         style={{

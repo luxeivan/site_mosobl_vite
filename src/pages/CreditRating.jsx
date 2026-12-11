@@ -6,6 +6,7 @@ import TopImage from "../components/TopImage";
 // import img4c2c362e8d8fa557788c556795d32fae from "../img/4c2c362e8d8fa557788c556795d32fae.jpg";
 
 import creditRating from "../img/PHOTO-2023-01-27-13-58-30.jpg";
+import heroCreditRating from "../img/heroes/creditRating.webp";
 
 export default function CreditRating() {
   return (
@@ -15,7 +16,7 @@ export default function CreditRating() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <TopImage title={"Кредитный рейтинг"} />
+      <TopImage image={heroCreditRating} title={"Кредитный рейтинг"} />
       <div className="page-grid__content">
         <div className="page-creditRating">
           <img
