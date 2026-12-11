@@ -276,6 +276,10 @@ import Accordion from "../../components/Accordion/Accordion";
 
 Раньше при ошибке запроса список отрисовывался пустым — неотличимо от «данных нет».
 Без `onRetry` кнопки «Повторить» нет. Текст ошибки — человеческий, не `error.message`.
+Подключён на `/investors`, `/investors/:id`, `/filials`, `/filials/:id`, `/news2`,
+`/informationDisclosures`, `/informationDisclosures/:id`, `/companyratings`, `/regulatoryLegalActs`,
+`/productionPrograms`, `/chargingStations`, `/plannedOutages` (и плановые, и внеплановые).
+Правило: новая страница со списком из CMS — сразу через `AsyncState`.
 
 **`DocList` / `DocLine`** (`src/components/DocList/`) — строка и список документов:
 
