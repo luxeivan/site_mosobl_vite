@@ -84,7 +84,7 @@ public/              favicon, manifest.json, robots.txt, 20years/pages/
 | `/mycareer`, `/secrethr` | `Vacancies`, `VacanciesTwo` | |
 | `/secret` | `SecretDisconnect` | служебная страница отключений для внутренних ссылок |
 | `/20years` | `TwentyYears` | флипбук, картинки в `public/20years` и `src/img/20years` |
-| `/*` | `Page404` | |
+| `/*` | `Page404` | 404: свой CSS-модуль, тёмная полоса под шапку, `noindex` |
 
 При добавлении роута проверять, нет ли уже алиаса: исторически один и тот же экран
 живёт на 2–3 URL, потому что старые ссылки и SEO нельзя ломать.
@@ -377,6 +377,10 @@ margin: 0; display: block; outline: none }`. Отсюда два следств�
 - `outline: none` глушит фокусные рамки у всех элементов, поэтому видимый фокус
   задан отдельно в `Custom.css` через `:focus-visible` (оранжевая рамка 3px, на тёмном
   фоне — белая). Новые интерактивные элементы получают фокус автоматически.
+- В `src/css/app/01-content.css` первый же блок задаёт `a, body, button, cite, input, li, p,
+  select, span, textarea { font-size: 14px; font-family: Arial }`. То есть `<span>` **не наследует**
+  кегль и шрифт родителя: если внутри заголовка нужен крупный `<span>`, задавайте
+  `font: inherit` (или явные размеры) — иначе получите 14px Arial.
 
 ### Токены — единственный источник правды по палитре
 

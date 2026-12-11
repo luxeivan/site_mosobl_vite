@@ -44,5 +44,7 @@ for (const route of PAGE_ROUTES) {
 
 test("несуществующий адрес отдаёт страницу 404", async ({ page }) => {
   await page.goto("/etoj-stranicy-net", { waitUntil: "networkidle" });
-  await expect(page.getByText("Такая страница отсутствует!")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Страница не найдена" }),
+  ).toBeVisible();
 });

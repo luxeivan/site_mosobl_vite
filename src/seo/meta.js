@@ -315,13 +315,16 @@ export function resolveMeta(pathname) {
     : null;
 
   const meta = entry || patternEntry || aliasMeta;
+  // Путь, которого нет ни в карте, ни среди алиасов, — это 404: такую страницу
+  // не индексируем и не ставим канонической ссылкой саму себя.
+  const known = Boolean(entry || patternEntry || aliasEntry);
 
   return {
-    title: meta?.title || DEFAULT_TITLE,
-    description: meta?.description || DEFAULT_DESCRIPTION,
-    canonicalPath,
-    canonicalUrl: `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}`,
-    noindex: Boolean(meta?.noindex || aliasEntry),
+    title: known ? meta?.title || DEFAULT_TITLE : `Страница не найдена — ${SITE_NAME}`,
+    description: known ? meta?.description || DEFAULT_DESCRIPTION : "",
+    canonicalPath: known ? canonicalPath : "/",
+    canonicalUrl: `${SITE_URL}${!known || canonicalPath === "/" ? "" : canonicalPath}`,
+    noindex: known ? Boolean(meta?.noindex || aliasEntry) : true,
   };
 }
 
