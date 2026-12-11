@@ -17,7 +17,7 @@ export default function Gardeners() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <TopImage image={imgd44292447d1011f8cd441e0234e03505} title={"Вниманию объединений садоводов"} />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
       <div className="text-line">
         <h3 className="line-bottom">Порядок действия заявителя при передаче сетей в АО «Мособлэнерго» </h3>
       </div>

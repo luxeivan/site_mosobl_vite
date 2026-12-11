@@ -19,7 +19,7 @@ export default function Goals() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <TopImage image={img37550ba6c53ac1236dc634e6c4f22cc1} title={"Цели и задачи"} />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
       <div className="text-area">
         
         <ul>

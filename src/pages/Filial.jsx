@@ -31,7 +31,7 @@ export default function Filial() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <TopImage title={"Информация о компании"} />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         {/* <div>
         <Link to="/filials" className="button__back">
           Назад

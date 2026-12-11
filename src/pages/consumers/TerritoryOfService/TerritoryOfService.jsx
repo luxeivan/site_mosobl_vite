@@ -149,7 +149,7 @@ export default function TerritoryOfService() {
                 image={img2fde80ac63c76cbc7aa002fb91d2bd94}
                 title={"Территория обслуживания сетевой организации"}
             />
-            <div className="page-grid__content" id="content">
+            <div className="page-grid__content">
                 <div className="row-docs-age">
                     <p className="row-docs-age__caption line-bottom">
                         Список адресов, обслуживаемых АО «Мособлэнерго»:

@@ -35,7 +35,7 @@ export default function Investors() {
         title={"ИНВЕСТОРАМ"}
       />
 
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <p
           style={{
             textAlign: "center",
@@ -141,7 +141,7 @@ export default function Investors() {
 //         title={"ИНВЕСТОРАМ"}
 //       />
 
-//       <div className="page-grid__content" id="content">
+//       <div className="page-grid__content">
 //         {/* <p style={{ textAlign: "center", marginBottom: "10px" }}>
 //           <a
 //             className="planned-notification__link"

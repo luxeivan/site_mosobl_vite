@@ -17,7 +17,7 @@ export default function SaleOfItems() {
         image={img40991becd6853fa47483520f60d82b38}
         title={"Реализация товарно-материальных ценностей"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="row-docs-age">
           <a
             className="doc-line"

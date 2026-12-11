@@ -28,7 +28,7 @@ export default function About() {
         image={img37550ba6c53ac1236dc634e6c4f22cc1}
         title={"Информация о компании"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="text-area border-bottom">
           <p>
             Акционерное общество «Московская областная энергосетевая компания»

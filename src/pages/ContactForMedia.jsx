@@ -10,7 +10,7 @@ export default function ContactForMedia() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <TopImage image={img78f4762845b4378f1947a2fa7912e72d} title={"Контакты для СМИ"} />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
       <div className="contacts-row">
         <div className="contacts-row__wrap-icon">
           <img className="contacts-row__icon" src={mapImg} alt="" loading="lazy" decoding="async"/>

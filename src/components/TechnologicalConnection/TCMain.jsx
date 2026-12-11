@@ -9,7 +9,7 @@ import imgb1c9f93332b6312256a7f804cf1f0a27 from "../../img/b1c9f93332b6312256a7f
 
 export default function TCMain() {
   return (
-    <div className="page-grid__content" id="content">
+    <div className="page-grid__content">
       <div className="block-info">
         <InfoCard image={img39183659301ae48cbce79c02699311ba} alt="Контакт-центр" title="Контакт-центр" />
         <div className="block-info__grid">

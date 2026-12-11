@@ -114,7 +114,7 @@ export default function Main() {
 
       <motion.main
         className="page-grid__content"
-        id="content"
+       
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}

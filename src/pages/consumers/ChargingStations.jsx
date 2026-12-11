@@ -74,7 +74,7 @@ export default React.memo(function ChargingStations() {
         image={imge52d6b93112691c58929068e092b99f2}
         title={"Зарядные станции для электромобилей"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="text-area">
           <ElectricChargingStations />
           <h3 className="charging__title">

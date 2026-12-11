@@ -8,7 +8,7 @@ export default function ElectricityAccounting() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <TopImage image={img2b65d686819fc9b93c206372c993dcd8} title={"Коммерческий учет электрической энергии"} />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="text-area">
           <p>
             Коммерческий учет электрической энергии (мощности) - процесс измерения количества электрической энергии и определения объема мощности, сбора, хранения, обработки, передачи результатов этих измерений и формирования, в том числе расчетным

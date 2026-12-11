@@ -41,7 +41,7 @@ export default function ProductionPrograms2024() {
         image={img37550ba6c53ac1236dc634e6c4f22cc1}
         title={"Производственные программы на 2024 год"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="text-area">
           <MapView
             center={[55.754475, 37.621869]}

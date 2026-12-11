@@ -24,7 +24,7 @@ export default function AntiCorruption() {
         image={img645bacfd778f59d52bde903ed23400dd}
         title={"Антикоррупционная деятельность"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="text-area border-bottom">
           <p>Уважаемые посетители!</p>
           <p>

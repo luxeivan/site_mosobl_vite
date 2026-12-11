@@ -187,7 +187,7 @@ export default function VacanciesTwo() {
 //     >
 //       <TopImage title={"Моя карьера"} />
 
-//       {/* <div className="page-grid__content" id="content">
+//       {/* <div className="page-grid__content">
 //         {isMobile ? (
 //           <Space direction="vertical" style={{ width: "100%" }}>
 //             <JobPart />

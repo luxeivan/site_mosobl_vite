@@ -15,7 +15,7 @@ export default function InformationOnBonds() {
                 image={img4c2c362e8d8fa557788c556795d32fae}
                 title={"Информация по облигациям"}
             />
-            <div className="page-grid__content" id="content">
+            <div className="page-grid__content">
                 <div className="text-area border-bottom" style={{ margin: "0 auto", maxWidth: 1600 }}>
                     <h2>АО «Мособлэнерго» успешно дебютировало на рынке облигаций</h2>
                     <p>20 августа 2024 г.</p>

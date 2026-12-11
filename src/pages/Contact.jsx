@@ -47,7 +47,7 @@ export default function Contact() {
       transition={{ duration: 0.5 }}
     >
       <TopImage image={imgfile178scaled} title={"Контакты"} />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="inner-post__middle">
           <div className="contact-information">
             {/* Номера и эл.почты */}

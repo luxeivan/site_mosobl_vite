@@ -15,7 +15,7 @@ export default function AttentionFraud() {
         image={img195e26f8c2c262eda16b1d830b597db1}
         title={"Внимание мошенничество"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="text-area">
           <p>
             <b>Уважаемые посетители сайта и клиенты АО «Мособлэнерго»! </b>

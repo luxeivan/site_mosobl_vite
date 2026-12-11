@@ -19,7 +19,7 @@ export default function Recuisites() {
         image={img82aba1fa353db6b975974e566bb48a49}
         title={"Реквизиты компании"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="contacts-block">
           <div className="contacts-row">
             <div className="contacts-row__wrap-icon">

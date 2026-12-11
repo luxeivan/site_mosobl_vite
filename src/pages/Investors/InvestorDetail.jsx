@@ -130,7 +130,7 @@ export default function InvestorDetail() {
         image={img4c2c362e8d8fa557788c556795d32fae}
         title={section.title}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div>
           <Link to="/investors" className="button__back">
             Назад
@@ -213,7 +213,7 @@ export default function InvestorDetail() {
 //         image={img4c2c362e8d8fa557788c556795d32fae}
 //         title={section.title}
 //       />
-//       <div className="page-grid__content" id="content">
+//       <div className="page-grid__content">
 //         <div>
 //           <Link to="/investors" className="button__back">
 //             Назад
@@ -326,7 +326,7 @@ export default function InvestorDetail() {
 //         image={img4c2c362e8d8fa557788c556795d32fae}
 //         title={section.title}
 //       />
-//       <div className="page-grid__content" id="content">
+//       <div className="page-grid__content">
 //         <div>
 //           <Link to="/investors" className="button__back">
 //             Назад

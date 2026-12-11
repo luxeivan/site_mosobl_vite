@@ -86,7 +86,7 @@ export default function InformationDisclosuresItem() {
         image={imgf4f40bee4b8a3fb6f95707a4da41d873}
         title={informationDisclosureItem && informationDisclosureItem.title}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div>
           <Link to="/informationDisclosures" className="button__back">
             Назад
@@ -112,7 +112,7 @@ export default function InformationDisclosuresItem() {
                 return false;
               } else {
                 return (
-                  <li className="page-grid__content" id="content" key={index}>
+                  <li className="page-grid__content" key={index}>
                     <div className="row-docs-age">
                       <h3 className="row-docs-age__caption line-bottom">
                         {item.title}

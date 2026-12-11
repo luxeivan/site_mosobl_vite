@@ -10,7 +10,7 @@ export default function CustomerService() {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <TopImage image={img3801d8dbad0155e175330105a314be91} title={"Обслуживание потребителей"} />
 
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         
         <Link to="/filials" className="accordion-row" style={{ marginBottom: "40px", display: "block" }}>
           {/* это не аккордеон, а карточка-ссылка: интерактивна сама ссылка,

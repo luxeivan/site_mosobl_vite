@@ -17,7 +17,7 @@ export default function ConsolidationOfElectric() {
         image={imgce9f86d084ddc1e80da3b2479c9625a2}
         title={"Консолидация электросетевого имущества"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         {/* 2 абзаца текста вверху страницы */}
         <div className="text-area">
           <p>
@@ -35,10 +35,7 @@ export default function ConsolidationOfElectric() {
         {/* Документы, предоставляемые физическими лицами */}
         <Accordion title="Документы, предоставляемые физическими лицами">
           <div className="text-area">
-            <div
-              className="text-area"
-              id="i-13-i-12-bitrix-news-detail-default-IjWcdmnFDmaA"
-            >
+            <div className="text-area">
               {/* <ul className="grid-list">
                 <li>
                   Официальное письмо от собственника имущества на имя
@@ -218,10 +215,7 @@ export default function ConsolidationOfElectric() {
         {/* Документы, предоставляемые юридическими лицами */}
         <Accordion title="Документы, предоставляемые юридическими лицами">
           <div className="text-area">
-            <div
-              className="text-area"
-              id="i-13-i-12-bitrix-news-detail-default-IjWcdmnFDmaA"
-            >
+            <div className="text-area">
               <ul className="grid-list">
                 <li>
                   Заявление от собственника(-ов) объекта(-ов) (доверенного

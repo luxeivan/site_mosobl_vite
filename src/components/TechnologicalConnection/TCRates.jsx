@@ -21,7 +21,7 @@ export default function TCRates() {
   }, []);
 
   return (
-    <div className="page-grid__content" id="content">
+    <div className="page-grid__content">
       <TopImage image={imgfile178scaled} title={"Тарифы на ТП"} />
       <div>
         <div className="text-area">
@@ -238,7 +238,7 @@ export default function TCRates() {
 
 // export default function TCRates() {
 //   return (
-//     <div className="page-grid__content" id="content">
+//     <div className="page-grid__content">
 // <div className="text-area">
 //   <p>
 //     Порядок расчета платы за технологическое присоединение для всех групп

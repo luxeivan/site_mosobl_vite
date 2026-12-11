@@ -22,7 +22,7 @@ export default function History() {
         image={img368a30788385c0bb5f5fef6f72128109}
         title={"Миссия компании"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="text-area">
           <p>
             "Энергия Подмосковья!" — именно под таким девизом сегодня работает

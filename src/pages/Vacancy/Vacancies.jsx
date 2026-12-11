@@ -28,7 +28,7 @@
 //       {/* <TopImage title={"Моя карьера"} image={vacan_img} /> */}
 //       <TopImage title={"Моя карьера"} />
 
-//       <div className="page-grid__content" id="content">
+//       <div className="page-grid__content">
 //         {isMobile ? (
 //           // Мобильная верстка: блоки идут вертикально друг под другом
 //           <Space direction="vertical" style={{ width: "100%" }}>
@@ -76,7 +76,7 @@ export default function Vacancies() {
       transition={{ duration: 0.5 }}
     >
       <TopImage image={vacan_img} title={"Моя карьера"} />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <p style={{ textAlign: "center", marginBottom: "10px" }}></p>
         <div className="vacancies-main">
           <div className="vacancies-main__item vacancies">

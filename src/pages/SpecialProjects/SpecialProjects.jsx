@@ -214,7 +214,7 @@ export default function SpecialProjects() {
 //       />
 //       <div className="container">
 
-//       {/* <div className={styles.content} id="content"> */}
+//       {/* <div className={styles.content}> */}
 //        <Flex className={styles.content} gap={20} align="stretch" wrap>
 
 //           {events.sort((a, b) => b.sort - a.sort).map((event) => (

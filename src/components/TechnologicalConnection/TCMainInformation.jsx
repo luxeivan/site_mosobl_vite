@@ -2,7 +2,7 @@ import React from "react";
 
 export default function TCMainInformation() {
   return (
-    <div className="page-grid__content" id="content">
+    <div className="page-grid__content">
       <div className="text-area">
         <h3>Технологическое присоединение </h3>
         <p>

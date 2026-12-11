@@ -16,7 +16,7 @@ export default function Consumers() {
         image={img37550ba6c53ac1236dc634e6c4f22cc1}
         title={"Потребителям сетевой организации"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="text-area">
           <p>
             <b>Уважаемые клиенты!</b>

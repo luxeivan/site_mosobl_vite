@@ -218,7 +218,7 @@ const AdditionalServices = () => {
 
   if (isLoading) {
     return (
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <p>Загрузка...</p>
       </div>
     );
@@ -367,7 +367,7 @@ const AdditionalServices = () => {
 
       <div
         className="page-grid__content"
-        id="content"
+       
       >
         <Collapse
           accordion

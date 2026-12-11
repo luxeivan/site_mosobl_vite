@@ -47,7 +47,7 @@ export default function CompanyRatings() {
         image={imgb04877a3110d6b586d064fc3a2853c70}
         title={"Рейтинговое агентство АКРА"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <ul>
           {ratings.map((rating, index) => (
             <li key={index} className="page-grid__content__li">
@@ -121,7 +121,7 @@ export default function CompanyRatings() {
 //         image={imgb04877a3110d6b586d064fc3a2853c70}
 //         title={"Рейтинги Компании"}
 //       />
-//       <div className="page-grid__content" id="content">
+//       <div className="page-grid__content">
 //         <h1>123</h1>
 //         <p>Вот тут вёрстка</p>
 //       </div>

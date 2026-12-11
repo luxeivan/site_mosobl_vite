@@ -16,7 +16,7 @@ export default function CreditRating() {
       transition={{ duration: 0.5 }}
     >
       <TopImage title={"Кредитный рейтинг"} />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="page-creditRating">
           <img
             className="page-creditRating__img"

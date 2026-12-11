@@ -41,7 +41,7 @@ export default function ProductionPrograms() {
         image={img37550ba6c53ac1236dc634e6c4f22cc1}
         title={"Программа повышения надёжности электроснабжения"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="text-area">
           <MapView
             center={[55.754475, 37.621869]}

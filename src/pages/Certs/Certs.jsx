@@ -18,7 +18,7 @@ export default function Certs() {
         image={img4c2c362e8d8fa557788c556795d32fae}
         title={"Сертификаты"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="row-docs-age">
           <a
             className="doc-line"

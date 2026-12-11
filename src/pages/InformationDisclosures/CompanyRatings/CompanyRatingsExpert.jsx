@@ -99,7 +99,7 @@ export default function CompanyRatingsExpert() {
         image={imgb04877a3110d6b586d064fc3a2853c70}
         title={"Рейтинговое агентство АО «Эксперт РА»"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         {SECTION_YEARS.map((year) => {
           const items = ratingsByYear[year] || [];
 

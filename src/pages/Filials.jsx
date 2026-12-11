@@ -45,7 +45,7 @@ export default function Filials() {
       transition={{ duration: 0.5 }}
     >
       <TopImage title={"Филиалы"} />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div className="branch-post">
           <h4 className="branch-post__caption">Аппарат управления</h4>
           <span className="branch-post__adrees">

@@ -47,7 +47,7 @@ export default function PlannedOutages() {
         // image={img1327b1c06a19e1362c9d6bc894981c97}
         title={"Плановые отключения"}
       />
-      <div className="page-grid__content" id="content">
+      <div className="page-grid__content">
         <div
           className="text-area creditRating"
           style={{
