@@ -87,3 +87,47 @@ test.describe("горизонтальный скролл", () => {
     });
   }
 });
+
+// Полоса телефонов в мобильной шапке: один ряд под линией шапки, подпись
+// под номером. Раньше это были две строки «подпись + номер» на всю ширину,
+// которые занимали ~110px и отжимали заголовок страницы.
+test.describe("телефоны в мобильной шапке", () => {
+  for (const width of [360, 390, 575, 767]) {
+    test(`ширина ${width}px: одна строка, подписи на месте`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/creditRating", { waitUntil: "domcontentloaded" });
+      await expect(page.locator(".page-header__wrap_mob").first()).toBeVisible({
+        timeout: 20000,
+      });
+
+      const band = await page.evaluate(() => {
+        const section = document.querySelector(".mob-contact");
+        const wraps = [...document.querySelectorAll(".page-header__wrap_mob")];
+        const box = section.getBoundingClientRect();
+        return {
+          height: Math.round(box.height),
+          rows: new Set(
+            wraps.map((el) => Math.round(el.getBoundingClientRect().top)),
+          ).size,
+          labels: wraps.map((el) => {
+            const label = el.querySelector(".page-header__text_mob");
+            const rect = label.getBoundingClientRect();
+            return { text: label.textContent.trim(), width: Math.round(rect.width) };
+          }),
+          scrollX:
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        };
+      });
+
+      expect(band.rows, "оба номера в одной строке").toBe(1);
+      expect(band.height, "полоса не выше 60px").toBeLessThan(60);
+      expect(band.scrollX).toBe(0);
+      // подпись видима (не скрыта sr-only) и не пустая
+      for (const label of band.labels) {
+        expect(label.text.length).toBeGreaterThan(0);
+        expect(label.width).toBeGreaterThan(20);
+      }
+    });
+  }
+});
