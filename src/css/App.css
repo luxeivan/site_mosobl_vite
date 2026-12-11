@@ -7809,6 +7809,22 @@ button.link-block__link-row {
   margin-right: 8px;
 }
 
+/* На узких экранах подсказка у телефонов (360px) упиралась в правый край и
+   растягивала страницу по горизонтали — скролл был даже без наведения.
+   Здесь раскрываем её влево, «острый» угол — справа. На десктопе всё как было. */
+@media (max-width: 1200px) {
+  .page-header .circle-hint__hint {
+    left: auto;
+    right: 11px;
+  }
+
+  .page-header .circle-hint__hint .circle-hint__wrap-text {
+    -webkit-border-radius: 4px 0 4px 4px;
+    -moz-border-radius: 4px 0 4px 4px;
+    border-radius: 4px 0 4px 4px;
+  }
+}
+
 .page-header__tel {
   font-weight: 700;
   font-size: 18px;
@@ -7955,11 +7971,22 @@ button.link-block__link-row {
 }
 
 .navigation {
+  /* боковой отступ пункта меню: от него зависят и отступы списка, и позиция
+     выпадающего подменю — на узких экранах уменьшается одним значением */
+  --nav-item-pad: 37px;
   -webkit-box-flex: 1;
   -webkit-flex-grow: 1;
   -moz-box-flex: 1;
   -ms-flex-positive: 1;
   flex-grow: 1;
+}
+
+/* на 1024–1200 восемь пунктов с отступом 37px не помещались и растягивали
+   страницу по горизонтали */
+@media (max-width: 1200px) {
+  .navigation {
+    --nav-item-pad: 20px;
+  }
 }
 
 .navigation__list {
@@ -7968,11 +7995,11 @@ button.link-block__link-row {
   display: -moz-box;
   display: -ms-flexbox;
   display: flex;
-  margin: 0 -37px;
+  margin: 0 calc(var(--nav-item-pad) * -1);
 }
 
 .navigation__item {
-  padding: 0 37px;
+  padding: 0 var(--nav-item-pad);
   position: relative;
 }
 
@@ -8032,7 +8059,7 @@ button.link-block__link-row {
 
 .nav-menu {
   position: absolute;
-  left: 37px;
+  left: var(--nav-item-pad);
   top: 100%;
   min-width: 352px;
   width: auto;
