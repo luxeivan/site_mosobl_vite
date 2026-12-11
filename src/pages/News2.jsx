@@ -2,12 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import dayjs from "dayjs";
-import { DatePicker, Modal, Spin } from "antd";
+import { DatePicker, Modal } from "antd";
 import { LeftOutlined, PlayCircleFilled, RightOutlined } from "@ant-design/icons";
 import Lightbox from "yet-another-react-lightbox";
 import { Counter, Download, Fullscreen, Slideshow, Zoom } from "yet-another-react-lightbox/plugins";
 import "yet-another-react-lightbox/styles.css";
 import TopImage from "../components/TopImage";
+import AsyncState from "../components/AsyncState/AsyncState";
 import { addressServer } from "../config";
 import heroImage from "../img/5d1dda82e3641ae19df5a51619ffb49c.jpg";
 import vkIcon from "../img/34512673ce61b0db299f7e2405ac60e9.svg";
@@ -306,20 +307,30 @@ function SocialBlock() {
 export default function News2() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [rutubeMeta, setRutubeMeta] = useState({});
   const [videoItem, setVideoItem] = useState(null);
   const [photoIndex, setPhotoIndex] = useState(-1);
   const [selectedNewsDate, setSelectedNewsDate] = useState(null);
 
+  const [reloadKey, setReloadKey] = useState(0);
+
   useEffect(() => {
     let alive = true;
+    setLoading(true);
+    setLoadError("");
     fetchNews()
       .then((rows) => {
         if (alive) setItems(rows);
       })
       .catch((error) => {
         console.error("Ошибка загрузки новостей:", error);
-        if (alive) setItems([]);
+        if (alive) {
+          setItems([]);
+          setLoadError(
+            "Сервис новостей временно недоступен. Попробуйте обновить страницу чуть позже."
+          );
+        }
       })
       .finally(() => {
         if (alive) setLoading(false);
@@ -327,7 +338,7 @@ export default function News2() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [reloadKey]);
 
   useEffect(() => {
     const videoIds = [...new Set(items.map((item) => item.rutubeId).filter(Boolean))].filter(
@@ -450,8 +461,14 @@ export default function News2() {
       </div>
 
       <div className={styles.content}>
-        {loading ? (
-          <Spin size="large" className={styles.loader} />
+        {loading || loadError || !items.length ? (
+          <AsyncState
+            loading={loading}
+            error={loadError}
+            empty={!items.length}
+            emptyText="Новостей пока нет."
+            onRetry={() => setReloadKey((key) => key + 1)}
+          />
         ) : (
           <>
             <NewsRail

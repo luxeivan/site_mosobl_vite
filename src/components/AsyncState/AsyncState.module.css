@@ -1,0 +1,46 @@
+/* Состояния списков: загрузка / ошибка / пусто. Оформление — своё, на токенах;
+   из antd берём только спиннер как элемент поведения. */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 220px;
+  padding: 32px 16px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.text {
+  margin: 0;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+.retry {
+  margin-top: 4px;
+  padding: 10px 24px;
+  border-radius: 4px;
+  background-color: var(--color-brand);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry:hover {
+  background-color: rgba(var(--color-brand-rgb), 0.85);
+}

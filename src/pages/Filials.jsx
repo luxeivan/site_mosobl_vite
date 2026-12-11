@@ -4,7 +4,7 @@ import MapView from "../components/Map/MapView";
 import { addressServer } from "../config";
 import { motion } from "framer-motion";
 import TopImage from "../components/TopImage";
-import loading from "../img/loading.png";
+import AsyncState from "../components/AsyncState/AsyncState";
 import { strapiGet } from "../api/client";
 const FILIAL_POINT_ICON = `${addressServer}/uploads/Point1_0971a3cd12.svg?updated_at=2022-10-26T13:39:22.952Z`;
 // const filials = [
@@ -22,20 +22,35 @@ const FILIAL_POINT_ICON = `${addressServer}/uploads/Point1_0971a3cd12.svg?update
 
 export default function Filials() {
   const [filials, setFilials] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let alive = true;
     setIsLoading(true);
+    setLoadError("");
     strapiGet(`/api/filialies?populate=proizvodstvennye_otdeleniyas`)
       .then((data) => {
-        setIsLoading(false);
-        setFilials(data.data);
+        if (alive) setFilials(data.data || []);
       })
       .catch((err) => {
         console.error(err);
-        setFilials([]);
+        if (alive) {
+          setFilials([]);
+          setLoadError(
+            "Список филиалов временно недоступен. Попробуйте обновить страницу чуть позже."
+          );
+        }
+      })
+      .finally(() => {
+        // раньше в catch не снимали isLoading — страница крутила картинку загрузки вечно
+        if (alive) setIsLoading(false);
       });
-  }, []);
+    return () => {
+      alive = false;
+    };
+  }, [reloadKey]);
 
   return (
     <motion.div
@@ -65,10 +80,14 @@ export default function Filials() {
         </div>
         <h4 className="branch-post__caption">Филиалы</h4>
         <div className="branches">
-          {isLoading ? (
-            <div className="isLoading">
-              <img className="isLoading__img" src={loading} alt="" loading="lazy" decoding="async" width={296} height={323}/>
-            </div>
+          {isLoading || loadError || !filials.length ? (
+            <AsyncState
+              loading={isLoading}
+              error={loadError}
+              empty={!filials.length}
+              emptyText="Филиалы не найдены."
+              onRetry={() => setReloadKey((key) => key + 1)}
+            />
           ) : (
             <div className="branches__grid">
               {filials &&
