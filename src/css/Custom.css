@@ -253,7 +253,9 @@ button.wrap-link {
 
 .caption-row__caption {
   cursor: pointer;
-}@media (max-width: 575px) {
+}
+
+@media (max-width: 575px) {
   .page-footer__wrapper {
     display: flex;
     flex-direction: column;
@@ -1174,7 +1176,9 @@ th {
     font-size: 40px;
     line-height: 48px;
   }
-}@media (max-width: 1200px) {
+}
+
+@media (max-width: 1200px) {
   .link-block__drop-down {
     max-height: inherit;
   }
@@ -1183,7 +1187,9 @@ th {
   .link-block__item--active {
     display: block;
   }
-}@media (max-width: 1023px) {
+}
+
+@media (max-width: 1023px) {
   .main-info__item {
     flex-wrap: wrap;
     justify-content: center;
@@ -1214,7 +1220,9 @@ th {
   .qr-punkte-comp__link {
     display: block;
   }
-}@media (max-width: 767px) {
+}
+
+@media (max-width: 767px) {
   .planned-notification__area {
     max-width: 100%;
   }
@@ -1254,7 +1262,9 @@ th {
     min-height: 280px;
     padding-top: 118px;
   }
-}@media (max-width: 575px) {
+}
+
+@media (max-width: 575px) {
   .creditRating {
     max-width: 320px;
   }
@@ -1381,7 +1391,9 @@ main:focus {
   /* 130px сверху — как у полосы с картинкой: под фиксированной шапкой */
   min-height: 235px;
   padding: 140px 0 40px;
-}@media (max-width: 768px) {
+}
+
+@media (max-width: 768px) {
   .first-screen-inner--plain .first-screen-inner__container {
     /* сверху — место под полосу телефонов (.mob-contact), см. правило выше */
     min-height: 170px;
