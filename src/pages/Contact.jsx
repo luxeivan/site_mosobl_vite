@@ -45,7 +45,7 @@ const CONTACTS = [
     label: "Дополнительные услуги",
     value: "uslugi@mosoblenergo.ru",
     href: "mailto:uslugi@mosoblenergo.ru",
-    hint: "Услуги, зарядные станции, товарно-материальные ценности",
+    hint: "Только вопросы по дополнительным услугам",
   },
 ];
 
@@ -129,7 +129,6 @@ function CopyButton({ value, label }) {
           />
         )}
       </svg>
-      <span className={styles.copyText}>{copied ? "Скопировано" : "Копировать"}</span>
     </button>
   );
 }

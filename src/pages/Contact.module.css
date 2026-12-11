@@ -210,20 +210,20 @@
   color: var(--color-brand);
 }
 
+/* Кнопка-иконка: адрес длинный, подпись «Копировать» рядом с ним рвала строку.
+   Название действия — в `aria-label`, состояние «скопировано» — галочка. */
 .copyButton {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
   border: 1px solid rgba(var(--color-ink-rgb), 0.18);
   border-radius: var(--radius-sm);
   background-color: transparent;
   color: var(--color-text-muted);
-  font: inherit;
-  font-size: 13px;
-  line-height: 18px;
-  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
 }
@@ -240,23 +240,11 @@
 
 .copyIcon {
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
 }
 
-/* На узких экранах текст кнопки скрыт — остаётся иконка с aria-label */
 @media (max-width: 575px) {
-  .copyText {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
   .card,
   .addressCard {
     padding: 18px;
