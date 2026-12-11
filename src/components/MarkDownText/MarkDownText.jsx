@@ -1,7 +1,13 @@
 import React from "react";
-import { Typography } from "antd";
 import Markdown from "markdown-to-jsx";
 import styles from "./MarkDownText.module.css";
+
+// Обёртка markdown-текста: нужна, чтобы правила списков в модуле не были
+// глобальными (CSS-модули теги не скоупит). markdown-to-jsx ждёт в `wrapper`
+// компонент/тег, а не объект с props.
+function MarkdownRoot({ children }) {
+  return <div className={styles.root}>{children}</div>;
+}
 
 export default function MarkDownText({ children, }) {
   if (typeof children !== "string") {
@@ -10,86 +16,44 @@ export default function MarkDownText({ children, }) {
   return (
     <Markdown
       options={{
-        // forceBlock: true,
-        // forceInline: true,
-        // forceWrapper:true,
+        forceWrapper: true,
+        wrapper: MarkdownRoot,
         overrides: {
-          
           p: {
             props: {
               className: styles.para,
             },
           },
-          span:{
-            props:{
-              className:styles.text
-            }
-          },
-          text:{
-            props:{
-              className:styles.text
-            }
-          },
-          h2: {
-            component: Typography.Title,
+          span: {
             props: {
-              className: styles.heading,
-              level: 2,
+              className: styles.text,
             },
           },
-          h3: {
-            component: Typography.Title,
+          text: {
             props: {
-              className: styles.heading,
-              level: 3,
+              className: styles.text,
             },
           },
-          h4: {
-            component: Typography.Title,
-            props: {
-              className: styles.heading,
-              level: 4,
-            },
-          },
-          h5: {
-            component: Typography.Title,
-            props: {
-              className: styles.heading,
-              level: 5,
-            },
-          },
+          // Заголовки — обычными тегами: antd `Typography.Title` давал свои
+          // поля/цвета, которые перебивали стили контента (`.text-area h2`).
+          h2: { props: { className: styles.heading } },
+          h3: { props: { className: styles.heading } },
+          h4: { props: { className: styles.heading } },
+          h5: { props: { className: styles.heading } },
+          h6: { props: { className: styles.heading } },
           a: {
             props: {
               className: styles.link,
             },
           },
-          h6: {
-            component: Typography.Title,
-            props: {
-              className: styles.heading,
-              level: 5,
-            },
-          },
-          strong: {
-            props: {
-              className: styles.strong,
-            },
-          },
           table: {
             props: {
-            
               className: styles.table,
             },
           },
-          
           ul: {
             props: {
               className: styles.ul,
-            },
-          },
-          li: {
-            props: {
-              // className: styles.li,
             },
           },
         },

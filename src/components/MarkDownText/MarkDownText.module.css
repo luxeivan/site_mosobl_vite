@@ -37,27 +37,25 @@
   /* text-align: justify; */
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-
-}
-ul {
+/* Правила ниже — только для содержимого компонента. Раньше это были голые
+   теги (ul/li/strong), а CSS-модули теги не скоупит: они были глобальными и
+   применялись ко всем спискам на страницах, где загружен модуль, — меню шапки,
+   соцсписку в подвале, любым ul/li в .text-area. */
+.root ul {
   line-height: 27px;
   margin-bottom: 20px;
 }
-li {
-  font-size: 18px; 
-}
-.heading {
-  color: aqua;
+
+.root li {
+  font-size: 18px;
 }
 
-strong {
-  font-size: 18px; 
+.root strong {
+  font-size: 18px;
+}
+
+.heading {
+  color: var(--color-ink);
 }
 
 .tableDescription tr td:last-child,
@@ -71,7 +69,8 @@ strong {
 
 .link {
   font-size: 16px;
-  color: #1677ff;
+  /* было #1677ff (дефолтный синий antd) — ссылки в контенте брендовые */
+  color: var(--color-link);
 }
 
 .link:hover{
