@@ -8,6 +8,7 @@ import img4c2c362e8d8fa557788c556795d32fae from "../../img/photo_534368487575820
 import { strapiGet } from "../../api/client";
 import { DocLine } from "../../components/DocList/DocList";
 import Accordion from "../../components/Accordion/Accordion";
+import AsyncState from "../../components/AsyncState/AsyncState";
 
 const EXPERT_GROUP_MARKER = "Эксперт РА";
 const SECTION_YEARS = [2026, 2025];
@@ -106,18 +107,49 @@ function ExpertYearSections({ filesSort }) {
 export default function InvestorDetail() {
   const params = useParams();
   const [section, setSection] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let alive = true;
+    setIsLoading(true);
+    setLoadError("");
     strapiGet(`/api/investorams/${params.id}?populate[groupInfo][populate][files_sort][populate]=files`)
       .then((data) => {
-        setSection(data.data);
+        if (alive) setSection(data.data);
       })
       .catch((err) => {
         console.error(err);
+        if (!alive) return;
+        setSection(null);
+        setLoadError(
+          "Не удалось загрузить раздел. Попробуйте обновить страницу чуть позже."
+        );
+      })
+      .finally(() => {
+        if (alive) setIsLoading(false);
       });
-  }, [params.id]);
+    return () => {
+      alive = false;
+    };
+  }, [params.id, reloadKey]);
 
-  if (!section || !section) return <div>Загрузочка...</div>;
+  // Раньше здесь стоял `if (!section) return <div>Загрузочка...</div>` —
+  // и при ошибке запроса «Загрузочка…» висела навсегда.
+  if (isLoading || loadError || !section) {
+    return (
+      <div className="page-grid__content">
+        <AsyncState
+          loading={isLoading}
+          error={loadError}
+          empty={!section}
+          emptyText="Раздел не найден."
+          onRetry={() => setReloadKey((key) => key + 1)}
+        />
+      </div>
+    );
+  }
 
   return (
     <motion.div

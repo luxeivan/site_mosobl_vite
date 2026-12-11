@@ -5,23 +5,40 @@ import TopImage from "../../components/TopImage";
 import img4c2c362e8d8fa557788c556795d32fae from "../../img/photo_5343684875758200971_y.jpg";
 import logointerfax from "../../img/logointerfax.png";
 import { strapiGet } from "../../api/client";
+import AsyncState from "../../components/AsyncState/AsyncState";
 
 export default function Investors() {
   const [investorSections, setInvestorSections] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let alive = true;
+    setIsLoading(true);
+    setLoadError("");
     strapiGet(`/api/investorams?populate=*`)
       .then((data) => {
-       
+        if (!alive) return;
         setInvestorSections(
           data.data.sort((a, b) => a.sort - b.sort)
         );
       })
       .catch((err) => {
         console.error(err);
+        if (!alive) return;
         setInvestorSections([]);
+        setLoadError(
+          "Не удалось загрузить разделы. Попробуйте обновить страницу чуть позже."
+        );
+      })
+      .finally(() => {
+        if (alive) setIsLoading(false);
       });
-  }, []);
+    return () => {
+      alive = false;
+    };
+  }, [reloadKey]);
 
   return (
     <motion.div
@@ -76,9 +93,17 @@ export default function Investors() {
           </a>
         </p>
 
+        {isLoading || loadError || !investorSections.length ? (
+          <AsyncState
+            loading={isLoading}
+            error={loadError}
+            empty={!investorSections.length}
+            emptyText="Разделы пока не заполнены."
+            onRetry={() => setReloadKey((key) => key + 1)}
+          />
+        ) : (
         <ul>
-          {investorSections &&
-            investorSections.map((item, index) => (
+          {investorSections.map((item, index) => (
               <li key={index} className="investorSections__item li__margin-top">
                 <Link
                   className="link-row link-row--change"
@@ -101,6 +126,7 @@ export default function Investors() {
               </li>
             ))}
         </ul>
+        )}
       </div>
     </motion.div>
   );

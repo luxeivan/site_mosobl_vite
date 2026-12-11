@@ -3,6 +3,7 @@ import React, { useCallback } from "react";
 import { useState } from "react";
 import { useEffect } from "react";
 import MapView from "./Map/MapView";
+import AsyncState from "./AsyncState/AsyncState";
 import mapStyles from "./ElectricChargingStations.module.css";
 import { chargingAddressServer } from "../config";
 import chargingIco from "../img/Chargingico.png";
@@ -112,6 +113,8 @@ export default React.memo(function ElectricChargingStations() {
   const [currentOpenRow, setCurrentOpenRow] = useState();
   const [copy, setCopy] = useState([]);
   const [powerFilter, setPowerFilter] = useState("all");
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
   const [showUnavailable, setShowUnavailable] = useState(true);
   // function getStation(page = 1) {
   //   axios
@@ -142,6 +145,9 @@ export default React.memo(function ElectricChargingStations() {
       );
     } catch (err) {
       console.error(err);
+      setLoadError(
+        "Не удалось загрузить список зарядных станций. Попробуйте обновить страницу чуть позже."
+      );
       return;
     }
 
@@ -160,8 +166,10 @@ export default React.memo(function ElectricChargingStations() {
   }
 
   useEffect(() => {
+    // раньше при ошибке запроса оставался вечный спиннер: ни текста, ни повтора
+    setLoadError("");
     getAllStation();
-  }, []);
+  }, [reloadKey]);
 
   // Статусы станций берём из CMS: если станция не отключена (disabled), она доступна.
   // Внешний оператор больше не используется — сетью ЭЗС управляет PUNKT E.
@@ -341,11 +349,13 @@ export default React.memo(function ElectricChargingStations() {
           />
         </>
       ) : (
-        <>
-          <div className="loader-area">
-            <span className="loader"></span>
-          </div>
-        </>
+        <AsyncState
+          loading={!loadError}
+          error={loadError}
+          empty={!loadError}
+          emptyText="Станций пока нет."
+          onRetry={() => setReloadKey((key) => key + 1)}
+        />
       )}
       {copy.length > 0 && (
         <>

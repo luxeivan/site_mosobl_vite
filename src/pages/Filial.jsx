@@ -8,21 +8,38 @@ import TopImage from "../components/TopImage";
 import { strapiGet } from "../api/client";
 import { setPageTitle } from "../seo/meta";
 import Accordion from "../components/Accordion/Accordion";
+import AsyncState from "../components/AsyncState/AsyncState";
 const FILIAL_POINT_ICON = `${addressServer}/uploads/Point1_0971a3cd12.svg?updated_at=2022-10-26T13:39:22.952Z`;
 export default function Filial() {
   const [filial, setFilial] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
   const params = useParams();
 
   useEffect(() => {
+    let alive = true;
+    setIsLoading(true);
+    setLoadError("");
     strapiGet(`/api/filialies/${params.id}?populate[0]=proizvodstvennye_otdeleniyas&populate[1]=kontakties&populate[2]=proizvodstvennye_otdeleniyas.kontakties&populate[3]=work_schedule&populate[4]=proizvodstvennye_otdeleniyas.work_schedule`)
       .then((data) => {
-        setFilial(data.data)
+        if (alive) setFilial(data.data);
       })
       .catch((err) => {
         console.error(err);
+        if (!alive) return;
         setFilial({});
+        setLoadError(
+          "Не удалось загрузить данные филиала. Попробуйте обновить страницу чуть позже."
+        );
+      })
+      .finally(() => {
+        if (alive) setIsLoading(false);
       });
-  }, [params.id]);
+    return () => {
+      alive = false;
+    };
+  }, [params.id, reloadKey]);
 
   // Заголовок вкладки — по названию филиала
   useEffect(() => {
@@ -32,6 +49,16 @@ export default function Filial() {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <TopImage title={"Информация о компании"} />
       <div className="page-grid__content">
+        {isLoading || loadError || !filial?.name ? (
+          <AsyncState
+            loading={isLoading}
+            error={loadError}
+            empty={!filial?.name}
+            emptyText="Филиал не найден."
+            onRetry={() => setReloadKey((key) => key + 1)}
+          />
+        ) : (
+        <>
         {/* <div>
         <Link to="/filials" className="button__back">
           Назад
@@ -137,6 +164,8 @@ export default function Filial() {
           </div>*/}
           </div>
         </section>
+        </>
+        )}
       </div>
       <MapView
         center={[55.76, 37.64]}

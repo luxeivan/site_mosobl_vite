@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import imgf4f40bee4b8a3fb6f95707a4da41d873 from "../../img/f4f40bee4b8a3fb6f95707a4da41d873.jpg";
 import { strapiGet } from "../../api/client";
+import AsyncState from "../../components/AsyncState/AsyncState";
 
 const docNumber = (name) => {
   const m = (name || "").match(/Изменения\s*№\s*(\d+)/i);
@@ -31,18 +32,35 @@ export default function InformationDisclosuresItem() {
   );
 
   const [copy, setCopy] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let alive = true;
+    setIsLoading(true);
+    setLoadError("");
     strapiGet(`/api/information-disclosures/${params.id}?populate[0]=groupInfo&populate[1]=groupInfo.list_files&populate[2]=groupInfo.list_files.file`)
       .then((data) => {
+        if (!alive) return;
         setinformationDisclosureItem(data.data);
         setCopy(data.data);
       })
       .catch((err) => {
         console.error(err);
+        if (!alive) return;
         setinformationDisclosureItem({});
+        setLoadError(
+          "Не удалось загрузить документы. Попробуйте обновить страницу чуть позже."
+        );
+      })
+      .finally(() => {
+        if (alive) setIsLoading(false);
       });
-  }, []);
+    return () => {
+      alive = false;
+    };
+  }, [params.id, reloadKey]);
 
   const handlerSearch = (event) => {
     let copyObj = JSON.parse(JSON.stringify(copy));
@@ -73,6 +91,16 @@ export default function InformationDisclosuresItem() {
         title={informationDisclosureItem && informationDisclosureItem.title}
       />
       <div className="page-grid__content">
+        {isLoading || loadError || !informationDisclosureItem?.groupInfo ? (
+          <AsyncState
+            loading={isLoading}
+            error={loadError}
+            empty={!informationDisclosureItem?.groupInfo}
+            emptyText="Документы по этому разделу не найдены."
+            onRetry={() => setReloadKey((key) => key + 1)}
+          />
+        ) : (
+        <>
         <div>
           <Link to="/informationDisclosures" className="button__back">
             Назад
@@ -119,6 +147,8 @@ export default function InformationDisclosuresItem() {
               }
             })}
         </ul>
+        </>
+        )}
       </div>
     </motion.div>
   );

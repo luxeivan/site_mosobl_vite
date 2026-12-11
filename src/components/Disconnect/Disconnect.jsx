@@ -4,6 +4,7 @@ import { externalApi } from "../../api/client";
 import { endpoints } from "../../config";
 import { DatePicker } from "antd";
 import Accordion from "../Accordion/Accordion";
+import AsyncState from "../AsyncState/AsyncState";
 
 // Временно отключено по задаче 2026-08-11: карта плановых и кнопки "Показать на карте".
 
@@ -15,10 +16,13 @@ export default function Disconnect() {
   const [isLoading, setIsLoading] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [plannedDays, setPlannedDays] = useState([]);
+  const [reloadKey, setReloadKey] = useState(0);
   const outagesCacheRef = useRef(new globalThis.Map());
   const plannedDaysCacheRef = useRef(new globalThis.Map());
 
   const plannedOutagesUrl = endpoints.jtnPlannedOutages;
+
+  const reload = () => setReloadKey((key) => key + 1);
 
   useEffect(() => {
     let isCancelled = false;
@@ -77,7 +81,7 @@ export default function Disconnect() {
     return () => {
       isCancelled = true;
     };
-  }, [currentDate, plannedOutagesUrl]);
+  }, [currentDate, plannedOutagesUrl, reloadKey]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -187,17 +191,17 @@ export default function Disconnect() {
           При включении делать на src/components/Map/MapView — Яндекс.Карты убраны с сайта. */}
 
       <div className="disconnect__area">
-        {isLoading && (
-          <div className="disconnect__status">
-            Загружаем плановые отключения...
-          </div>
-        )}
-        {!isLoading && loadError && (
-          <div className="disconnect__status disconnect__status--error">
-            {loadError}
-          </div>
-        )}
+        {isLoading || loadError || !Object.keys(listDisconnect || {}).length ? (
+          <AsyncState
+            loading={isLoading}
+            error={loadError}
+            empty
+            emptyText="Отключений на эту дату нет"
+            onRetry={reload}
+          />
+        ) : null}
         {!isLoading &&
+          !loadError &&
           listDisconnect &&
           Object.keys(listDisconnect).length !== 0 && (
             <ul className="disconnect__list">
@@ -355,12 +359,7 @@ export default function Disconnect() {
               })}
             </ul>
           )}
-        {!isLoading &&
-          !loadError &&
-          listDisconnect &&
-          Object.keys(listDisconnect).length === 0 && (
-            <h2>Отключений на эту дату нет</h2>
-          )}
+
       </div>
     </div>
   );

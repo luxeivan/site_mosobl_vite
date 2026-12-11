@@ -22,6 +22,7 @@ import {
 import { addressServer } from "../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
+import AsyncState from "../../components/AsyncState/AsyncState";
 import imgb04877a3110d6b586d064fc3a2853c70 from "../../img/b04877a3110d6b586d064fc3a2853c70.jpg";
 import pdfIcon from "../../img/pdf.svg";
 import docIcon from "../../img/doc.svg";
@@ -104,18 +105,38 @@ export default function InformationDisclosureTest() {
   const [globalQuery, setGlobalQuery] = useState("");
 
   const [catDrawer, setCatDrawer] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let alive = true;
+    setIsLoading(true);
+    setLoadError("");
     strapiGet(`/api/information-disclosures?populate[0]=groupInfo&populate[1]=groupInfo.list_files&populate[2]=groupInfo.list_files.file`)
       .then((json) => {
+        if (!alive) return;
         const flat = (json.data || []).map((i) =>
           i.attributes ? { id: i.id, ...i.attributes } : i
         );
         flat.sort((a, b) => (a.sort || 0) - (b.sort || 0));
         setCategories(flat);
       })
-      .catch(console.error);
-  }, []);
+      .catch((error) => {
+        console.error(error);
+        if (!alive) return;
+        setCategories([]);
+        setLoadError(
+          "Не удалось загрузить документы. Попробуйте обновить страницу чуть позже."
+        );
+      })
+      .finally(() => {
+        if (alive) setIsLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [reloadKey]);
 
   useEffect(() => {
     if (isMobile) {
@@ -384,13 +405,21 @@ export default function InformationDisclosureTest() {
               </>
             )}
 
-            {!currentCat && (
+            {(isLoading || loadError) && (
+              <AsyncState
+                loading={isLoading}
+                error={loadError}
+                onRetry={() => setReloadKey((key) => key + 1)}
+              />
+            )}
+
+            {!isLoading && !loadError && !currentCat && (
               <Title level={3} style={{ textAlign: "center", marginTop: 60 }}>
                 Выберите категорию…
               </Title>
             )}
 
-            {currentCat && (
+            {!isLoading && !loadError && currentCat && (
               <>
                 <Title level={3}>{currentCat.title}</Title>
                 <Space style={{ marginBottom: 24, flexWrap: "wrap" }}>
