@@ -12,6 +12,7 @@
     "test:e2e:maps": "playwright test tests/maps.spec.js"
   },
   "dependencies": {
+    "@ant-design/icons": "^5.6.1",
     "@strapi/client": "^1.4.0",
     "antd": "^5.23.1",
     "axios": "^1.7.9",

@@ -1,0 +1,92 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  /* не даём кнопкам уехать под крестик закрытия */
+  padding-right: 4px;
+}
+
+.avatar {
+  flex: 0 0 auto;
+  height: 54px;
+  width: auto;
+  user-select: none;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.header > :last-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.status {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--color-text-muted);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3fbf5f;
+  box-shadow: 0 0 0 3px rgba(63, 191, 95, 0.16);
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding-right: 36px;
+  }
+
+  .headerText {
+    max-width: calc(100vw - 190px);
+  }
+}
+
+/* На телефоне окно занимает весь экран, как мессенджер. В antd 5 слот
+   `styles.container` отсутствует (он появился в 6-й версии), поэтому
+   полноэкранный режим задаём через `wrapClassName`. */
+.mobileWrap {
+  padding: 0;
+}
+
+.mobileWrap :global(.ant-modal) {
+  top: 0;
+  max-width: 100vw;
+  margin: 0;
+  padding-bottom: 0;
+}
+
+.mobileWrap :global(.ant-modal-content) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border-radius: 0;
+}
+
+.mobileWrap :global(.ant-modal-body) {
+  flex: 1 1 auto;
+  min-height: 0;
+}
