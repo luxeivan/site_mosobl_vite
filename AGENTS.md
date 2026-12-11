@@ -353,8 +353,14 @@ margin: 0; display: block; outline: none }`. Отсюда два следств�
 отдавать их в JS. **При смене палитры править оба файла.**
 
 - Шрифт: локальный **Oswald** (`src/fonts/Oswald`) + системный стек из `src/index.css`.
-- Основные стили — глобальные классы в `src/css/App.css`; точечные оверрайды — `Custom.css`.
+- Основные стили — глобальные классы в `src/css/app/*.css`; точечные оверрайды — `Custom.css`.
   Для новых независимых компонентов предпочтительны `*.module.css`.
+- `src/css/App.css` — **только `@import` частей** `src/css/app/01..12`. Раньше это был один файл
+  на 12 000 строк; нарезан на непрерывные куски (скрипт `agentDialog/split-css.mjs`, в git не входит),
+  поэтому порядок правил и каскад прежние. Имя файла — по преобладающей области
+  (`header`, `footer`, `content`, `blocks`, `forms`, `pages`), в первой строке — ключевые классы:
+  ищи нужный класс по `grep -l "\\.имя-класса" src/css/app/*.css`. Новые глобальные стили
+  добавляй в подходящую часть, а не в конец `App.css`.
 - `antd` v5 используется в Header/Cookie/формах; тема — через `theme.useToken()`.
 - Анимации — `framer-motion`, галереи — `react-photo-album` / `yet-another-react-lightbox`,
   флипбук — `react-pageflip`, markdown — `markdown-to-jsx`, xlsx — с CDN sheetjs.
