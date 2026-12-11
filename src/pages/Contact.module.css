@@ -1,0 +1,302 @@
+/* Страница контактов: сетка карточек на токенах бренда, без antd-вёрстки.
+   Модуль, потому что страница самостоятельная и глобальные классы ей не нужны. */
+
+.page {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 48px) var(--container-pad) clamp(48px, 5vw, 88px);
+}
+
+/* --- Секции --- */
+.section {
+  padding-top: clamp(20px, 2.4vw, 32px);
+}
+
+.section + .section {
+  margin-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid rgba(var(--color-ink-rgb), 0.12);
+}
+
+.sectionTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.sectionNote {
+  margin: 0 0 20px;
+  max-width: 70ch;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+/* --- Карточки телефонов и почты --- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 24px;
+  border: 1px solid rgba(var(--color-ink-rgb), 0.12);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  border-color: rgba(var(--color-brand-rgb), 0.55);
+  box-shadow: 0 8px 24px rgba(var(--color-ink-rgb), 0.08);
+}
+
+.cardIcon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-top: 2px;
+}
+
+.cardBody {
+  min-width: 0;
+}
+
+.cardLabel {
+  display: block;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+/* Значение — крупное, но не «плакатное»: на него ведём курсор и палец.
+   У почты кегль меньше: адрес длиннее телефона и в 28px рвался посреди слова. */
+.cardValue {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--color-link);
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.cardValueMail {
+  font-size: clamp(17px, 1.35vw, 21px);
+  white-space: nowrap;
+}
+
+.cardValue:hover {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.cardHint {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+/* --- Адреса --- */
+.addressCard {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-muted);
+}
+
+.addressBody {
+  min-width: 0;
+}
+
+.addressName {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.addressText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-ink);
+  font-style: normal;
+}
+
+.routeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--color-link);
+  text-decoration-color: rgba(var(--color-link-rgb), 0.4);
+  text-underline-offset: 3px;
+}
+
+.routeLink:hover {
+  color: var(--color-brand);
+}
+
+.routeArrow {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+/* --- Почта филиалов --- */
+.filials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0 clamp(16px, 2.4vw, 48px);
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filial {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(var(--color-ink-rgb), 0.12);
+}
+
+.filialBody {
+  min-width: 0;
+}
+
+.filialName {
+  display: block;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.filialMail {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-link);
+  overflow-wrap: anywhere;
+}
+
+.filialMail:hover {
+  color: var(--color-brand);
+}
+
+.copyButton {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid rgba(var(--color-ink-rgb), 0.18);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.copyButton:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.copyButtonDone {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.copyIcon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+/* На узких экранах текст кнопки скрыт — остаётся иконка с aria-label */
+@media (max-width: 575px) {
+  .copyText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .card,
+  .addressCard {
+    padding: 18px;
+  }
+}
+
+/* --- Блок «напишите нам» --- */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--radius-lg);
+  background-color: rgba(var(--color-brand-rgb), 0.08);
+}
+
+.ctaText {
+  min-width: 0;
+  max-width: 62ch;
+}
+
+.ctaTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.ctaNote {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+.ctaAction {
+  flex: none;
+}

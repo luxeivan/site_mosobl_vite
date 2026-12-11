@@ -1,43 +1,172 @@
 import React, { useEffect, useState } from "react";
-import telImg from "../img/contacts-icon2.svg";
-import emailImg from "../img/contacts-icon4.svg";
-import mapImg from "../img/contacts-icon1.svg";
 import { motion } from "framer-motion";
-import imgfile178scaled from "../img/file_178-scaled.jpg";
+import telIcon from "../img/contacts-icon2.svg";
+import mailIcon from "../img/contacts-icon4.svg";
+import pinIcon from "../img/contacts-icon1.svg";
+import heroImage from "../img/heroes/contacts.webp";
 import TopImage from "../components/TopImage";
 import FeedbackForm from "../components/FeedbackForm/FeedbackForm";
-import { Divider, Descriptions, List, Typography, Card, Flex } from "antd";
+import AsyncState from "../components/AsyncState/AsyncState";
 import { strapiGet } from "../api/client";
+import styles from "./Contact.module.css";
+
+/**
+ * Каналы связи. Номера и адреса — из ТЗ/рассылки, не выдумываем: это публичный
+ * сайт энергокомпании. Меняются только вместе с контентом.
+ */
+const CONTACTS = [
+  {
+    id: "hotline",
+    kind: "phone",
+    label: "Горячая линия «Мособлэнерго»",
+    value: "8 (495) 99-500-99",
+    href: "tel:+74959950099",
+    hint: "Круглосуточно, звонок по России бесплатный",
+  },
+  {
+    id: "letters",
+    kind: "phone",
+    label: "Справки по письмам",
+    value: "8 (495) 780-39-61",
+    href: "tel:+74957803961",
+    hint: "По обращениям, отправленным через форму и по почте",
+  },
+  {
+    id: "general",
+    kind: "mail",
+    label: "По общим вопросам",
+    value: "mail@mosoblenergo.ru",
+    href: "mailto:mail@mosoblenergo.ru",
+    hint: "Общие обращения и запросы",
+  },
+  {
+    id: "services",
+    kind: "mail",
+    label: "Дополнительные услуги",
+    value: "uslugi@mosoblenergo.ru",
+    href: "mailto:uslugi@mosoblenergo.ru",
+    hint: "Услуги, зарядные станции, товарно-материальные ценности",
+  },
+];
+
+const ADDRESSES = [
+  {
+    id: "office",
+    name: "АО «Мособлэнерго»",
+    text: "143421, Красногорский р-н, 26 км автодороги «Балтия», Бизнес Центр «RigaLand», строение 5, подъезд 3.",
+    hint: "Аппарат управления",
+  },
+  {
+    id: "cok",
+    name: "ЦОК «Центральный»",
+    text: "143421, Красногорский р-н, 26 км автодороги «Балтия», Бизнес Центр «RigaLand», строение 6, подъезд 4.",
+    hint: "Центр обслуживания клиентов",
+  },
+];
+
+const ROUTE_BASE = "https://2gis.ru/search/";
+
+function routeUrl(address) {
+  return ROUTE_BASE + encodeURIComponent(address);
+}
+
+function CopyButton({ value, label }) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return undefined;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+    } catch (error) {
+      // в небезопасном контексте (http) буфер недоступен — адрес остаётся
+      // обычной ссылкой mailto:, так что сценарий не ломается
+      console.error("Не удалось скопировать адрес:", error);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      className={
+        copied ? `${styles.copyButton} ${styles.copyButtonDone}` : styles.copyButton
+      }
+      onClick={handleCopy}
+      aria-label={
+        copied
+          ? `Адрес ${label} скопирован`
+          : `Скопировать адрес почты: ${label}`
+      }
+    >
+      <svg
+        className={styles.copyIcon}
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        focusable="false"
+      >
+        {copied ? (
+          <path
+            d="M2 8.5 6 12.5 14 4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : (
+          <path
+            d="M5.5 5.5V3a1 1 0 0 1 1-1H13a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-2.5M3 5.5h6.5a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        )}
+      </svg>
+      <span className={styles.copyText}>{copied ? "Скопировано" : "Копировать"}</span>
+    </button>
+  );
+}
 
 export default function Contact() {
-  // const [contact, setContact] = useState({});
-
-  // useEffect(() => {
-  //   strapiGet(`/api/contact`)
-  //     .then((response) => {
-  //       return response.json();
-  //     })
-  //     .then((data) => setContact(data.data))
-  //     .catch((err) => {
-  //       console.error(err);
-  //       setContact({});
-  //     });
-  // }, []);
   const [filials, setFilials] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+
   useEffect(() => {
+    let alive = true;
+    setIsLoading(true);
+    setLoadError("");
     strapiGet(`/api/filialies/?fields[0]=name&fields[1]=email`)
       .then((data) => {
-        setFilials(data.data.map(item => ({
-          key: item.id,
-          label: item.name,
-          children: <a href={`mailto:${item.email}`}>{item.email}</a>,
-        })))
+        if (!alive) return;
+        // филиал без адреса в списке бесполезен — такие записи пропускаем
+        setFilials(
+          (data.data || []).filter((item) => Boolean(item.email))
+        );
       })
-      .catch((err) => {
-        console.error(err);
+      .catch((error) => {
+        console.error(error);
+        if (!alive) return;
         setFilials([]);
+        setLoadError(
+          "Не удалось загрузить почту филиалов. Попробуйте обновить страницу чуть позже."
+        );
+      })
+      .finally(() => {
+        if (alive) setIsLoading(false);
       });
-  }, []);
+    return () => {
+      alive = false;
+    };
+  }, [reloadKey]);
 
   return (
     <motion.div
@@ -46,140 +175,148 @@ export default function Contact() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <TopImage image={imgfile178scaled} title={"Контакты"} />
-      <div className="page-grid__content">
-        <div className="inner-post__middle">
-          <div className="contact-information">
-            {/* Номера и эл.почты */}
-            <div className="contact-information__grid-text">
-              {/* Горячая линия */}
-              <div className="contact-information__up">
-                <img
-                  className="contact-information__icon"
-                  src={telImg}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="contact-information__text">
-                  Горячая линия «Мособлэнерго»:
-                </span>
-                <a className="contact-information__tel" href="tel:84959950099">
-                  8 (495) 99-500-99
-                </a>
-              </div>
+      <TopImage image={heroImage} title={"Контакты"} />
 
-              {/* Справки по письмам */}
-              <div className="contact-information__up">
+      <div className={styles.page}>
+        {/* --- Телефоны и почта --- */}
+        <section className={styles.section} id="contact-ways">
+          <h2 className={styles.sectionTitle}>Телефоны и электронная почта</h2>
+          <p className={styles.sectionNote}>
+            Горячая линия принимает звонки круглосуточно, письма — в любое время.
+            Справки по уже отправленным обращениям — по второму номеру.
+          </p>
+          <ul className={styles.cards}>
+            {CONTACTS.map((contact) => (
+              <li className={styles.card} key={contact.id}>
                 <img
-                  className="contact-information__icon"
-                  src={telImg}
+                  className={styles.cardIcon}
+                  src={contact.kind === "phone" ? telIcon : mailIcon}
                   alt=""
                   loading="lazy"
                   decoding="async"
                 />
-                <span className="contact-information__text">
-                  Справки по письмам:
-                </span>
-                <a className="contact-information__tel" href="tel:84957803961">
-                  8 (495) 780-39-61
-                </a>
-              </div>
+                <div className={styles.cardBody}>
+                  <span className={styles.cardLabel}>{contact.label}</span>
+                  <a
+                    className={
+                      contact.kind === "mail"
+                        ? `${styles.cardValue} ${styles.cardValueMail}`
+                        : styles.cardValue
+                    }
+                    href={contact.href}
+                  >
+                    {contact.value}
+                  </a>
+                  <span className={styles.cardHint}>{contact.hint}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-              {/* Эл.адрес */}
-              <div className="contact-information__up">
+        {/* --- Адреса --- */}
+        <section className={styles.section} id="contact-addresses">
+          <h2 className={styles.sectionTitle}>Адреса</h2>
+          <p className={styles.sectionNote}>
+            Приём по предварительной записи. Схема проезда откроется на карте.
+          </p>
+          <div className={styles.cards}>
+            {ADDRESSES.map((address) => (
+              <div className={styles.addressCard} key={address.id}>
                 <img
-                  className="contact-information__icon"
-                  src={emailImg}
+                  className={styles.cardIcon}
+                  src={pinIcon}
                   alt=""
                   loading="lazy"
                   decoding="async"
                 />
-                <span className="contact-information__text">
-                  По общим вопросам:
-                </span>
-                <a
-                  className="contact-information__email"
-                  href="mailto:mail@mosoblenergo.ru"
-                >
-                  mail@mosoblenergo.ru
-                </a>
+                <div className={styles.addressBody}>
+                  <h3 className={styles.addressName}>{address.name}</h3>
+                  <address className={styles.addressText}>
+                    {address.text}
+                  </address>
+                  <span className={styles.cardHint}>{address.hint}</span>
+                  <a
+                    className={styles.routeLink}
+                    href={routeUrl(`${address.name}, ${address.text}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Построить маршрут
+                    <svg
+                      className={styles.routeArrow}
+                      viewBox="0 0 12 12"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2 10 10 2M4 2h6v6"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="visually-hidden">(откроется в новой вкладке)</span>
+                  </a>
+                </div>
               </div>
+            ))}
+          </div>
+        </section>
 
-              {/* Доп.услуги */}
-              <div className="contact-information__up">
-                <img
-                  className="contact-information__icon"
-                  src={emailImg}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="contact-information__text">
-                  Дополнительные услуги электронный адрес:
-                </span>
-                <a
-                  className="contact-information__email"
-                  href="mailto:uslugi@mosoblenergo.ru"
-                >
-                  uslugi@mosoblenergo.ru
-                </a>
-              </div>
+        {/* --- Почта филиалов --- */}
+        <section className={styles.section} id="contact-filials">
+          <h2 className={styles.sectionTitle}>Почта филиалов</h2>
+          <p className={styles.sectionNote}>
+            Пишите напрямую в филиал, который обслуживает ваш адрес — так вопрос
+            решится быстрее. Адрес можно скопировать одной кнопкой.
+          </p>
+
+          {isLoading || loadError || !filials.length ? (
+            <AsyncState
+              loading={isLoading}
+              error={loadError}
+              empty={!filials.length}
+              emptyText="Почта филиалов пока не заполнена."
+              onRetry={() => setReloadKey((key) => key + 1)}
+            />
+          ) : (
+            <ul className={styles.filials}>
+              {filials.map((item) => (
+                <li className={styles.filial} key={item.id}>
+                  <div className={styles.filialBody}>
+                    <span className={styles.filialName}>{item.name}</span>
+                    <a
+                      className={styles.filialMail}
+                      href={`mailto:${item.email}`}
+                    >
+                      {item.email}
+                    </a>
+                  </div>
+                  <CopyButton value={item.email} label={item.name} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {/* --- Написать нам --- */}
+        <section id="contact-form">
+          <div className={styles.cta}>
+            <div className={styles.ctaText}>
+              <h2 className={styles.ctaTitle}>Не нашли нужный контакт?</h2>
+              <p className={styles.ctaNote}>
+                Заполните форму — обращение зарегистрируют и ответят на указанную
+                электронную почту.
+              </p>
             </div>
-
-            {/* Адреса */}
-            <div className="contact-information__grid-text">
-              <div className="contacts-row">
-                <div className="contacts-row__wrap-icon">
-                  <img className="contacts-row__icon" src={mapImg} alt="" loading="lazy" decoding="async"/>
-                </div>
-                <div className="contacts-row__wrap-text">
-                  <span className="contacts-row__caption">
-                    АО «Мособлэнерго»
-                  </span>
-                  <span className="contacts-row__text">
-                    143421, Красногорский р-н, 26 км автодороги «Балтия», Бизнес
-                    Центр «RigaLand», строение 5, подъезд 3.
-                  </span>
-                </div>
-              </div>
-              <div className="contacts-row">
-                <div className="contacts-row__wrap-icon">
-                  <img className="contacts-row__icon" src={mapImg} alt="" loading="lazy" decoding="async"/>
-                </div>
-                <div className="contacts-row__wrap-text">
-                  <span className="contacts-row__caption">
-                    ЦОК "Центральный"
-                  </span>
-                  <span className="contacts-row__text">
-                    143421, Красногорский р-н, 26 км автодороги «Балтия», Бизнес
-                    Центр «RigaLand», строение 6, подъезд 4.
-                  </span>
-                </div>
-              </div>
-            </div>
-            <Divider />
-            <Typography.Title level={2}>Адреса электронной почты филиалов</Typography.Title>
-            <Flex wrap="wrap" gap={20} >
-              {filials.map(item=><Card style={{width:300}} key={item.key} title={item.label}>{item.children}</Card>)}
-            </Flex>
-            {}
-          
-            {/* <Descriptions title={
-              <Typography.Title level={2}>Адреса электронных почт филиалов</Typography.Title>
-              } 
-              items={filials} 
-              column={{ xs: 1, sm: 1, md: 1,lg:2,xl:2,xxl:3}} 
-              styles={{label:{border:0},content:{border:0},root:{border:0}}}/> */}
-
-            {/* Напишите нам */}
-            <div className="contact-information__down" style={{ marginTop: 20 }}>
-              <div className="wrapper__btn">
-                <FeedbackForm />
-              </div>
+            <div className={styles.ctaAction}>
+              <FeedbackForm />
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </motion.div>
   );

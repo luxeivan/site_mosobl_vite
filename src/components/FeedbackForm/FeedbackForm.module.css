@@ -1,28 +1,33 @@
+/* Кнопка открытия формы обращения. Только на странице контактов, поэтому
+   оформление — в брендовом оранжевом, а не в синем antd по умолчанию. */
 .btn__feedback__open__form {
-    display: block;
-    width: 240px;
-    min-height: 56px;
-    font-size: 18px;
-    line-height: 24px;
-    cursor: pointer;
-    background: #0d4cd3;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    outline: 0;
-  }
-  
-  .btn__feedback__open__form:hover {
-    background: #1d5deb;
-  }
-  
-  .btn__feedback__open__form:focus {
-    background: #2a63ad;
-  }
-  
-  .btn__feedback__open__form:active {
-    background: #2a63ad;
-  }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  min-height: 56px;
+  padding: 0 28px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  background-color: var(--color-brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  outline: 0;
+  transition: background-color 0.2s;
+}
+
+.btn__feedback__open__form:hover {
+  background-color: #c85f16;
+}
+
+.btn__feedback__open__form:active {
+  background-color: #b0530f;
+}
 
   .no-scroll {
     overflow: hidden;

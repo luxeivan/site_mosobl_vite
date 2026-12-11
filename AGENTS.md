@@ -287,6 +287,11 @@ import Accordion from "../../components/Accordion/Accordion";
 `/productionPrograms`, `/chargingStations`, `/plannedOutages` (и плановые, и внеплановые).
 Правило: новая страница со списком из CMS — сразу через `AsyncState`.
 
+**Страница контактов** (`pages/Contact.jsx` + `Contact.module.css`) — на своём CSS-модуле, без
+antd-вёрстки: сетка карточек «телефон/почта», адреса с маршрутом на 2ГИС, список почты филиалов
+с копированием адреса кнопкой. Данные каналов связи — константы в начале файла (менять только
+вместе с контентом, это публичные телефоны), почта филиалов — из Strapi через `AsyncState`.
+
 **`DocList` / `DocLine`** (`src/components/DocList/`) — строка и список документов:
 
 ```jsx
