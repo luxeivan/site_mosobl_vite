@@ -23,13 +23,18 @@
   }
 }
 
-/* На узких экранах убираем «кВт» — фильтр иначе не помещается */
-.filters .unit {
-  display: inline;
+/* Единица измерения написана один раз перед фильтром, а не в каждом пункте.
+   `.filters .filterLabel` — чтобы перебить глобальное `.text-area span`. */
+.filters .filterLabel {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
 }
 
 @media (max-width: 768px) {
-  .filters .unit {
-    display: none;
+  .filters .filterLabel {
+    flex: 1 0 100%;
+    margin-bottom: -6px;
   }
 }

@@ -1,6 +1,5 @@
 import React from "react";
-import pdf from "../../img/pdf.svg";
-import jpg from "../../img/jpg.svg";
+import { DocLine } from "../../components/DocList/DocList";
 import { addressServer } from "../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
@@ -20,58 +19,9 @@ export default function Certs() {
       />
       <div className="page-grid__content">
         <div className="row-docs-age">
-          <a
-            className="doc-line"
-            href={`${addressServer}/uploads/PHOTO_2023_01_27_13_58_30_5009cb645d.jpg?updated_at=2023-03-29T13:28:33.640Z`}
-            download=""
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div className="doc-line__wrap-icon">
-              <img src={jpg} alt="icon jpg" loading="lazy" decoding="async"/>
-            </div>
-            <div className="doc-line__wrap-text">
-              <span className="doc-line__name">
-                Кредитный рейтинг: АА+ "Стабильный"
-              </span>
-              <span className="doc-line__file-info">jpg, 75кб</span>
-            </div>
-          </a>
-          {/* <a
-            className="doc-line"
-            href={`${addressServer}/uploads/0086_C0_6dfcd1b059.pdf?updated_at=2023-11-28T04:56:59.610Z`}
-            download=""
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
-            </div>
-            <div className="doc-line__wrap-text">
-              <span className="doc-line__name">
-                Сертификат соответствия по ГОСТ Р ИСО 9001-2015
-              </span>
-              <span className="doc-line__file-info">pdf, 1мб</span>
-            </div>
-          </a> */}
+          <DocLine href={`${addressServer}/uploads/PHOTO_2023_01_27_13_58_30_5009cb645d.jpg`} name={"Кредитный рейтинг: АА+ \"Стабильный\""} ext="jpg" size={75} />
           {/* СРОЧНО ЗАКИНУЛ СЮДА СЕРТИК, НО НАДО БЫ СДЕЛАТЬ БАЗУ В strapi */}
-          <a
-            className="doc-line"
-            href={`${addressServer}/uploads/SKAN_SERTIFIKAT_11_11_2026_20180c038b.pdf`}
-            download=""
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
-            </div>
-            <div className="doc-line__wrap-text">
-              <span className="doc-line__name">
-                Сертификат соответствия ГОСТ Р ИСО 9001-2015
-              </span>
-              <span className="doc-line__file-info">pdf, 1мб</span>
-            </div>
-          </a>
+          <DocLine href={`${addressServer}/uploads/SKAN_SERTIFIKAT_11_11_2026_20180c038b.pdf`} name="Сертификат соответствия ГОСТ Р ИСО 9001-2015" ext="pdf" size={1024} />
         </div>
       </div>
     </motion.div>

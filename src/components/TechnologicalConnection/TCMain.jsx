@@ -1,6 +1,6 @@
 import React from "react";
+import { DocLine } from "../../components/DocList/DocList";
 import { addressServer } from "../../config";
-import pdf from "../../img/pdf.svg";
 
 import InfoCard from "../InfoCard/InfoCard";
 import img39183659301ae48cbce79c02699311ba from "../../img/39183659301ae48cbce79c02699311ba.jpg";
@@ -90,24 +90,7 @@ export default function TCMain() {
               </a>
             </p>
           </div>
-          <a
-            className="doc-line"
-            href={`${addressServer}/uploads/Instrukcziya_Dogovor_Elektrika_69ae54d22f.pdf?updated_at=2023-01-24T18:12:01.094Z`}
-            download=""
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
-            </div>
-            <div className="doc-line__wrap-text">
-              <span className="doc-line__name">
-                Инструкция по подаче заявки на технологическое присоединение
-                (скачать)
-              </span>
-              <span className="doc-line__file-info">pdf, 2 мб</span>
-            </div>
-          </a>
+          <DocLine href={`${addressServer}/uploads/Instrukcziya_Dogovor_Elektrika_69ae54d22f.pdf`} name="Инструкция по подаче заявки на технологическое присоединение (скачать)" ext="pdf" size={2048} />
         </div>
       </div>
     </div>

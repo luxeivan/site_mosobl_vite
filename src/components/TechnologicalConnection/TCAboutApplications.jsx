@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { DocLine } from "../../components/DocList/DocList";
 import { strapiGet } from "../../api/client";
 import { addressServer } from "../../config";
 import pdfIcon from "../../img/pdf.svg";
@@ -41,24 +42,13 @@ export default function TCAboutApplications() {
       </div>
       <div className="row-docs-age">
         {files?.map((file, index) => (
-          <a
+          <DocLine
             key={index}
-            className="doc-line"
             href={`${addressServer}${file.url}`}
-            download
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div className="doc-line__wrap-icon">
-              {file.icon && <img src={file.icon} alt={`icon ${file.ext}`} loading="lazy" decoding="async"/>}
-            </div>
-            <div className="doc-line__wrap-text">
-              <span className="doc-line__name">{file.name}</span>
-              <span className="doc-line__file-info">
-                {file.ext.replace(".", "")}, {file.sizeFormatted}
-              </span>
-            </div>
-          </a>
+            name={file.name}
+            ext={file.ext}
+            size={file.size}
+          />
         ))}
       </div>
     </div>

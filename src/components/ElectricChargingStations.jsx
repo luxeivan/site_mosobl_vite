@@ -57,44 +57,13 @@ const PowerDot = ({ power }) => (
   />
 );
 
+/** Пункты фильтра: единица измерения одна на весь контрол (см. подпись ниже). */
 const POWER_OPTIONS = [
   { label: "Все", value: "all" },
-  {
-    label: (
-      <>
-        <PowerDot power="3.5" />3,5
-        <span className={mapStyles.unit}> кВт</span>
-      </>
-    ),
-    value: "3.5",
-  },
-  {
-    label: (
-      <>
-        <PowerDot power="22" />22
-        <span className={mapStyles.unit}> кВт</span>
-      </>
-    ),
-    value: "22",
-  },
-  {
-    label: (
-      <>
-        <PowerDot power="150" />150
-        <span className={mapStyles.unit}> кВт</span>
-      </>
-    ),
-    value: "150",
-  },
-  {
-    label: (
-      <>
-        <PowerDot power="200" />200
-        <span className={mapStyles.unit}> кВт</span>
-      </>
-    ),
-    value: "200",
-  },
+  { label: <><PowerDot power="3.5" />3,5</>, value: "3.5" },
+  { label: <><PowerDot power="22" />22</>, value: "22" },
+  { label: <><PowerDot power="150" />150</>, value: "150" },
+  { label: <><PowerDot power="200" />200</>, value: "200" },
 ];
 
 /** Подходит ли станция под выбранную мощность и доступность. */
@@ -331,11 +300,15 @@ export default React.memo(function ElectricChargingStations() {
       {listAllStationWithStatus.length > 0 ? (
         <>
           <div className={mapStyles.filters}>
+            <span className={mapStyles.filterLabel} id="power-filter-label">
+              Мощность, кВт
+            </span>
             <Segmented
               value={powerFilter}
               onChange={setPowerFilter}
               options={POWER_OPTIONS}
               size="large"
+              aria-labelledby="power-filter-label"
             />
             <Checkbox
               checked={showUnavailable}

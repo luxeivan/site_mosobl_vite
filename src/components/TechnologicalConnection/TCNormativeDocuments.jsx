@@ -1,3 +1,4 @@
+import docStyles from "../../components/DocList/DocList.module.css";
 import React from "react";
 import link from "../../img/link.svg";
 
@@ -34,25 +35,31 @@ const docs = [
 
 // Подтягивание из Strapi отключено — НПА теперь по внешним ссылкам (массив docs выше)
 
+/** Внешняя ссылка (не файл): иконка ссылки, размер не показываем. */
+function ExternalDocLine({ href, name }) {
+  return (
+    <a
+      className={docStyles.line}
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <span className={docStyles.icon}>
+        <img src={link} alt="" loading="lazy" decoding="async" />
+      </span>
+      <span className={docStyles.text}>
+        <span className={docStyles.name}>{name}</span>
+      </span>
+    </a>
+  );
+}
+
 export default function TCNormativeDocuments() {
   return (
     <div className="page-grid__content">
       <div className="row-docs-age">
         {docs.map((item, index) => (
-          <a
-            className="doc-line doc-line--link"
-            href={item.url}
-            rel="noopener noreferrer"
-            target="_blank"
-            key={index}
-          >
-            <div className="doc-line__wrap-icon">
-              <img src={link} alt="icon link" loading="lazy" decoding="async"/>
-            </div>
-            <div className="doc-line__wrap-text">
-              <span className="doc-line__name">{item.name}</span>
-            </div>
-          </a>
+          <ExternalDocLine key={index} href={item.url} name={item.name} />
         ))}
       </div>
     </div>

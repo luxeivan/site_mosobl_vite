@@ -303,23 +303,6 @@ export default React.memo(function ChargingStations() {
             />
           </p>
         </div>
-        {/* <div className="row-docs-age">
-          <a
-            className="doc-line"
-            href={`${addressServer}/uploads/919923874bb18cac550bea753d1095fc_8f6a99680c.docx?updated_at=2022-11-14T11:45:14.274Z`}
-            download=""
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div className="doc-line__wrap-icon">
-              <img src={docx} alt="icon docx" loading="lazy" decoding="async"/>
-            </div>
-            <div className="doc-line__wrap-text">
-              <span className="doc-line__name">Часто задаваемые вопросы</span>
-              <span className="doc-line__file-info">docx, 16 кб</span>
-            </div>
-          </a>
-        </div> */}
       </div>
     </motion.div>
   );

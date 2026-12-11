@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { DocLine } from "../../../components/DocList/DocList";
 import { Typography, Collapse, Table, Button, Result } from "antd";
 import pdfIcon from "../../../img/pdf.svg";
 import docxIcon from "../../../img/docx.svg";
@@ -384,26 +385,7 @@ const AdditionalServices = () => {
 
         {priceFileData && (
           <div className="row-docs-age">
-            <a
-              className="doc-line"
-              href={`${addressServer}${priceFileData.url}`}
-              download
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <div className="doc-line__wrap-icon">
-                {getIconByExtension(priceFileData.ext)}
-              </div>
-              <div className="doc-line__wrap-text">
-                <span className="doc-line__name">
-                  {priceFileData.name || "Скачать файл"}
-                </span>
-                <span className="doc-line__file-info">
-                  {priceFileData.ext.replace(".", "")},{" "}
-                  {Math.round(priceFileData.size / 1024)} МБ
-                </span>
-              </div>
-            </a>
+            <DocLine href={`${addressServer}${priceFileData.url}`} name={priceFileData.name || "Скачать файл"} />
           </div>
         )}
       </div>

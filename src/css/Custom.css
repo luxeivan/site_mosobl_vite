@@ -177,14 +177,6 @@ button.wrap-link {
   padding-top: 24px;
 }
 
-.doc-line--link {
-  align-items: center;
-}
-
-.doc-line--link .doc-line__wrap-icon {
-  margin-top: 0;
-}
-
 .adrees-field--error .adrees-field__field {
   border-color: var(--color-danger);
   -webkit-box-shadow: 0 0 0 1px var(--color-danger);

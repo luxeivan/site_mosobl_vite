@@ -1,25 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { DocLine } from "../../../components/DocList/DocList";
 import { addressServer } from "../../../config";
 import { motion } from "framer-motion";
 import TopImage from "../../../components/TopImage";
 import imgb04877a3110d6b586d064fc3a2853c70 from "../../../img/b04877a3110d6b586d064fc3a2853c70.jpg";
-import pdf from "../../../img/pdf.svg";
-import doc from "../../../img/doc.svg";
-import docx from "../../../img/docx.svg";
-import rar from "../../../img/rar.svg";
-import xls from "../../../img/xls.svg";
-import jpg from "../../../img/jpg.svg";
 import { strapiGet } from "../../../api/client";
 import Accordion from "../../../components/Accordion/Accordion";
-
-const type = {
-  pdf,
-  doc,
-  docx,
-  rar,
-  xls,
-  jpg,
-};
 
 const SECTION_YEARS = [2026, 2025];
 
@@ -41,27 +27,15 @@ function RatingDocument({ rating }) {
   const file = rating.files?.[0];
   if (!file) return null;
 
-  const ext = (file.ext || "").slice(1).toLowerCase();
-
   return (
     <li className="page-grid__content__li">
-      <a
+      <DocLine
         href={`${addressServer}${file.url}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="doc-line"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div className="doc-line__wrap-icon">
-          <img src={type[ext] || pdf} alt={`icon ${ext || "file"}`} loading="lazy" decoding="async"/>
-        </div>
-        <div className="doc-line__wrap-text">
-          <span className="doc-line__name">{rating.title}</span>
-          <span className="doc-line__file-info">
-            {ext.toUpperCase()} {Math.round(file.size)} kb
-          </span>
-        </div>
-      </a>
+        name={rating.title}
+        ext={file.ext}
+        size={file.size}
+        onOpen={(event) => event.stopPropagation()}
+      />
     </li>
   );
 }

@@ -1,25 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { DocLine } from "../../components/DocList/DocList";
 import { Link, useParams } from "react-router-dom";
 import { addressServer } from "../../config";
-import pdf from "../../img/pdf.svg";
-import doc from "../../img/doc.svg";
-import docx from "../../img/docx.svg";
-import rar from "../../img/rar.svg";
-import xls from "../../img/xls.svg";
-import jpg from "../../img/jpg.svg";
 import { motion } from "framer-motion";
 import TopImage from "../../components/TopImage";
 import imgf4f40bee4b8a3fb6f95707a4da41d873 from "../../img/f4f40bee4b8a3fb6f95707a4da41d873.jpg";
 import { strapiGet } from "../../api/client";
-
-const type = {
-  pdf,
-  doc,
-  docx,
-  rar,
-  xls,
-  jpg,
-};
 
 const docNumber = (name) => {
   const m = (name || "").match(/Изменения\s*№\s*(\d+)/i);
@@ -123,32 +109,7 @@ export default function InformationDisclosuresItem() {
                           .sort(compareByNumber)
                           ?.map((item) => (
                             <li key={index} className="page-grid__content__li">
-                              <a
-                                className="doc-line"
-                                href={`${addressServer}${item.file.url}`}
-                                download=""
-                                rel="noopener noreferrer"
-                                target="_blank"
-                              >
-                                <div className="doc-line__wrap-icon">
-                                  <img
-                                    src={type[item.type]}
-                                    alt={`icon ${item.type}`}
-                                    loading="lazy"
-                                    decoding="async"
-                                  />
-                                </div>
-                                <div className="doc-line__wrap-text">
-                                  <span className="doc-line__name">
-                                    {item.name}
-                                  </span>
-                                  <span className="doc-line__file-info">
-                                    {item.type}{" "}
-                                    {Math.round(item.file.size)}
-                                    kb
-                                  </span>
-                                </div>
-                              </a>
+                              <DocLine href={`${addressServer}${item.file.url}`} name={item.name} />
                             </li>
                           ))}
                       </ul>

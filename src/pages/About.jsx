@@ -1,6 +1,6 @@
 import React from "react";
+import { DocLine } from "../components/DocList/DocList";
 import { addressServer } from "../config";
-import pdf from "../img/pdf.svg";
 import { motion } from "framer-motion";
 import TopImage from "../components/TopImage";
 import img37550ba6c53ac1236dc634e6c4f22cc1 from "../img/37550ba6c53ac1236dc634e6c4f22cc1.jpg";
@@ -72,43 +72,9 @@ export default function About() {
         </div>
         <br />{" "}
         <div className="row-docs-age">
-          <a
-            className="doc-line"
-            href={`${addressServer}/uploads/Politika_obrabotki_personalnyh_dannyh_e5625323fd.pdf`}
-            download=""
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
-            </div>
-            <div className="doc-line__wrap-text">
-              <span className="doc-line__name">
-                {" "}
-                Политика обработки персональных данных АО
-                «Мособлэнерго»
-              </span>
-              <span className="doc-line__file-info">pdf, 4МБ</span>
-            </div>
-          </a>
+          <DocLine href={`${addressServer}/uploads/Politika_obrabotki_personalnyh_dannyh_e5625323fd.pdf`} name="Политика обработки персональных данных АО «Мособлэнерго»" ext="pdf" size={4096} />
 
-          <a
-            className="doc-line"
-            href={`${addressServer}/uploads/Prezentacziya1_409dd8cb05.pdf`}
-            download=""
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div className="doc-line__wrap-icon">
-              <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
-            </div>
-            <div className="doc-line__wrap-text">
-              <span className="doc-line__name">
-                Политика в области качества
-              </span>
-              <span className="doc-line__file-info">pdf, 1МБ</span>
-            </div>
-          </a>
+          <DocLine href={`${addressServer}/uploads/Prezentacziya1_409dd8cb05.pdf`} name="Политика в области качества" ext="pdf" size={1024} />
         </div>
       </div>
     </motion.div>

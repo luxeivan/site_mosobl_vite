@@ -1260,57 +1260,6 @@ button {
   background-color: var(--color-brand);
 }
 
-.doc-line {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -moz-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: start;
-  -webkit-align-items: flex-start;
-  -moz-box-align: start;
-  -ms-flex-align: start;
-  align-items: flex-start;
-  margin-bottom: 25px;
-}
-
-.doc-line:hover .doc-line__name {
-  color: var(--color-link);
-}
-
-.doc-line:last-of-type {
-  margin-bottom: 0;
-}
-
-.doc-line__wrap-icon {
-  width: 38px;
-  min-width: 38px;
-  margin-right: 25px;
-  margin-top: 8px;
-}
-
-.doc-line__wrap-icon img {
-  width: 100%;
-}
-
-.doc-line__name {
-  display: block;
-  font-size: 20px;
-  line-height: 32px;
-  color: var(--color-ink);
-  -webkit-transition: color 0.3s ease-in-out;
-  -o-transition: color 0.3s ease-in-out;
-  -moz-transition: color 0.3s ease-in-out;
-  transition: color 0.3s ease-in-out;
-}
-
-.doc-line__file-info {
-  font-size: 14px;
-  line-height: 24px;
-  color: var(--color-ink);
-  opacity: 0.7;
-}
-
 .pagination {
   display: -webkit-box;
   display: -webkit-flex;
@@ -5654,7 +5603,6 @@ button.link-block__link-row {
 }
 
 .nav-year__text::before,
-.newspaper-post__up .doc-line::before,
 .newspaper-post__wrap-img picture {
   -webkit-transition: all 0.3s ease-in-out;
   -o-transition: all 0.3s ease-in-out;
@@ -5691,26 +5639,6 @@ button.link-block__link-row {
   border-bottom: 1px solid rgba(var(--color-ink-rgb), 0.2);
   padding-bottom: 4px;
   margin-bottom: 14px;
-}
-
-.newspaper-post__up .doc-line {
-  position: relative;
-  padding-bottom: 14px;
-  display: -webkit-inline-box;
-  display: -webkit-inline-flex;
-  display: -moz-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-}
-
-.newspaper-post__up .doc-line::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 4px;
-  width: 40px;
-  background-color: var(--color-brand);
 }
 
 .newspaper-post__date {
@@ -6282,10 +6210,6 @@ button.link-block__link-row {
   .branches__grid-sm--change {
     padding-top: 31px;
   }
-}
-
-.branches__grid-sm .doc-line {
-  margin-bottom: 0;
 }
 
 .branches__grid {
@@ -12076,7 +12000,6 @@ button.link-block__link-row {
     line-height: 24px;
   }
 
-  .doc-line__name,
   .text-area p.text-md,
   .text-line p:not(:where([class*="ant-"])) {
     font-size: 18px;
@@ -12105,10 +12028,6 @@ button.link-block__link-row {
 
   .page-grid__sidebar {
     margin-bottom: 28px;
-  }
-
-  .doc-line {
-    margin-bottom: 22px;
   }
 
   .link-block__caption {

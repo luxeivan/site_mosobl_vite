@@ -240,22 +240,17 @@ export default function InvestorDetail() {
 //                             className="page-grid__content__li"
 //                           >
 //                             <a
-//                               className="doc-line"
 //                               href={`${addressServer}${fileData.url}`}
 //                               target="_blank"
 //                               rel="noopener noreferrer"
 //                             >
-//                               <div className="doc-line__wrap-icon">
 //                                 <img
 //                                   src={type[fileData.ext.slice(1)] || pdf}
 //                                   alt={`icon ${fileData.ext.slice(1)}`}
 //                                 />
 //                               </div>
-//                               <div className="doc-line__wrap-text">
-//                                 <span className="doc-line__name">
 //                                   {fileData.name}
 //                                 </span>
-//                                 <span className="doc-line__file-info">
 //                                   {fileData.ext.slice(1).toUpperCase()}{" "}
 //                                   {Math.round(fileData.size)} kb
 //                                 </span>
@@ -353,22 +348,17 @@ export default function InvestorDetail() {
 //                             className="page-grid__content__li"
 //                           >
 //                             <a
-//                               className="doc-line"
 //                               href={`${addressServer}${fileData.url}`}
 //                               target="_blank"
 //                               rel="noopener noreferrer"
 //                             >
-//                               <div className="doc-line__wrap-icon">
 //                                 <img
 //                                   src={type[fileData.ext.slice(1)] || pdf}
 //                                   alt={`icon ${fileData.ext.slice(1)}`}
 //                                 />
 //                               </div>
-//                               <div className="doc-line__wrap-text">
-//                                 <span className="doc-line__name">
 //                                   {fileData.name}
 //                                 </span>
-//                                 <span className="doc-line__file-info">
 //                                   {fileData.ext.slice(1).toUpperCase()}{" "}
 //                                   {Math.round(fileData.size)} kb
 //                                 </span>

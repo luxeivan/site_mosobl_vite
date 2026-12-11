@@ -45,15 +45,6 @@ export default function History() {
         </div>
         <br />{" "}
         <div className="row-docs-age">
-          {/* <a className="doc-line" href={`${addressServer}/uploads/1802a5ad2a3baee81867584923b11e76_compressed_ef73450427.pdf?updated_at=2022-10-28T09:11:34.677Z`} download="" rel="noopener noreferrer" target="_blank" >
-          <div className="doc-line__wrap-icon">
-            <img src={pdf} alt="icon pdf" loading="lazy" decoding="async"/>
-          </div>
-          <div className="doc-line__wrap-text">
-            <span className="doc-line__name">Постановление об участии Московской области в создании открытого акционерного общества «Московская областная энергосетевая компания»</span>
-            <span className="doc-line__file-info">pdf, 1МБ</span>
-          </div>
-        </a> */}
         </div>
       </div>
     </motion.div>
