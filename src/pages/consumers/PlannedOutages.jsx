@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import Disconnect from "../../components/Disconnect/Disconnect";
 import TopImage from "../../components/TopImage";
+import AsyncState from "../../components/AsyncState/AsyncState";
 import QrCode from "../../components/QrCode/QrCode";
 import tableStyles from "../../components/DataTable/DataTable.module.css";
 import alarm from "../../img/planned/alarm_alert_bell.svg";
@@ -14,20 +15,63 @@ const emergencyOutagesUrl = endpoints.jtnEmergencyOutages;
 
 const COLLAPSED_ADDRESS_LIMIT = 260;
 
+/**
+ * Адреса приходят строкой вида «Васютинская ул., 3,5,7; Героя Кудряшова ул., з/у 3».
+ * Браузер не переносит строку после запятой, поэтому перечисление номеров домов
+ * становится одним «словом» в несколько сотен символов и растягивает колонку.
+ * Вставляем <wbr> после запятых и точек с запятой — это невидимая точка переноса,
+ * в отличие от пробела и U+200B она не попадает в скопированный текст.
+ */
+function AddressText({ text }) {
+  const value = String(text ?? "");
+  const parts = value.split(/(?<=[,;])/g);
+  return parts.map((part, index) => (
+    <React.Fragment key={index}>
+      {part}
+      <wbr />
+    </React.Fragment>
+  ));
+}
+
 export default function PlannedOutages() {
   const [disconnects, setDisconnects] = useState([]);
   const [countSubscriber, setCountSubscriber] = useState(null);
   const [expandedAddresses, setExpandedAddresses] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    let alive = true;
+    setIsLoading(true);
+    setLoadError("");
     externalApi.get(emergencyOutagesUrl)
-      .then(res => setDisconnects(res.data.data))
-      .catch(err => console.error(err));
+      .then(res => {
+        if (alive) setDisconnects(res.data.data || []);
+      })
+      .catch(err => {
+        console.error(err);
+        if (alive) {
+          setDisconnects([]);
+          setLoadError(
+            "Сервис отключений временно недоступен. Попробуйте обновить страницу чуть позже."
+          );
+        }
+      })
+      .finally(() => {
+        if (alive) setIsLoading(false);
+      });
 
     externalApi.get(endpoints.subscribersCount)
-      .then(res => setCountSubscriber(res.data.count))
+      .then(res => {
+        if (alive) setCountSubscriber(res.data.count);
+      })
       .catch(err => console.error(err));
-  }, []);
+
+    return () => {
+      alive = false;
+    };
+  }, [reloadKey]);
 
   const toggleAddress = (key) => {
     setExpandedAddresses((prev) => ({
@@ -61,8 +105,15 @@ export default function PlannedOutages() {
           <h2 style={{ marginBottom: "20px", color: "var(--color-danger)" }}>
             Внеплановые отключения
           </h2>
-          {disconnects.length < 1 && <h3>На данный момент отключений нет</h3>}
-          {disconnects.length > 0 && (
+          {isLoading || loadError || disconnects.length < 1 ? (
+            <AsyncState
+              loading={isLoading}
+              error={loadError}
+              empty={disconnects.length < 1}
+              emptyText="На данный момент отключений нет"
+              onRetry={() => setReloadKey((key) => key + 1)}
+            />
+          ) : (
             <div className="table-container">
               <table className={tableStyles.table}>
                 <thead>
@@ -96,12 +147,12 @@ export default function PlannedOutages() {
                     return 0;
                   }).map((item, index) =>
                     <tr key={index}>
-                      <td>{item.attributes.go}</td>
-                      <td>
+                      <td data-label="Городской округ">{item.attributes.go}</td>
+                      <td data-label="Улицы">
                         {String(item.attributes.addressDisconnected || "").length > COLLAPSED_ADDRESS_LIMIT ? (
                           <div className="outage-address">
                             <div className={expandedAddresses[index] ? "outage-address__text" : "outage-address__text outage-address__text_collapsed"}>
-                              {item.attributes.addressDisconnected}
+                              <AddressText text={item.attributes.addressDisconnected} />
                             </div>
                             <button
                               type="button"
@@ -112,11 +163,11 @@ export default function PlannedOutages() {
                             </button>
                           </div>
                         ) : (
-                          item.attributes.addressDisconnected
+                          <AddressText text={item.attributes.addressDisconnected} />
                         )}
                       </td>
-                      <td>{dayjs(item.attributes.dateDisconnected).format("DD.MM.YYYY, HH:mm")}</td>
-                      <td>{item.attributes.durationSolution}</td>
+                      <td data-label="Дата и время отключения">{dayjs(item.attributes.dateDisconnected).format("DD.MM.YYYY, HH:mm")}</td>
+                      <td data-label="Прогнозируемое время включения, часов">{item.attributes.durationSolution}</td>
                     </tr>
                   )}
                 </tbody>

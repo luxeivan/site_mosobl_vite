@@ -5,29 +5,56 @@
 
 .creditRating table {
   width: 100%;
+  /* Колонки делят ширину контейнера, а не растягивают таблицу под содержимое:
+     в «Улицах» приходит одно длинное перечисление номеров домов через запятую
+     без пробелов — auto-таблица раздувалась до 7 500 px с горизонтальным
+     скроллом. Ширины заданы в шапке. */
+  table-layout: fixed;
   border-collapse: collapse;
   margin-bottom: 20px;
 }
 
-.creditRating th,
-.creditRating td {
-  padding: 10px;
-  text-align: center;
-  border: 1px solid #ddd;
+/* Ширины колонок — только для таблицы. На ≤768 ячейки становятся блоками,
+   и процентные ширины ломали «карточный» вид (колонки сжимались до 16%). */
+@media (min-width: 769px) {
+  .creditRating th:nth-child(1) {
+    width: 16%;
+  }
+
+  .creditRating th:nth-child(2) {
+    width: 44%;
+  }
+
+  .creditRating th:nth-child(3),
+  .creditRating th:nth-child(4) {
+    width: 20%;
+  }
 }
 
-.creditRating th {
+/* Отступы одинаковые во всех колонках шапки и тела. Базовые стили контента
+   (`.text-area table th:first-child` / `:last-child`) добавляют крайним ячейкам
+   24px с одной стороны, из-за этого подписи в шапке стояли на разном расстоянии
+   от границ колонок. Селекторы с `:first-child`/`:last-child` и `table` нужны,
+   чтобы перебить те правила, а не полагаться на порядок файлов. */
+.creditRating table th,
+.creditRating table th:first-child,
+.creditRating table th:last-child,
+.creditRating table td,
+.creditRating table td:first-child,
+.creditRating table td:last-child {
+  padding: 14px 12px;
+  border: 1px solid #ddd;
   text-align: center;
+  vertical-align: middle;
+  /* длинные «слитные» перечисления адресов переносим, а не растягиваем таблицу */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: none;
+}
+
+.creditRating table th {
   background-color: #f2f2f2;
   font-weight: bold;
-  /* font-size: 100rem; */
-  vertical-align: middle;
-}
-
-.creditRating th,
-.creditRating td {
-  min-width: 150px;
-  /* Минимальная ширина для ячеек */
 }
 
 .outage-address {
@@ -40,6 +67,8 @@
 .outage-address__text {
   width: 100%;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .outage-address__text_collapsed {
@@ -74,40 +103,56 @@
 }
 
 @media (max-width: 768px) {
+  /* Таблица превращается в карточки: шапка скрывается, у каждого значения
+     появляется свой ярлык из data-label. Раньше четыре заголовка стояли
+     сверху отдельными блоками и ни к чему не относились. */
+  .creditRating table thead {
+    display: none;
+  }
 
-  .creditRating th,
-  .creditRating td {
+  .creditRating table,
+  .creditRating table tbody,
+  .creditRating table tr {
     display: block;
-    width: 100%;
-    box-sizing: border-box;
   }
 
-  .creditRating th {
-    text-align: left;
-    background-color: #f9f9f9;
-  }
-
-  .creditRating td {
-    text-align: right;
-    border-left: 4px solid #ddd;
-  }
-
-  .creditRating tr {
-    display: block;
+  .creditRating table tr {
     margin-bottom: 20px;
   }
 
-  .creditRating th::before {
-    content: attr(data-label);
-    float: left;
-    font-weight: bold;
-    text-transform: uppercase;
+  .creditRating table td,
+  .creditRating table td:first-child,
+  .creditRating table td:last-child {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    text-align: left;
+    border: 1px solid #ddd;
+    border-top: none;
   }
 
-  .creditRating td::before {
+  .creditRating table tr td:first-child {
+    border-top: 1px solid #ddd;
+  }
+
+  .creditRating table td::before {
     content: attr(data-label);
-    float: left;
-    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-heading);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .outage-address {
+    align-items: stretch;
+  }
+
+  .outage-address__button {
+    align-self: flex-start;
   }
 }
