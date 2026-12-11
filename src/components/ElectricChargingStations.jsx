@@ -11,6 +11,7 @@ import chargingIco150 from "../img/Chargingico150.png";
 import chargingIco200 from "../img/Chargingico200.png";
 import chargingIco_dis from "../img/Chargingico_dis.png";
 import QrCode from "./QrCode/QrCode";
+import tableStyles from "./DataTable/DataTable.module.css";
 import punkte from "../img/charging/b8a82179-eef4-4056-b198-0521b8e9f91d.jpg";
 
 import { utils, writeFileXLSX } from "xlsx";
@@ -394,8 +395,8 @@ export default React.memo(function ElectricChargingStations() {
         return (
           <Accordion title={item.city} key={index}>
             <div className="wrap-table">
-              <table>
-                <tbody>
+              <table className={tableStyles.table}>
+                <thead>
                   <tr>
                     <th scope="col">Адрес</th>
                     <th scope="col">GPS-координаты</th>
@@ -406,6 +407,8 @@ export default React.memo(function ElectricChargingStations() {
                     <th scope="col">Количество коннекторов</th>
                     <th scope="col">Статус</th>
                   </tr>
+                </thead>
+                <tbody>
                   {item.ezs.map((item, index) => (
                     <tr key={index}>
                       <td>{item.attributes.address}</td>
@@ -413,69 +416,40 @@ export default React.memo(function ElectricChargingStations() {
                         {item.attributes.latitude}{" "}
                         {item.attributes.longitude}
                       </td>
-                      <td
-                        style={(() => {
-                          if (item.attributes.power == 22) {
-                            return {
-                              backgroundColor: "rgba(0,0,255,1)",
-                              color: "#fff",
-                              textAlign: "center",
-                            }
-                          } else if (item.attributes.power == 150) {
-                            return {
-                              backgroundColor: "rgba(218,132,64,1)",
-                              color: "#000",
-                              textAlign: "center",
-                            }
-                          } else if (item.attributes.power == 200) {
-                            return {
-                              backgroundColor: "rgb(218, 64, 64)",
-                              color: "#000",
-                              textAlign: "center",
-                            }
-                          } else {
-                            return {
-                              backgroundColor: "rgba(0,255,0,1)",
-                              color: "#000",
-                              textAlign: "center",
-                            }
-                          }
-                        })()
-                          // item.attributes.power == 22
-                          //   ? {
-                          //       backgroundColor: "rgba(0,0,255,1)",
-                          //       color: "#fff",
-                          //       textAlign: "center",
-                          //     }
-                          //   : {
-                          //       backgroundColor: "rgba(0,255,0,1)",
-                          //       color: "#000",
-                          //       textAlign: "center",
-                          //     }
-                        }
-                      >
-                        {item.attributes.power}
+                      <td>
+                        <span className={tableStyles.badge}>
+                          <span
+                            className={tableStyles.dot}
+                            style={{
+                              background: powerColor(item.attributes, item.statecode),
+                            }}
+                            aria-hidden="true"
+                          />
+                          {item.attributes.power}
+                        </span>
                       </td>
                       <td>{item.attributes.connector_type}</td>
                       <td>{item.attributes.charging_mode}</td>
                       <td>{item.attributes.method_of_installation}</td>
                       <td>{item.attributes.number_of_connectors}</td>
-                      <td
-                        style={
-                          item.attributes.disabled ||
-                            item.statecode != "available"
-                            ? {
-                              backgroundColor: "rgba(255,0,0,1)",
-                              color: "#fff",
-                              textAlign: "center",
-                            }
-                            : { textAlign: "center" }
-                        }
-                      >
-                        {item.attributes.disabled ||
-                          item.statecode != "available"
-                          ? "Временно недоступна"
-                          : "Доступна"}
+                      <td>
+                        <span className={tableStyles.badge}>
+                          <span
+                            className={tableStyles.dot}
+                            style={{
+                              background:
+                                item.attributes.disabled ||
+                                item.statecode !== "available"
+                                  ? POWER_DOTS.off
+                                  : POWER_DOTS["3.5"],
+                            }}
+                            aria-hidden="true"
+                          />
+                          {item.attributes.disabled ||
+                          item.statecode !== "available"
+                            ? "Временно недоступна"
+                            : "Доступна"}
+                        </span>
                       </td>
                     </tr>
                   ))}

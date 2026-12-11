@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Disconnect from "../../components/Disconnect/Disconnect";
 import TopImage from "../../components/TopImage";
 import QrCode from "../../components/QrCode/QrCode";
+import tableStyles from "../../components/DataTable/DataTable.module.css";
 import alarm from "../../img/planned/alarm_alert_bell.svg";
 import './PlannedOutages.css';
 import { externalApi } from "../../api/client";
@@ -57,59 +58,31 @@ export default function PlannedOutages() {
             marginBottom: "40px",
           }}
         >
-          <h2 style={{ marginBottom: "20px", color: "red" }}>
+          <h2 style={{ marginBottom: "20px", color: "var(--color-danger)" }}>
             Внеплановые отключения
           </h2>
           {disconnects.length < 1 && <h3>На данный момент отключений нет</h3>}
           {disconnects.length > 0 && (
             <div className="table-container">
-              <table style={{ maxWidth: "200%" }}>
+              <table className={tableStyles.table}>
                 <thead>
                   <tr>
-                    <th scope="col" style={{
-                      textAlign: "center",
-                      padding: "10px",
-                      backgroundColor: "#f2f2f2",
-                      fontWeight: "bold",
-                      fontSize: "1rem",
-                      verticalAlign: "middle" /* Добавляем это свойство */
-                    }}>
+                    <th scope="col" className={tableStyles.headCell}>
                       Городской<br /> округ
                     </th>
-                    <th scope="col" style={{
-                      textAlign: "center",
-                      padding: "10px",
-                      backgroundColor: "#f2f2f2",
-                      fontWeight: "bold",
-                      fontSize: "1rem",
-                      verticalAlign: "middle" /* Добавляем это свойство */
-                    }}>
+                    <th scope="col" className={tableStyles.headCell}>
                       Улицы
                     </th>
-                    <th scope="col" style={{
-                      textAlign: "center",
-                      padding: "10px",
-                      backgroundColor: "#f2f2f2",
-                      fontWeight: "bold",
-                      fontSize: "1rem",
-                      verticalAlign: "middle" /* Добавляем это свойство */
-                    }}>
+                    <th scope="col" className={tableStyles.headCell}>
                       Дата и время <br />отключения
                     </th>
-                    <th scope="col" style={{
-                      textAlign: "center",
-                      padding: "10px",
-                      backgroundColor: "#f2f2f2",
-                      fontWeight: "bold",
-                      fontSize: "1rem",
-                      verticalAlign: "middle" /* Добавляем это свойство */
-                    }}>
+                    <th scope="col" className={tableStyles.headCell}>
                       Прогнозируемое <br />время включения <br />в течение (часов)
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {disconnects.sort((a, b) => {
+                  {[...disconnects].sort((a, b) => {
                     const nameA = a.go?.toUpperCase(); // ignore upper and lowercase
                     const nameB = b.go?.toUpperCase(); // ignore upper and lowercase
                     if (nameA < nameB) {
@@ -123,8 +96,8 @@ export default function PlannedOutages() {
                     return 0;
                   }).map((item, index) =>
                     <tr key={index}>
-                      <td style={{ textAlign: "center", padding: "10px" }}>{item.attributes.go}</td>
-                      <td style={{ textAlign: "center", padding: "10px" }}>
+                      <td>{item.attributes.go}</td>
+                      <td>
                         {String(item.attributes.addressDisconnected || "").length > COLLAPSED_ADDRESS_LIMIT ? (
                           <div className="outage-address">
                             <div className={expandedAddresses[index] ? "outage-address__text" : "outage-address__text outage-address__text_collapsed"}>
@@ -142,8 +115,8 @@ export default function PlannedOutages() {
                           item.attributes.addressDisconnected
                         )}
                       </td>
-                      <td style={{ textAlign: "center", padding: "10px" }}>{dayjs(item.attributes.dateDisconnected).format("DD.MM.YYYY, HH:mm")}</td>
-                      <td style={{ textAlign: "center", padding: "10px" }}>{item.attributes.durationSolution}</td>
+                      <td>{dayjs(item.attributes.dateDisconnected).format("DD.MM.YYYY, HH:mm")}</td>
+                      <td>{item.attributes.durationSolution}</td>
                     </tr>
                   )}
                 </tbody>
