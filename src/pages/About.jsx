@@ -73,7 +73,6 @@ export default function About() {
         {/* --- О компании: кто мы и паспорт компании --- */}
         <section className={styles.intro}>
           <div className={styles.introText}>
-            <span className={styles.eyebrow}>С 2005 года</span>
             <h2 className={styles.lead}>
               Московская областная энергосетевая компания
             </h2>
@@ -116,11 +115,42 @@ export default function About() {
           </aside>
         </section>
 
+        {/* --- Направления деятельности --- */}
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            Основные направления деятельности
+          </h2>
+          <ol className={styles.directions}>
+            {DIRECTIONS.map((item) => (
+              <li className={styles.direction} key={item.slice(0, 32)}>
+                {item}
+              </li>
+            ))}
+          </ol>
+          <Link className={styles.moreLink} to="/mainDirection">
+            Подробнее о направлениях деятельности
+            <svg
+              className={styles.asideArrow}
+              viewBox="0 0 12 12"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M2 10 10 2M4 2h6v6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
+        </section>
+
         {/* --- История: зачем создавали и что сегодня --- */}
         <section className={styles.section}>
           <div className={styles.history}>
             <div className={styles.historyText}>
-              <span className={styles.eyebrow}>История</span>
               <h2 className={styles.sectionTitle}>
                 Зачем компанию создавали и чем она живёт сегодня
               </h2>
@@ -159,39 +189,6 @@ export default function About() {
               </ul>
             </nav>
           </div>
-        </section>
-
-        {/* --- Направления деятельности --- */}
-        <section className={styles.section}>
-          <span className={styles.eyebrow}>Чем занимаемся</span>
-          <h2 className={styles.sectionTitle}>
-            Основные направления деятельности
-          </h2>
-          <ol className={styles.directions}>
-            {DIRECTIONS.map((item) => (
-              <li className={styles.direction} key={item.slice(0, 32)}>
-                {item}
-              </li>
-            ))}
-          </ol>
-          <Link className={styles.moreLink} to="/mainDirection">
-            Подробнее о направлениях деятельности
-            <svg
-              className={styles.asideArrow}
-              viewBox="0 0 12 12"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M2 10 10 2M4 2h6v6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
         </section>
 
         {/* --- Документы --- */}

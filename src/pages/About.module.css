@@ -8,30 +8,6 @@
 }
 
 /* --- Общие элементы --- */
-/* Надзаголовок: бренд показываем оранжевой чертой, а не мелким оранжевым
-   текстом — он не проходит по контрасту (3,2:1 на белом, AA нужно 4,5:1). */
-.eyebrow {
-  display: block;
-  margin-bottom: 8px;
-  font-family: var(--font-heading);
-  font-size: 13px;
-  line-height: 1.4;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-}
-
-.eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 18px;
-  height: 2px;
-  margin-right: 8px;
-  vertical-align: middle;
-  background-color: var(--color-brand);
-}
-
 .section {
   margin-top: clamp(36px, 4.5vw, 64px);
   padding-top: clamp(28px, 3.4vw, 44px);
@@ -65,7 +41,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
   gap: clamp(24px, 3.4vw, 48px);
-  align-items: start;
+  /* текст и плашка выровнены по центру друг друга */
+  align-items: center;
 }
 
 .lead {
@@ -151,7 +128,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
   gap: clamp(24px, 4vw, 56px);
-  align-items: start;
+  align-items: center;
 }
 
 .historyText .sectionTitle {
@@ -260,15 +237,13 @@
 }
 
 /* --- Документы --- */
-/* Белая карточка, а не серая: у `DocLine` размер файла набран
-   `--color-text-muted`, на #f2f2f2 это 4,4:1 вместо 4,5:1. */
+/* Список файлов без карточки-обводки: `DocLine` уже даёт свою строку,
+   рамка вокруг неё только дробила страницу. Фон белый, чтобы вторичный
+   текст размера файла (`--color-text-muted`) держал AA. */
 .docs {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: clamp(16px, 2vw, 24px);
-  border: 1px solid rgba(var(--color-ink-rgb), 0.12);
-  border-radius: var(--radius-md);
 }
 
 @media (max-width: 1023px) {
