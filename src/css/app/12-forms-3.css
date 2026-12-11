@@ -1,0 +1,4 @@
+/* Часть 12 из 12 (7 строк). Правила идут в том же порядке, что в исходном App.css; начинается с «.hh-button.ant-btn-primary span». Ключевые классы: .hh-button. */
+.hh-button.ant-btn-primary span {
+  color: #fff;
+}
