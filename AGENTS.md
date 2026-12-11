@@ -367,6 +367,22 @@ import { DocLine } from "../../components/DocList/DocList";
   `!important` не обойтись — почти всегда это порядок правил в файле или лишняя
   вложенность, а не «слабый» селектор.
 
+### Модалка antd и полоса справа
+
+При открытии **любого** antd-`Modal` (бот, реквизиты, форма) `@rc-component/portal`
+(`useScrollLocker`) вставляет в `<head>` правило:
+
+```css
+html body { overflow-y: hidden; width: calc(100% - 15px); }
+```
+
+Он думает, что спрятал скроллбар, но на сайте прокручивается `html`, а не `body`
+(`body, html { overflow-x: hidden }`), поэтому скроллбар остаётся, а `body` реально
+становится на 15px уже: справа вылезала белая полоса и шапка с подвалом переставали
+доходить до края окна. Лечится в `src/css/Custom.css` правилом `html body#app { width: auto }`
+(`<body id="app">` в `index.html`): специфичность выше, чем у `html body`, `!important`
+не нужен. Не удалять — иначе баг вернётся во всех модалках.
+
 ### Особенность сброса: `* { display: block }`
 
 `src/css/Normalize.css` содержит универсальное правило `* { padding: 0; border: 0;
