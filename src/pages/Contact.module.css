@@ -4,12 +4,19 @@
 .page {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(24px, 3vw, 48px) var(--container-pad) clamp(48px, 5vw, 88px);
+  /* Верхний отступ небольшой: картинка-хедер уже даёт «воздух», иначе
+     между ней и первым заголовком получается пустая полоса ~75px. */
+  padding: clamp(12px, 1.6vw, 26px) var(--container-pad) clamp(48px, 5vw, 88px);
 }
 
 /* --- Секции --- */
 .section {
   padding-top: clamp(20px, 2.4vw, 32px);
+}
+
+/* первая секция прижата к верху — отступ уже дал `.page` */
+.section:first-child {
+  padding-top: 0;
 }
 
 .section + .section {
