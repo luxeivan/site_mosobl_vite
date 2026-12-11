@@ -2,6 +2,7 @@ import React from "react";
 import { addressServer } from "../../config";
 import pdf from "../../img/pdf.svg";
 
+import InfoCard from "../InfoCard/InfoCard";
 import img39183659301ae48cbce79c02699311ba from "../../img/39183659301ae48cbce79c02699311ba.jpg";
 import imgc9aa4799530f04b8ca426ca7cbc50628 from "../../img/c9aa4799530f04b8ca426ca7cbc50628.jpg";
 import imgb1c9f93332b6312256a7f804cf1f0a27 from "../../img/b1c9f93332b6312256a7f804cf1f0a27.jpg";
@@ -10,23 +11,7 @@ export default function TCMain() {
   return (
     <div className="page-grid__content" id="content">
       <div className="block-info">
-        <div className="block-info__up">
-          <div className="block-info__wrap-img">
-            <picture>
-              <img
-                src={img39183659301ae48cbce79c02699311ba}
-                alt="Контакт-центр"
-                loading="lazy"
-                decoding="async"
-                width={1336}
-                height={480}
-              />
-            </picture>
-          </div>
-          <div className="block-info__wrap-text">
-            <h3 className="block-info__caption">Контакт-центр</h3>
-          </div>
-        </div>
+        <InfoCard image={img39183659301ae48cbce79c02699311ba} alt="Контакт-центр" title="Контакт-центр" />
         <div className="block-info__grid">
           <div className="text-block">
             <h4>Центр обслуживания клиентов:</h4>
@@ -55,23 +40,7 @@ export default function TCMain() {
         </div>
       </div>
       <div className="block-info">
-        <div className="block-info__up">
-          <div className="block-info__wrap-img">
-            <picture>
-              <img
-                src={imgc9aa4799530f04b8ca426ca7cbc50628}
-                alt="Портал потребителя"
-                loading="lazy"
-                decoding="async"
-                width={1336}
-                height={480}
-              />
-            </picture>
-          </div>
-          <div className="block-info__wrap-text">
-            <h3 className="block-info__caption">Портал потребителя</h3>
-          </div>
-        </div>
+        <InfoCard image={imgc9aa4799530f04b8ca426ca7cbc50628} alt="Портал потребителя" title="Портал потребителя" />
         <div className="block-info__down">
           <div className="text-block">
             Подать заявку на технологическое присоединение к электрическим сетям
