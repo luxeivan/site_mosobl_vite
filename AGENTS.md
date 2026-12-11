@@ -117,7 +117,13 @@ HTTP-запросы — только через `src/api/client.js`: `api` / `st
   `https://plugme.ru/oauth2/token` и `https://plugme.ru/api/v1/charge_point/list`.
 - **Робот-ассистент**: webhook n8n `https://n8n.mosoblenergo.ru/webhook/...` (POST, потоковый ответ).
 - **Прочее**: `https://subscribers.mosoblenergo.ru/api/countSubscriber` (счётчик), виджеты
-  `pos.gosuslugi.ru` (banner + форма) и Яндекс.Метрика (id 90999336) — подключены в `index.html`.
+  `pos.gosuslugi.ru` (banner + форма) — подключены в `index.html`.
+- **Яндекс.Метрика** (id 90999336) в `index.html` больше **не** подключается: счётчик
+  вставляется из `src/utils/metrika.js` только при согласии (`cookie=Y`). Вызов —
+  `initMetrika()` при клике «Согласен» в `Cookie` и `initMetrikaIfConsented()` при
+  старте приложения (для возвращающихся). При «Отклонить» запросов на `mc.yandex.ru`
+  нет вообще — это проверяет `tests/metrika.spec.js`. Новый счётчик/скрипт аналитики
+  подключать так же, а не тегом в `index.html`.
 - Форма обратной связи (`components/FeedbackForm`) **не отправляет запросы**: собирает `mailto:` на
   `mail@mosoblenergo.ru`.
 

@@ -11,7 +11,12 @@ test.describe("таблицы", () => {
   test("/plannedOutages: заголовки в thead, без инлайн-стилей", async ({ page }) => {
     await page.goto("/plannedOutages", { waitUntil: "domcontentloaded" });
     const table = page.locator(".table-container table");
-    await expect(table.first()).toBeVisible({ timeout: 40000 });
+    // таблица есть только когда во внешнем сервисе действительно есть отключения
+    const empty = page.getByText("На данный момент отключений нет");
+    await expect(table.or(empty).first()).toBeVisible({ timeout: 40000 });
+    if (!(await table.count())) {
+      test.skip(true, "аварийных отключений сейчас нет — таблица не отрисовывается");
+    }
 
     const th = page.locator(".table-container thead th");
     expect(await th.count()).toBeGreaterThan(0);

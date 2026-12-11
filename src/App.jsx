@@ -11,6 +11,7 @@ import Page404 from "./pages/Page404";
 import { lazy, Suspense, useEffect } from "react";
 import GosuslugiBanner from "./components/GosuslugiBanner";
 import Cookie from "./components/Cookie";
+import { initMetrikaIfConsented } from "./utils/metrika";
 import { CookiesProvider } from 'react-cookie'
 
 // Страницы грузятся по требованию: каждая — отдельный чанк
@@ -75,6 +76,8 @@ function RouteFallback() {
 
 function App() {
   useEffect(() => {
+    // Метрика грузится только с согласия пользователя (см. utils/metrika.js)
+    initMetrikaIfConsented();
     const event = new Event("rendered");
     document.dispatchEvent(event);
   }, []);
