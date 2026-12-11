@@ -14,6 +14,36 @@ const ROUTES = [
 
 const WIDTHS = [390, 768, 1024, 1440];
 
+test.describe("перекрытия в шапке", () => {
+  test.beforeEach(async ({ context, baseURL }) => {
+    await context.addCookies([{ name: "cookie", value: "Y", url: baseURL }]);
+  });
+
+  // Полоса телефонов (.mob-contact) на мобильной ширине — absolute поверх
+  // картинки-хедера и накрывала заголовок страницы.
+  test("мобильная полоса телефонов не накрывает h1", async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    const problems = [];
+    for (const route of ["/about", "/filials", "/plannedOutages", "/contact", "/20years"]) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+      await page.waitForLoadState("networkidle").catch(() => {});
+
+      const gap = await page.evaluate(() => {
+        const title = document.querySelector(".title-page") || document.querySelector("h1:not(.visually-hidden)");
+        const contact = document.querySelector(".mob-contact");
+        if (!title || !contact || getComputedStyle(contact).display === "none") return null;
+        return Math.round(title.getBoundingClientRect().top - contact.getBoundingClientRect().bottom);
+      });
+
+      if (gap !== null && gap < 6) problems.push(`${route}: зазор ${gap}px`);
+    }
+
+    expect(problems).toEqual([]);
+  });
+});
+
 test.describe("горизонтальный скролл", () => {
   test.beforeEach(async ({ context, baseURL }) => {
     await context.addCookies([{ name: "cookie", value: "Y", url: baseURL }]);

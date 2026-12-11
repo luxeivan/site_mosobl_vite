@@ -1356,6 +1356,14 @@ th {
     top: 85px;
   }
 
+  /* Полоса телефонов (.mob-contact) — absolute поверх картинки-хедера, места
+     в потоке не занимает и накрывала заголовок страницы. Освобождаем под неё
+     верхнюю часть хедера: контент начинается ниже полосы (низ ≈173px). */
+  .first-screen-inner__container {
+    min-height: 380px;
+    padding-top: 200px;
+  }
+
   .page-header__wrap_mob {
     width: 49%;
   }
@@ -1501,8 +1509,9 @@ main:focus {
 
 @media (max-width: 768px) {
   .first-screen-inner--plain .first-screen-inner__container {
-    min-height: 110px;
-    padding: 120px 0 24px;
+    /* сверху — место под полосу телефонов (.mob-contact), см. правило выше */
+    min-height: 220px;
+    padding: 190px 0 24px;
   }
 
   .first-screen-inner--plain .title-page {
