@@ -639,10 +639,6 @@
     margin: 0;
   }
 
-  .marquee-line__row {
-    padding: 12px 0 20px;
-  }
-
   .line-contacts__wrap {
     display: grid;
     grid-template-columns: 28px 1fr;
@@ -711,12 +707,6 @@
 
 @media (max-width: 1200px) {
   .grid-posts__wrapper .post-block {
-    width: 50%;
-  }
-
-  .grid-posts__wrapper .post-block:first-child,
-  .grid-posts__wrapper .post-block:nth-child(2),
-  .grid-posts__wrapper .post-block:nth-child(3) {
     width: 50%;
   }
 
@@ -842,11 +832,6 @@
 
   .leadership {
     margin-top: 0;
-  }
-
-  .marquee-line__text {
-    font-size: 24px;
-    line-height: 32px;
   }
 
   .topics {

@@ -1,0 +1,300 @@
+/* Четыре карточки на первом экране: стекло поверх фотографии, единый ритм —
+   заголовок со значком справа, две строки текста, «Подробнее».
+   Полный текст — в модалке. */
+.cards {
+  position: relative;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin-top: 40px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px 22px 20px;
+  border-radius: 16px;
+  background: rgba(9, 26, 50, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Нижняя строка карточки: кнопка слева, значок справа — оба выровнены по
+   центру. Значок без подложки: линии в нём светлые (белый + оранжевый), на
+   стекле читаются сами по себе. */
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.cardBadge {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+}
+
+.cardIcon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  line-height: 25px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.cardText {
+  font-size: 14px;
+  line-height: 21px;
+  color: rgba(255, 255, 255, 0.84);
+  /* две строки: карточки должны быть одинаковой высоты */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.cardButton {
+  padding: 9px 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+.cardButton:hover,
+.cardButton:focus-visible {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #fff;
+}
+
+/* ── модалка ─────────────────────────────────────────────────────────────── */
+.modalBody {
+  padding-top: 8px;
+}
+
+.modalHead {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modalBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: var(--color-surface-dark-2);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+}
+
+.modalIcon {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+
+.modalTitle {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: 10px;
+}
+
+.modalLead {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-ink);
+}
+
+.modalText {
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--color-ink);
+  margin-bottom: 12px;
+}
+
+.modalNote {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+  border-left: 3px solid var(--color-brand);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+}
+
+.modalActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 22px;
+}
+
+.modalAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border-radius: 6px;
+  background: var(--color-brand);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.modalAction:hover,
+.modalAction:focus-visible {
+  background: #c85f16;
+  color: #fff;
+}
+
+.modalSecondary {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.modalSecondary:hover {
+  text-decoration: none;
+}
+
+/* ── адаптив ─────────────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .cardText {
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .cards {
+    margin-top: 28px;
+  }
+
+  .card {
+    padding: 18px 18px 16px;
+  }
+
+  .cardIcon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cardTitle {
+    font-size: 17px;
+    line-height: 22px;
+  }
+
+  .cardText {
+    font-size: 13px;
+    line-height: 19px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* на телефоне карточка — строка: иконка слева, текст и кнопка справа */
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .cardIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* карточки идут в столбик — обрезать текст не нужно, пусть занимает сколько надо */
+  .cardText {
+    display: block;
+    -webkit-line-clamp: none;
+    overflow: visible;
+  }
+
+  .cardButton {
+    margin-top: 4px;
+  }
+
+  .modalHead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .modalBadge {
+    justify-self: start;
+    width: 104px;
+    height: 104px;
+  }
+
+  .modalIcon {
+    width: 66px;
+    height: 66px;
+  }
+
+  .modalTitle {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .modalText {
+    font-size: 15px;
+    line-height: 24px;
+  }
+}
+
+/* На тач-устройствах «стекло» без blur выглядит грязной плашкой — фон плотнее. */
+@media (hover: none) {
+  .card {
+    background: rgba(9, 26, 50, 0.8);
+  }
+}

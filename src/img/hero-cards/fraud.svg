@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M32 6.5 54.5 14v17.2c0 12.6-9.7 20.7-22.5 26.3C19.2 51.9 9.5 43.8 9.5 31.2V14Z"
+        fill="#e37021" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- замок -->
+  <path d="M27.6 30.4v-4a4.4 4.4 0 0 1 8.8 0v4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="24.8" y="29.6" width="14.4" height="12" rx="2.4" fill="#fff"/>
+  <circle cx="32" cy="35.6" r="1.9" fill="#e37021"/>
+</svg>

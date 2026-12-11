@@ -11,15 +11,15 @@ import logoTwo from "../img/logo-two.svg";
 // import firstScreenLogo from "../img/header/logo_20yearold_2.png";
 import searchIcon2 from "../img/search-icon2.svg";
 import firstScreenLogo from "../img/first-screen-logo.svg";
+import HeroCards from "./HeroCards/HeroCards";
 import img34512673ce61b0db299f7e2405ac60e9 from "../img/34512673ce61b0db299f7e2405ac60e9.svg";
 import img7ad387832d629a52c87195d9cb795e3c from "../img/7ad387832d629a52c87195d9cb795e3c.svg";
 import img639bae9c47ff56a3f33bc8f8b49a4e9b from "../img/639bae9c47ff56a3f33bc8f8b49a4e9b.svg";
 import max_white from "../img/max_white.svg";
-import img629d5332fa7791fcb59127d93f320c66 from "../img/629d5332fa7791fcb59127d93f320c66.jpg";
+import heroMain from "../img/hero-main.jpg";
 import { Link } from "react-router-dom";
-import { Button, Dropdown, Flex, Typography } from "antd";
+import { Button, Dropdown } from "antd";
 
-import styles from "./Header.module.css";
 
 export default function Header() {
   const [scroll, setScroll] = useState();
@@ -948,7 +948,7 @@ export default function Header() {
                   <div
                     className="first-screen__wrap"
                     style={{
-                      backgroundImage: `url(${img629d5332fa7791fcb59127d93f320c66})`,
+                      backgroundImage: `url(${heroMain})`,
                     }}
                   >
                     <div className="container">
@@ -974,114 +974,7 @@ export default function Header() {
                           />
                         </div>
                         <br />
-                        {/* ------------------------------------------------------ */}
-                        <Flex justify="center" gap={20} wrap={"wrap"}>
-                          <div
-                            className={`${styles.creditRating} ${styles.creditRatingLeft}`}
-                          >
-                            <div className="creditRating__desc">
-                              <h3 className="creditRating__title">
-                                Дополнительные услуги
-                              </h3>
-                              <p className="creditRating__text">
-                                Согласовать топографическую съемку для
-                                подтверждения наличия/отсутствия инженерных
-                                сетей на территории земельного участка в
-                                электронном виде Вы можете посредством сервиса
-                                «ВсеСети» на Портале государственных и
-                                муниципальных услуг Московской области.
-                                Консультации по поступившим заявкам в АО
-                                «Мособлэнерго» посредством сервиса «ВсеСети» и
-                                результатам рассмотрения заявок можно получить
-                                по тел. 8 (495)780-39-62 доб. 10-96.
-                              </p>
-                              <div className="creditRating__link-area">
-                                <a
-                                  href="https://uslugi.mosreg.ru/services/20809?step=110530&target=66979&applicant=15267"
-                                  target="_blank" rel="noopener noreferrer"
-                                  className="creditRating__link block-btn"
-                                >
-                                  Перейти на «ВсеСети»
-                                </a>
-                              </div>
-                            </div>
-                            <div className="creditRating__desc">
-                              <p className="creditRating__text">
-                                Требования к организациям по защите объектов
-                                электросетевого хозяйства АО «Мособлэнерго» от
-                                механических повреждений при
-                                пересечении/параллельном следовании со
-                                строящимися объектами Заинтересованных лиц
-                              </p>
-                              <div className="creditRating__link-area">
-                                <a
-                                  href="https://mosoblenergo.ru/back/uploads/123_b62382d23f.pdf"
-                                  target="_blank" rel="noopener noreferrer"
-                                  className="creditRating__link block-btn"
-                                >
-                                  Посмотреть
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                          <Flex
-                            vertical
-                            justify="space-around"
-                            gap={20}
-                            className={styles.creditRatingLeft}
-                          >
-                            <div className={styles.creditRating}>
-                              {/* <img className="creditRating__img" src={creditRating} alt="logo" /> */}
-                              <div className="creditRating__desc">
-                                <h3 className="creditRating__title">
-                                  Внеплановые отключения
-                                </h3>
-                                <p className="creditRating__text">
-                                  АО «Мособлэнерго» предлагает воспользоваться
-                                  сервисом информирования населения о перерывах
-                                  электроснабжения – плановых работах и
-                                  технологических нарушениях в сетях(внеплановых
-                                  отключениях). Получить информацию об
-                                  отключениях можно, перейдя по кнопке в верхнем
-                                  правом углу сайта «Узнать об отключениях» или
-                                  по кнопке ниже.
-                                </p>
-                                <div className="creditRating__link-area">
-                                  <Link
-                                    className="creditRating__link block-btn"
-                                    to="/plannedOutages"
-                                  >
-                                    Узнать об отключениях
-                                  </Link>
-                                </div>
-                              </div>
-                            </div>
-                            <div className={styles.creditRating}>
-                              {/* <img className="creditRating__img" src={creditRating} alt="logo" /> */}
-                              <div className="creditRating__desc">
-                                <h3
-                                  className="creditRating__title"
-                                  style={{ color: "red", textAlign: "center" }}
-                                >
-                                  ВНИМАНИЕ МОШЕННИКИ!!!
-                                </h3>
-                                <p className="creditRating__text">
-                                  Работники АО «Мособлэнерго» и наши
-                                  представители НИКОГДА не запрашивают
-                                  персональные данные (номер паспорта, СНИЛС и
-                                  т.д.) по телефону.
-                                </p>
-                                <p className="creditRating__text">
-                                  Передача персональных данных возможна только в
-                                  личном кабинете или в офисе при подаче заявок.
-                                </p>
-                                <p className="creditRating__text">
-                                  Берегите себя и своих близких!
-                                </p>
-                              </div>
-                            </div>
-                          </Flex>
-                        </Flex>
+                        <HeroCards />
                       </div>
                     </div>
                   </div>

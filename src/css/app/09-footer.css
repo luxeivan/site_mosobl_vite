@@ -360,6 +360,14 @@
   background-position: 30% 100%;
 }
 
+/* На узком экране кадр режется по центру и в фокус попадает каска крупным
+   планом — сдвигаем окно на шкаф с автоматикой. */
+@media (max-width: 640px) {
+  .first-screen__wrap {
+    background-position: 70% 30%;
+  }
+}
+
 .first-screen__wrap::before {
   content: "";
   position: absolute;

@@ -798,7 +798,6 @@
     margin-right: 5px;
   }
 
-  .marquee-line,
   .news-sect {
     margin-bottom: 40px;
   }
@@ -988,10 +987,6 @@
 
   .header-inner--offset {
     padding-top: 79px;
-  }
-
-  .marquee-line {
-    margin-bottom: 30px;
   }
 
   .mob-menu .container {
@@ -1449,15 +1444,6 @@
     font-size: 32px;
     line-height: 40px;
     padding-bottom: 26px;
-  }
-
-  .marquee-line__row {
-    padding: 13px 0 17px;
-  }
-
-  .marquee-line__text {
-    font-size: 18px;
-    line-height: normal;
   }
 
   .grid-posts__wrapper .post-block {
