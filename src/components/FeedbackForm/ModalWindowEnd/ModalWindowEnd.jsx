@@ -1,7 +1,7 @@
 import React from "react";
 import style from "./ModalWindowEnd.module.css";
 
-const ModalWindow = ({ title, content, onClose }) => {
+const ModalWindow = ({ title, content, mailto = "", onClose }) => {
   const copyToClipboard = () => {
     navigator.clipboard
       .writeText(`Тема: ${title}\r\n${content}`)
@@ -29,6 +29,11 @@ const ModalWindow = ({ title, content, onClose }) => {
           адрес 
         </p>
         <p className={style['modal-window__email']}>mail@mosoblenergo.ru</p>
+        {mailto && (
+          <a href={mailto} className={style['modal-window__button']}>
+            Открыть в почтовой программе
+          </a>
+        )}
         <button onClick={copyToClipboard} className={style['modal-window__button']}>Копировать текст письма</button>
         <button onClick={onClose} className={`${style['modal-window__button']} ${style['modal-window__button_close']}`}>Закрыть</button>
       </div>

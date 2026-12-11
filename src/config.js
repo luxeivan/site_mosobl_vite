@@ -33,6 +33,12 @@ export const endpoints = {
   subscribersCount:
     env.VITE_SUBSCRIBERS_COUNT_URL ||
     "https://subscribers.mosoblenergo.ru/api/countSubscriber",
+  /**
+   * Приём обращений из формы обратной связи (POST, JSON).
+   * Пока адреса нет: если переменная не задана, форма работает по-старому —
+   * формирует письмо и открывает почтовую программу пользователя.
+   */
+  feedback: env.VITE_FEEDBACK_URL || "",
   /** Вебхук ИИ-помощника (n8n) */
   robotWebhook:
     env.VITE_ROBOT_WEBHOOK_URL ||

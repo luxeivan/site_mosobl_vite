@@ -253,3 +253,24 @@
     padding: 0 10px;
   }
 }
+
+/* Результат отправки обращения и текст ошибки — только для режима реальной
+   отправки (когда задан VITE_FEEDBACK_URL). */
+.feedback__result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 8px 0 0;
+}
+
+.feedback__error {
+  margin: 8px 0 4px;
+  color: var(--color-danger);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.feedback__error a {
+  color: var(--color-link);
+}

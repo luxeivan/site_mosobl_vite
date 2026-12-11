@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import style from "./ModalFeedbackForm.module.css";
+import { endpoints } from "../../../config";
+import { externalApi, getErrorMessage } from "../../../api/client";
 import ModalWindow from "../ModalWindowEnd/ModalWindowEnd";
 import themes from "./themes.json";
 import TextInput from "./ComponentsForm/TextInput";
@@ -11,25 +13,58 @@ export default function ModalFeedbackFormAnother({ onClose }) {
   const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false);
   const [previewContent, setPreviewContent] = useState("");
   const [selectTheme, setSelectTheme] = useState(false);
+  // idle → sending → sent | error; при отсутствии адреса приёма — не используется
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
+  const [mailtoHref, setMailtoHref] = useState("");
 
-  const handleSubmit = (event) => {
+  const subjectOf = () =>
+    themes.find((item) => item.id == selectTheme)?.name ||
+    "Обращение в службу поддержки";
+
+  const consentText =
+    "Здравствуйте!\r\n\r\nОтправляя письмо, я даю согласие на обработку персональных данных, а также несу ответственность за полноту и достоверность предоставленной информации.\r\n\r\n";
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const consentText =
-      "Здравствуйте!\r\n\r\nОтправляя письмо, я даю согласие на обработку персональных данных, а также несу ответственность за полноту и достоверность предоставленной информации.\r\n\r\n";
-    let bodyText = consentText;
-    Array.from(event.target).forEach((item) => {
-      if (item.name) {
-        bodyText = bodyText + `${item.name}: ${item.value}\r\n`;
-      }
-    });
-    setPreviewContent(bodyText);
-    setIsPreviewModalOpen(true);
-    const subject = encodeURIComponent(
-      themes.find((item) => item.id == selectTheme).name ||
-        "Обращение в службу поддержки"
-    );
-    const encodedBody = encodeURIComponent(bodyText);
-    window.location.href = `mailto:mail@mosoblenergo.ru?subject=${subject}&body=${encodedBody}`;
+    const subject = subjectOf();
+
+    const fields = Array.from(event.target)
+      .filter((item) => item.name)
+      .map((item) => ({ name: item.name, value: item.value }));
+
+    // Пока заказчик не дал адрес приёма обращений, форма работает по-старому:
+    // показывает текст письма и открывает почтовую программу пользователя.
+    if (!endpoints.feedback) {
+      const bodyText =
+        consentText + fields.map((f) => `${f.name}: ${f.value}\r\n`).join("");
+      setPreviewContent(bodyText);
+      // Раньше здесь сразу стоял `window.location.href = "mailto:…"` — браузер
+      // уходил по внешнему протоколу и страница с формой терялась (а без
+      // почтовой программы не происходило вообще ничего). Теперь показываем
+      // текст письма и даём ссылку — переход по ней решает пользователь.
+      setMailtoHref(
+        `mailto:mail@mosoblenergo.ru?subject=${encodeURIComponent(
+          subject
+        )}&body=${encodeURIComponent(bodyText)}`
+      );
+      setIsPreviewModalOpen(true);
+      return;
+    }
+
+    setStatus("sending");
+    setError("");
+    try {
+      await externalApi.post(endpoints.feedback, {
+        subject,
+        consent: true,
+        fields,
+      });
+      setStatus("sent");
+    } catch (e) {
+      setStatus("error");
+      setError(getErrorMessage(e));
+    }
   };
 
   const handleIssueChange = (event) => {
@@ -47,7 +82,28 @@ export default function ModalFeedbackFormAnother({ onClose }) {
           onClick={(e) => e.stopPropagation()}
           style={{ zIndex: 10000 }} // Убедитесь, что z-index установлен
         >
-          <h3>Сформировать текст обращения для почтового сервиса:</h3>
+          {status === "sent" ? (
+            <div className={style.feedback__result} role="status">
+              <h3>Обращение отправлено</h3>
+              <p>
+                Мы зарегистрировали обращение. Ответ придёт на адрес электронной
+                почты, указанный в форме.
+              </p>
+              <button
+                type="button"
+                className={style.feedback__button}
+                onClick={onClose}
+              >
+                Закрыть
+              </button>
+            </div>
+          ) : (
+            <>
+          <h3>
+            {endpoints.feedback
+              ? "Форма обращения в АО «Мособлэнерго»"
+              : "Сформировать текст обращения для почтового сервиса:"}
+          </h3>
           <form onSubmit={handleSubmit}>
             <select
               className={style.feedback__select}
@@ -206,12 +262,19 @@ export default function ModalFeedbackFormAnother({ onClose }) {
                 </span>
               </label>
             )}
+            {status === "error" && (
+              <p className={style.feedback__error} role="alert">
+                {error} Обращение не отправлено — попробуйте ещё раз или
+                напишите на{" "}
+                <a href="mailto:mail@mosoblenergo.ru">mail@mosoblenergo.ru</a>.
+              </p>
+            )}
             <button
               type="submit"
               className={style.feedback__button}
-              disabled={selectTheme === false}
+              disabled={selectTheme === false || status === "sending"}
             >
-              Отправить
+              {status === "sending" ? "Отправляем…" : "Отправить"}
             </button>
           </form>
           <button
@@ -224,12 +287,15 @@ export default function ModalFeedbackFormAnother({ onClose }) {
           >
             Закрыть
           </button>
+            </>
+          )}
         </div>
       </dialog>
       {isPreviewModalOpen && (
         <ModalWindow
           title={themes.find((item) => item.id == selectTheme).name}
           content={previewContent}
+          mailto={mailtoHref}
           onClose={() => setIsPreviewModalOpen(false)}
         />
       )}

@@ -31,6 +31,8 @@
 
 .modal-window__button {
   display: block;
+  text-align: center;
+  text-decoration: none;
   width: 100%;
   background: #0d4cd3;
   color: #fff;
