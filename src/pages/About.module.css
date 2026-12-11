@@ -1,0 +1,317 @@
+/* Страница «Информация о компании». Оформление — только токены бренда
+   (`src/css/tokens.css`), antd здесь не используется. */
+
+.page {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(12px, 1.6vw, 26px) var(--container-pad) clamp(48px, 5vw, 88px);
+}
+
+/* --- Общие элементы --- */
+/* Надзаголовок: бренд показываем оранжевой чертой, а не мелким оранжевым
+   текстом — он не проходит по контрасту (3,2:1 на белом, AA нужно 4,5:1). */
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background-color: var(--color-brand);
+}
+
+.section {
+  margin-top: clamp(36px, 4.5vw, 64px);
+  padding-top: clamp(28px, 3.4vw, 44px);
+  border-top: 1px solid rgba(var(--color-ink-rgb), 0.12);
+}
+
+.sectionTitle {
+  margin: 0 0 clamp(14px, 1.8vw, 22px);
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.text {
+  margin: 0 0 14px;
+  max-width: 74ch;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--color-ink);
+}
+
+.text:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Первый блок: текст слева, «паспорт компании» справа --- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+  gap: clamp(24px, 3.4vw, 48px);
+  align-items: start;
+}
+
+.lead {
+  margin: 0 0 18px;
+  max-width: 28ch;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+}
+
+.introText .text {
+  margin-bottom: 0;
+}
+
+/* Тёмная плашка в цветах подвала — на сайте таких больше нет, поэтому она
+   читается как «паспорт компании», а не как ещё один серый блок. */
+.passport {
+  padding: clamp(20px, 2.2vw, 28px);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-dark-2);
+}
+
+.passportTitle {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted-on-dark);
+}
+
+.passportList {
+  margin: 0;
+}
+
+.passportRow {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding: 14px 0;
+}
+
+.passportRow + .passportRow {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.passportValue {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-brand);
+}
+
+.passportLabel {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted-on-dark);
+}
+
+.passportLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted-on-dark);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.passportLink:hover {
+  color: #fff;
+}
+
+/* --- История: текст слева, навигация по разделу справа --- */
+.history {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.historyText .sectionTitle {
+  margin-bottom: 18px;
+}
+
+.aside {
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+}
+
+.asideTitle {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.asideList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asideList li + li {
+  border-top: 1px solid rgba(var(--color-ink-rgb), 0.1);
+}
+
+.asideLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.asideLink:hover {
+  color: var(--color-brand);
+}
+
+.asideArrow {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+/* --- Направления: нумерованный список в две колонки --- */
+.directions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: direction;
+}
+
+.direction {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(var(--color-ink-rgb), 0.12);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--color-ink);
+  counter-increment: direction;
+}
+
+.direction::before {
+  content: counter(direction, decimal-leading-zero);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(18px, 2vw, 26px);
+  font-family: var(--font-heading);
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.moreLink:hover {
+  color: var(--color-brand);
+}
+
+/* --- Документы --- */
+/* Белая карточка, а не серая: у `DocLine` размер файла набран
+   `--color-text-muted`, на #f2f2f2 это 4,4:1 вместо 4,5:1. */
+.docs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid rgba(var(--color-ink-rgb), 0.12);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 1023px) {
+  .history,
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* паспорт уходит под текст и растягивается на всю ширину */
+  .passportList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0 clamp(16px, 3vw, 32px);
+  }
+
+  .passportRow + .passportRow {
+    border-top: 0;
+  }
+
+  .passportRow {
+    padding: 12px 0 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .directions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* в одну колонку нумерация идёт подряд — верхняя линия у первого элемента лишняя */
+  .directions .direction:first-child {
+    border-top: 0;
+  }
+
+  .direction {
+    grid-template-columns: 28px minmax(0, 1fr);
+    padding: 12px 0;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .direction::before {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
