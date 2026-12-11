@@ -178,6 +178,26 @@ HTTP-запросы — только через `src/api/client.js`: `api` / `st
 Общие блоки страниц живут в `src/components/<Имя>/` и владеют своими стилями
 (CSS-модуль), чтобы не тянуть глобальный `App.css`.
 
+**`SideNav`** (`src/components/SideNav/`) — боковое меню раздела:
+
+```jsx
+<SideNav items={submenu} current={currentPage} onChange={setCurrentPage} />
+```
+
+- Пункты — `<button type="button">`, а не `<a onClick>` без `href`: такая ссылка
+  не получает фокус с клавиатуры и не реагирует на Enter. Активный пункт —
+  `aria-current="true"`. Внутри кнопки только phrasing-контент (`<span>`, не `<div>`).
+- Оформление — старые классы `.link-block__*`; растяжку и `text-align` кнопке
+  возвращает правило `button.link-block__link-row` в `App.css`.
+- Используется на `/mainDirection`, `/technologicalConnection`, `/servicePassports`
+  (раньше в каждом файле лежала своя копия списка на 20+ строк).
+
+**`InfoCard`** (`src/components/InfoCard/`) — карточка-баннер (фото с затемнением
+и заголовок поверх): `<InfoCard image={img} title="Контакт-центр" alt="Контакт-центр" />`.
+Классы остались старыми (`.block-info__*`): на них завязаны сетка под карточкой
+и 30 медиа-правил в `App.css`. `<picture>` внутри нужен — затемнение и скругление
+нарисованы на `.block-info__wrap-img picture::before`.
+
 **`QrCode`** (`src/components/QrCode/`) — все QR-коды сайта рисует antd `QRCode`:
 
 ```jsx

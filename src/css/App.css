@@ -3321,6 +3321,18 @@ button {
   border-radius: 4px;
 }
 
+/* Пункт бокового меню — <button> (клавиатура), а не <a> без href.
+   Кнопка не растягивается как блок и центрирует текст, поэтому возвращаем
+   поведение ссылки: на всю ширину, текст слева, вид — как у текста. */
+button.link-block__link-row {
+  width: 100%;
+  text-align: left;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .link-block__link-row:hover {
   border: 1px solid #d8dade;
 }

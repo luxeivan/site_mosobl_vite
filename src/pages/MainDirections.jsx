@@ -2,6 +2,7 @@ import React, {useState} from "react";
 
 import { motion } from "framer-motion";
 import TopImage from "../components/TopImage";
+import SideNav from "../components/SideNav/SideNav";
 import img0bae28da0a97c417114a2d2330d6da0b from "../img/0bae28da0a97c417114a2d2330d6da0b.jpg";
 import MDMain from "../components/MainDirections/MDMain";
 import MDBalance from "../components/MainDirections/MDBalance";
@@ -29,31 +30,7 @@ export default function MainDirections() {
         <div className="container">
           <div className="page-grid__wrapper">
             <div className="page-grid__sidebar">
-              <div className="link-block">
-                <div className="link-block__drop-down">
-                  <ul className="link-block__list" id="i-11-i-10-bitrix-menu-left-NMQc3w6cRZPp">
-                    {submenu.map((item, index) => (
-                      <li key={index} className={currentPage === item.id ? "link-block__item link-block__item--active" : "link-block__item"}>
-                        <a
-                          className="link-block__link-row"
-                          onClick={() => {
-                            setCurrentPage(item.id);
-                          }}
-                        >
-                          <span className="link-block__text">{item.title}</span>
-                          <div className="link-block__wrap-hover">
-                            <div className="link-block__hover-arrow">
-                              <svg className="nav-menu__arrow">
-                                <path d="M34.7143 9L39 5M39 5L34.7143 0.999999M39 5L1 5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                            </div>
-                          </div>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              <SideNav items={submenu} current={currentPage} onChange={setCurrentPage} />
             </div>
 
             {currentPage===0?<MDMain />:false}{/*Главная */}
