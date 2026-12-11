@@ -223,7 +223,7 @@ export default function Contact() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <TopImage image={heroImage} title={"Контакты"} />
+      <TopImage image={heroImage} title={"Контакты и реквизиты"} />
 
       <div className={styles.page}>
         {/* --- Телефоны и почта --- */}
@@ -265,7 +265,7 @@ export default function Contact() {
         {/* --- Адреса --- */}
         <section className={styles.section} id="contact-addresses">
           <div className={styles.sectionHead}>
-            <h2 className={styles.sectionTitle}>Адреса</h2>
+            <h2 className={styles.sectionTitle}>Адреса и реквизиты</h2>
             <button
               type="button"
               className={styles.requisitesButton}
