@@ -715,41 +715,55 @@ th {
   color: var(--color-link);
 }
 
+/* Полоса телефонов в шапке на мобильных: одна строка сразу под линией шапки.
+   Раньше это были два столбца (а до 575px — две полноширинные строки), которые
+   занимали ~60px высоты хедера и отодвигали заголовок страницы. */
 .mob-contact {
   display: none;
   position: absolute;
   top: 65px;
   z-index: 40;
-  /* flex-direction: column; */
   padding: 0 10px;
   width: 100%;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 
+/* Номер сверху, назначение — мелкой подписью под ним: оба номера встают в одну
+   строку и при этом остаётся понятно, какой из них за что отвечает. */
 .page-header__wrap_mob {
-  margin-bottom: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
   text-align: center;
+  white-space: nowrap;
+}
+
+/* разделитель между номерами */
+.page-header__wrap_mob + .page-header__wrap_mob {
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .page-header__text_mob {
+  order: 2;
   font-family: "Oswald", sans-serif;
-  font-size: 0.7rem;
-  line-height: normal;
-  letter-spacing: 0.1em;
+  font-size: 0.625rem;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #fff;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .page-header__tel_mob {
-  margin-right: 5px;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: normal;
   font-family: "Oswald", sans-serif;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: #fff;
-  flex: 1;
 }
 
 .page-header__tel_mob:hover {
@@ -1284,24 +1298,22 @@ th {
     line-height: 36px;
   }
 
+  /* Полоса телефонов: одна строка сразу под линией шапки (её низ — 56px),
+     своей линии не рисуем — она уже есть у шапки. Высота полосы ≈39px. */
   .mob-contact {
     display: flex;
-    flex-wrap: wrap;
-    top: 85px;
+    top: 58px;
+    padding: 5px 10px 8px;
   }
 
-  /* Полоса телефонов (.mob-contact) — absolute поверх картинки-хедера, места
-     в потоке не занимает и накрывала заголовок страницы. Освобождаем под неё
-     верхнюю часть хедера: контент начинается ниже полосы (низ ≈173px). */
+  /* Хедер стал компактнее (полоса телефонов — одна строка, ≈50px вместо 110),
+     поэтому и высота хедера-картинки уменьшена: было 380px, затем 330px. */
   .first-screen-inner__container {
-    min-height: 380px;
-    padding-top: 200px;
-  }
-
-  .page-header__wrap_mob {
-    width: 49%;
+    min-height: 280px;
+    padding-top: 118px;
   }
 }
+
 
 @media (max-width: 575px) {
   .creditRating {
@@ -1337,15 +1349,6 @@ th {
     line-height: 1.3;
   }
 
-  .mob-contact {
-    display: flex;
-    flex-wrap: wrap;
-    top: 65px;
-  }
-
-  .page-header__wrap_mob {
-    width: 100%;
-  }
 }
 
 /* --- Заглушка при загрузке страницы (React.lazy) ------------------------- */
@@ -1444,8 +1447,8 @@ main:focus {
 @media (max-width: 768px) {
   .first-screen-inner--plain .first-screen-inner__container {
     /* сверху — место под полосу телефонов (.mob-contact), см. правило выше */
-    min-height: 220px;
-    padding: 190px 0 24px;
+    min-height: 170px;
+    padding: 120px 0 24px;
   }
 
   .first-screen-inner--plain .title-page {

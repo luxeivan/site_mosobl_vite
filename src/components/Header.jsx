@@ -511,16 +511,26 @@ export default function Header() {
           </div>
         </section>
         {/* ------------------------------------------------------------------------------ */}
-        <section className="mob-contact" style={{ marginTop: 50 }}>
+        <section className="mob-contact">
+          {/* На узких экранах подпись скрыта визуально, поэтому назначение
+              номера продублировано в aria-label. */}
           <div className="page-header__wrap_mob">
-            <span className="page-header__text_mob">Горячая линия:</span>{" "}
-            <a className="page-header__tel_mob" href="tel:+74959950099">
+            <span className="page-header__text_mob">Горячая линия</span>{" "}
+            <a
+              className="page-header__tel_mob"
+              href="tel:+74959950099"
+              aria-label="Горячая линия: +7 (495) 99-500-99"
+            >
               +7 (495) 99-500-99
             </a>
           </div>
           <div className="page-header__wrap_mob">
-            <span className="page-header__text_mob">Тех. присоединение:</span>{" "}
-            <a className="page-header__tel_mob" href="tel:+74957850000">
+            <span className="page-header__text_mob">Тех. присоединение</span>{" "}
+            <a
+              className="page-header__tel_mob"
+              href="tel:+74957850000"
+              aria-label="Технологическое присоединение: +7 (495) 785-00-00"
+            >
               +7 (495) 785-00-00
             </a>
           </div>
