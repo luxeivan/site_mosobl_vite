@@ -1421,3 +1421,20 @@ th {
     width: 100%;
   }
 }
+
+/* ВРЕМЕННО: новогодняя гирлянда (после праздника удалить этот блок и public/christmas_garland.svg) */
+/* header {
+  position: relative;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: url("/christmas_garland.svg") repeat-x;
+  pointer-events: none;
+  z-index: 60;
+} */
